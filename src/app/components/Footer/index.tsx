@@ -6,7 +6,8 @@ export function Rodape() {
         <ul>
           <li>
             <h3>Dr. Eliseu Amaral</h3>
-            <a href="#inicio">CRO-CE 2354</a>
+            <p>&copy; 2025. Todos os direitos reservados.</p>
+            <a href="#">CRO-CE 2354</a>
           </li>
 
                 <li>
@@ -22,7 +23,6 @@ export function Rodape() {
                 <li>
                     <h3>Sobre</h3>
                     <a href="#sobre">Sobre mim</a>
-                    <a href="#sobre">Sobre nós</a>
                 </li>
 
                 <li>

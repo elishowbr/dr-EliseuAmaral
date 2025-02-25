@@ -30,6 +30,10 @@ export const AboutMe = styled.section`
 
     & p {
       line-height: 1.5;
+
+      &:focus {
+      box-shadow: none;
+    }
     }
   }
 
@@ -80,7 +84,7 @@ export const AboutMe = styled.section`
   }
 
   @media (min-width: 1440px) {
-    padding: 8rem 12rem;
+    padding: 6.5rem 12rem 3rem 12rem;
   }
 
 `;

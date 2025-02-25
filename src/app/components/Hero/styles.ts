@@ -13,7 +13,11 @@ export const Hero = styled.section`
   & h2 {
     width: 650px;
     font-size: 2.25rem;
-    color: ${defaultTheme.blue_600}
+    color: ${defaultTheme.blue_600};
+
+    &:focus {
+      box-shadow: none;
+    }
   }
 
   & .hero-items {
@@ -32,6 +36,10 @@ export const Hero = styled.section`
     justify-content: space-between;
     transition: background-color 0.3s ease-in-out;
     padding: 0 1rem;
+
+    &:focus {
+      border: 1px solid ${defaultTheme.blue_600};
+    }
 
     &:hover {
       background-color: ${defaultTheme.blue_600};

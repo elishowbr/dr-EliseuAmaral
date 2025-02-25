@@ -2,7 +2,6 @@ import { defaultTheme } from '@/app/styles/theme/default';
 import { styled } from 'styled-components'
 
 export const ContactSection = styled.section` 
-    margin: 1rem 6rem 6rem 6rem;
 
   & h2 {
     color: ${defaultTheme.blue_600};
@@ -12,7 +11,7 @@ export const ContactSection = styled.section`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 1rem;
+    padding: 1rem 1rem;
     background-color: ${defaultTheme.blue_400};
     border-radius: 8px;
 
@@ -62,7 +61,7 @@ export const ContactSection = styled.section`
     }
 
     & .contact-map{
-        height: fit-content !important;
+        height: fit-content;
         aspect-ratio: 1;
     }
   }
@@ -80,6 +79,8 @@ export const ContactSection = styled.section`
 
         & h2 {
             text-align: start;
+            padding-top: 6rem;
+            margin-bottom: 0;
         }
     }
 

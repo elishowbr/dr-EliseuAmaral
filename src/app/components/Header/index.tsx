@@ -4,8 +4,9 @@ import Logo from "@/../public/LogoHead.png";
 
 export function Header() {
   return (
-    <Head id="inicio"> 
-      <div className="logo">
+    <Head>
+      <a href="#">
+      <div tabIndex={0} className="logo">
         <Image src={Logo} alt="Logo" id="logoIcon" />
         <div className="logoInfo">
           <p>Dr.</p>
@@ -13,6 +14,7 @@ export function Header() {
           <p>CRO-CE 2354</p>
         </div>
       </div>
+      </a>
 
       <div className="headerInfo">
         <nav>

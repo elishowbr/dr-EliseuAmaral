@@ -121,7 +121,7 @@ export const Main = styled.main`
     .card {
       width: 95%;
       margin-bottom: 2rem;
-      height: 36rem;
+      height: 34rem;
 
       h3, p {
         line-height: 1.2;
@@ -143,6 +143,7 @@ export const Main = styled.main`
 
     h2 {
       text-align: start;
+      padding-top: 2rem;
     }
 
     .servicos {
@@ -155,6 +156,8 @@ export const Main = styled.main`
       
       .specialtyitem{
         width: 24rem;
+        padding: 0.75rem 0.5rem;
+
 
       h4 {
         display: block;
@@ -170,6 +173,8 @@ export const Main = styled.main`
       max-width: 38rem;
       margin-bottom: 0;
       margin-left: 2rem;
+      height: 33rem;
+
 
       h3, p{
         line-height: 1.2;

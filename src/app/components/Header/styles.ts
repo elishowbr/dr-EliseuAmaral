@@ -39,6 +39,11 @@ export const Head = styled.header`
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    cursor: pointer;
+
+   &:focus{
+    box-shadow: none;
+   }
 
     #logoIcon {
       width: 75px;
@@ -51,6 +56,10 @@ export const Head = styled.header`
       font-size: 2.5rem;
       transition: color 0.3s ease-in-out;
       color: ${defaultTheme.blue_600};
+
+      &:hover {
+        color: ${defaultTheme.heroCard};
+      }
     }
     
     & p:first-of-type {
@@ -62,7 +71,7 @@ export const Head = styled.header`
         transition: color 0.3s ease-in-out;
 
       &:hover {
-        color: ${defaultTheme.blue_600};
+        color: ${defaultTheme.heroCard};
       }
     }
   }
@@ -165,7 +174,7 @@ export const Head = styled.header`
 @media (min-width: 1024px) {
 
   & {
-    padding: 1.25rem 2rem;
+    padding: 0.5rem 1rem;
 
   .logo {
     margin: 0;

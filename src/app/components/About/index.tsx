@@ -14,18 +14,8 @@ export function About() {
 
       <div id="containerAbout">
         <h2 id="aboutTitle">Sobre mim</h2>
-        <p>
-          Luci Ipsumis simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industrys standard dummy text ever since the 1500s, when an
-          unknown printer took a galley of type and scrambled it to make a type specimen
-          book. Saudades da Luci but also the leap into electronic
-          typesetting, remaining essentially unchanged. It was popularised in the 1960s
-          with the release of Letraset sheets containing Lorem Ipsum passages, and more
-          recently with desktop publishing software like Aldus PageMaker including
-          versions of Lorem Ipsum.lelectronic Luci remaining essentially
-          unchanged. It was popularised in the 1960s with the release of Letraset sheets
-          containing Lorem Ipsum passages, and more recently with desktop publishing
-          software like Aldus PageMaker including versions of Lorem Ipsum. luci
+        <p tabIndex={0}>
+        Eliseu Sousa do Amaral, registrado sob o CRO CE-CD-2354, é um profissional altamente qualificado e dedicado à promoção da saúde bucal. Com uma sólida formação acadêmica e experiência prática, Dr. Eliseu se destaca na realização de procedimentos odontológicos que vão desde a prevenção até tratamentos complexos, sempre priorizando o bem-estar e a satisfação de seus pacientes. Seu compromisso com a atualização constante e a adoção de técnicas inovadoras garantem um atendimento de excelência, refletindo sua paixão pela odontologia e seu respeito pela ética profissional.
         </p>
       </div>
     </AboutMe>

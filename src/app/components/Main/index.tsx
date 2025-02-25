@@ -6,7 +6,7 @@ const especialidades = [
   {
     id : "implantodontia",
     name: "Implantodontia",
-    pathIcon: "/images/especiaIcon1.png",
+    pathIcon: "/images/implantIcon.png",
     alt: "Implantodontia",
     exampleImg : "/images/implantodontia-1.jpg",
     descricao:
@@ -15,7 +15,7 @@ const especialidades = [
   {
     id : "reabilitacao",
     name: "Reabilitação Oral",
-    pathIcon: "/images/especiaIcon2.png",
+    pathIcon: "/images/rehabIcon.png",
     alt: "Reabilitação Oral",
     exampleImg : "/images/reabilitacao-oral-1.jpg",
     descricao:
@@ -24,7 +24,7 @@ const especialidades = [
   {
     id : "proteses",
     name: "Próteses",
-    pathIcon: "/images/especiaIcon3.png",
+    pathIcon: "/images/prothesisIcon.png",
     alt: "Próteses",
     exampleImg : "/images/proteses.jpg",
     descricao:
@@ -33,7 +33,7 @@ const especialidades = [
   {
     id : "cirurgias",
     name: "Cirurgias",
-    pathIcon: "/images/especiaIcon4.png",
+    pathIcon: "/images/surgeryIcon.png",
     alt: "Cirurgias",
     exampleImg : "/images/Cirurgia-odontologica.jpg",
     descricao:
@@ -42,7 +42,7 @@ const especialidades = [
   {
     id : "endodontia",
     name: "Endodontia",
-    pathIcon: "/images/especiaIcon5.png",
+    pathIcon: "/images/endoIcon.png",
     alt: "Endodontia",
     exampleImg : "/images/endodontia.jpg",
     descricao:
@@ -51,7 +51,7 @@ const especialidades = [
   {
     id : "periodontia",
     name: "Periodontia",
-    pathIcon: "/images/especiaIcon6.png",
+    pathIcon: "/images/periIcon.png",
     alt: "Periodontia",
     exampleImg : "/images/periodontia.jpg",
     descricao:
@@ -75,6 +75,7 @@ export function Especialidades() {
                 className="specialtyitem"
                 tabIndex={0}
                 onClick={() => setSelect(item)}
+                onFocus={() => setSelect(item)}
               >
                 <Image src={item.pathIcon} alt={item.alt} width={50} height={50} />
                 <h4>{item.name}</h4>
