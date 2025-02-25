@@ -42,6 +42,7 @@ export function Contact() {
             allowFullScreen={true}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
+            title="Maps Consultório"
           ></iframe>
         </div>
       </div>

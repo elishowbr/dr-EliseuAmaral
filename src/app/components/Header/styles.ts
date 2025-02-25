@@ -41,7 +41,10 @@ export const Head = styled.header`
     gap: 0.75rem;
     cursor: pointer;
 
-   &:focus{
+    & a:first-of-type {
+      box-shadow: none;
+    }
+    &:focus{
     box-shadow: none;
    }
 
