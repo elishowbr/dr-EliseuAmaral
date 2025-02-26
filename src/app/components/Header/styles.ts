@@ -219,6 +219,7 @@ export const Head = styled.header`
   }
 
 @media (min-width: 1440px) {
+  padding: 0.5rem 2rem;
 
   .logo {
       margin-left: 4rem;

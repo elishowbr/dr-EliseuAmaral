@@ -72,9 +72,9 @@ export function Especialidades() {
             return (
               <li
                 key={index}
+                id={item.id}
                 className="specialtyitem"
                 tabIndex={0}
-                onClick={() => setSelect(item)}
                 onFocus={() => setSelect(item)}
               >
                 <Image src={item.pathIcon} alt={item.alt} width={50} height={50} />
@@ -89,7 +89,7 @@ export function Especialidades() {
             src={select.exampleImg}
             alt={select.alt}
             id="imgCard"
-            width={628}
+            width={600}
             height={300}
           />
           <div id="textCard">

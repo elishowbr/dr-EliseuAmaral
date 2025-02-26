@@ -99,13 +99,21 @@ export const Main = styled.main`
 
     .specialtys {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-gap: 1rem 3rem;
+      grid-template-columns: repeat(6, 1fr);
       align-self: center;
+      grid-gap: 8px;
+      max-width: 400px;
+
+      img {
+        width: 30px;
+        height: auto;
+      }
+
 
       .specialtyitem {
-        width: fit-content;
-        padding: 1rem;
+        width: 3.2rem;
+        margin: 0;
+        padding-left: 0.75rem;
         justify-self: center;
 
         &:focus {
@@ -119,9 +127,14 @@ export const Main = styled.main`
 
 
     .card {
-      width: 95%;
-      margin-bottom: 2rem;
-      height: 34rem;
+      width: 80%;
+      max-width: 400px;
+      margin-bottom: 1rem;
+      height: 30rem;
+
+      #imgCard{
+        height: 40%;
+      }
 
       h3, p {
         line-height: 1.2;
@@ -131,10 +144,30 @@ export const Main = styled.main`
 
   /* Tablets e smartphones no modo paisagem */
   @media (min-width: 768px) {
+
+    .specialtys {
+      max-width: 32rem;
+
+
+
+      img {
+        width: 3rem;
+      }
+
+      .specialtyitem {
+        width: 5rem;
+        height: 5rem;
+        padding-left: 1rem;
+      }
+    }
+
     .card {
       max-width: 32rem;
-      margin-bottom: 2rem;
-      height: 33rem;
+      margin-bottom: 1rem;
+
+      #imgCard {
+        height: 50%;
+      }
     }
   }
 
@@ -170,7 +203,7 @@ export const Main = styled.main`
     }      
 
     .card {
-      max-width: 38rem;
+      max-width: 32rem;
       margin-bottom: 0;
       margin-left: 2rem;
       height: 33rem;
@@ -203,8 +236,10 @@ export const Main = styled.main`
 
     .card {
       width: 38rem;
+      max-width: 38rem;
+
       h3, p{
-        line-height: 1.4;
+        line-height: 1.6;
       }
     }
   }

@@ -33,7 +33,6 @@ export const Hero = styled.section`
     min-width: 12rem;
     gap: 1rem;
     align-items: center;
-    justify-content: space-between;
     transition: background-color 0.3s ease-in-out;
     padding: 0 1rem;
 
