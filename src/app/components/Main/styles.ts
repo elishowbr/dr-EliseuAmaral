@@ -101,19 +101,19 @@ export const Main = styled.main`
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       align-self: center;
-      grid-gap: 8px;
+      grid-gap: 10px;
       max-width: 400px;
 
       img {
-        width: 30px;
+        width: 32px;
         height: auto;
       }
 
 
       .specialtyitem {
-        width: 3.2rem;
+        width: 3.5rem;
         margin: 0;
-        padding-left: 0.75rem;
+        padding-left: 0.8rem;
         justify-self: center;
 
         &:focus {
@@ -124,7 +124,6 @@ export const Main = styled.main`
         }
       }
     }
-
 
     .card {
       width: 80%;
@@ -147,8 +146,7 @@ export const Main = styled.main`
 
     .specialtys {
       max-width: 32rem;
-
-
+      grid-gap: 8px;
 
       img {
         width: 3rem;
@@ -176,7 +174,7 @@ export const Main = styled.main`
 
     h2 {
       text-align: start;
-      padding-top: 2rem;
+      padding-top: 3rem;
     }
 
     .servicos {
@@ -203,7 +201,7 @@ export const Main = styled.main`
     }      
 
     .card {
-      max-width: 32rem;
+      max-width: 38rem;
       margin-bottom: 0;
       margin-left: 2rem;
       height: 33rem;

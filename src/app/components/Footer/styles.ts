@@ -14,6 +14,12 @@ box-shadow: 0px 5px 3px rgba(0,0,0,0.2) inset;
             flex-direction: column;
             gap: 2px;
 
+            &:first-of-type {
+                & p:first-of-type {
+                    user-select: none;
+                }
+            }
+
             & h3 {
                 color: ${defaultTheme.blue_600};
                 font-weight: 600;
