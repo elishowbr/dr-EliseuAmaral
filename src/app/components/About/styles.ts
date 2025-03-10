@@ -25,11 +25,29 @@ export const AboutMe = styled.section`
     & h2 {
     color: ${defaultTheme.blue_600};
     letter-spacing: 1px;
-    margin-bottom: 1.5rem;
+
+    &:focus {
+      box-shadow: none;
+    }
   }
 
+  & h3 {
+      color: ${defaultTheme.blue_600};
+      margin-top: 8px;
+      font-size: 1.2rem;
+      
+      &:focus {
+      box-shadow: none;
+    }
+
+      &:first-of-type {
+        margin-top: 0;
+      }
+    }
+
     & p {
-      line-height: 1.5;
+      line-height: 1.6;
+      font-size: 0.85rem;
 
       &:focus {
       box-shadow: none;
@@ -72,9 +90,6 @@ export const AboutMe = styled.section`
       text-align: start;
       margin-left: 2rem;
 
-      & h2 {
-        margin-bottom: 1rem;
-      }
     }
 
     #imgProfile {
