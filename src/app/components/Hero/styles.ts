@@ -9,11 +9,12 @@ export const Hero = styled.section`
   user-select: none;
   background-image: url("images/foto.jpg");
   background-size: cover;
+  background-position: center;
   
   & h2 {
     width: 650px;
     font-size: 2.25rem;
-    color: ${defaultTheme.blue_600};
+    color: ${defaultTheme.white_200};
 
     &:focus {
       box-shadow: none;

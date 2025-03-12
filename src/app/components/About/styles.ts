@@ -13,7 +13,6 @@ export const AboutMe = styled.section`
   & #imgProfile {
     height: 100%;
     width: 100%;
-    max-width: 400px;
     border-radius: 8px;
     object-fit: cover;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -89,7 +88,6 @@ export const AboutMe = styled.section`
       max-width: 38rem;
       text-align: start;
       margin-left: 2rem;
-
     }
 
     #imgProfile {
@@ -99,7 +97,7 @@ export const AboutMe = styled.section`
   }
 
   @media (min-width: 1440px) {
-    padding: 6.5rem 12rem 3rem 12rem;
+    padding: 6.5rem 14rem 3rem 14rem;
   }
 
 `;

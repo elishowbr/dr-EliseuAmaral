@@ -99,9 +99,10 @@ export const Main = styled.main`
 
     .specialtys {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       align-self: center;
-      grid-gap: 10px;
+      grid-column-gap: 24px;
+      grid-row-gap: 1rem;
       max-width: 400px;
 
       img {
@@ -147,6 +148,8 @@ export const Main = styled.main`
     .specialtys {
       max-width: 32rem;
       grid-gap: 8px;
+      grid-template-columns: repeat(6, 1fr);
+
 
       img {
         width: 3rem;
@@ -217,11 +220,11 @@ export const Main = styled.main`
   @media (min-width: 1440px) {
 
     h2 {
-      margin-left: 6rem;
+      margin-left: 8rem;
     }
 
     .servicos {
-      margin: 0 6rem;
+      margin: 0 8rem;
 
       .specialtys {
         .specialtyitem {
