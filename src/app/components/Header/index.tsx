@@ -28,7 +28,7 @@ export function Header() {
           target="_blank"
           $text={'Fale conosco'}
           href="https://wa.me/85988994048?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
-        ></WhatsappButton>
+        />
       </div>
     </Head>
   );

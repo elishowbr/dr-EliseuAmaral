@@ -229,7 +229,7 @@ export const Main = styled.main`
       .specialtys {
         .specialtyitem {
           &:focus {
-            margin-left: 2rem;
+            margin-left: 1rem;
           }
         }
       }
