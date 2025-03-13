@@ -5,6 +5,8 @@ export const defaultTheme = {
 
   blue_400 : "#4A90E2",
   blue_600: "#154277",
-  heroCard : "#4a91e2",
+  heroCard : "#2C5B90",
 
 } as const;
+
+// F6F6F4 branco

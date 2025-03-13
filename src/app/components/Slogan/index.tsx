@@ -12,12 +12,16 @@ export function Slogan() {
 
             <div>
                 <div tabIndex={0} className="container">
-                    <h4>"Entre a Arte e a Ciência vivem os bons dentistas"</h4>
+                    <div className="sloganPhrase">
+                        <h4>"Entre a Arte e a Ciência vivem os bons dentistas"</h4>
+                        <h3>Eliseu Amaral</h3>
+                    </div>
                     <WhatsappButton
                         id="wppContact"
                         target="_blank"
                         $text={'Agende sua Consulta'}
                         href="https://wa.me/85988994048?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
+                        aria-label="ContatoWhatsapp"
                     />
                 </div>
             </div>

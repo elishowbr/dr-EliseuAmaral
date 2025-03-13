@@ -7,7 +7,7 @@ const especialidades = [
     id : "implantodontia",
     name: "Implantodontia",
     pathIcon: "/images/implantIcon.png",
-    alt: "Implantodontia",
+    alt: "ImplantodontiaIcon",
     exampleImg : "/images/implantodontia-1.jpg",
     descricao:
       "A implantodontia é a especialidade responsável pela reabilitação de pacientes que perderam um ou mais dentes, utilizando pequenos parafusos de titânio fixados no osso da mandíbula ou maxila, substituindo o dente perdido, e sobre ele é colocada uma coroa protética que imita um dente natural.",
@@ -16,7 +16,7 @@ const especialidades = [
     id : "reabilitacao",
     name: "Reabilitação Oral",
     pathIcon: "/images/rehabIcon.png",
-    alt: "Reabilitação Oral",
+    alt: "Reabilitação Oral Icon",
     exampleImg : "/images/reabilitacao-oral-1.jpg",
     descricao:
       "A reabilitação oral é um conjunto de procedimentos odontológicos que restauram a função, a saúde e a estética do sorriso. É indicada para pacientes que apresentam perdas dentárias, desgastes severos, problemas na mordida ou dificuldades na fala e mastigação.",
@@ -25,7 +25,7 @@ const especialidades = [
     id : "proteses",
     name: "Próteses",
     pathIcon: "/images/prothesisIcon.png",
-    alt: "Próteses",
+    alt: "Próteses Icon",
     exampleImg : "/images/proteses.jpg",
     descricao:
       "A especialidade de próteses dentárias foca na substituição de dentes perdidos, devolvendo estética e funcionalidade ao sorriso. Existem diferentes tipos de próteses, cada uma indicada para um caso específico.",
@@ -34,7 +34,7 @@ const especialidades = [
     id : "cirurgias",
     name: "Cirurgias",
     pathIcon: "/images/surgeryIcon.png",
-    alt: "Cirurgias",
+    alt: "Cirurgias Icon",
     exampleImg : "/images/Cirurgia-odontologica.jpg",
     descricao:
       "A cirurgia odontológica abrange diversos procedimentos que exigem intervenções mais complexas para a saúde bucal. Essas cirurgias podem ser corretivas, reparadoras ou preventivas.",
@@ -43,7 +43,7 @@ const especialidades = [
     id : "endodontia",
     name: "Endodontia",
     pathIcon: "/images/endoIcon.png",
-    alt: "Endodontia",
+    alt: "Endodontia Icon",
     exampleImg : "/images/endodontia.jpg",
     descricao:
       "A endodontia é a área da odontologia responsável pelo tratamento da polpa dentária (nervo do dente). O procedimento mais comum dessa especialidade é o tratamento de canal, indicado quando a polpa dentária está infeccionada ou inflamada devido a cáries profundas, traumas ou fraturas.",
@@ -52,7 +52,7 @@ const especialidades = [
     id : "periodontia",
     name: "Periodontia",
     pathIcon: "/images/periIcon.png",
-    alt: "Periodontia",
+    alt: "Periodontia Icon",
     exampleImg : "/images/periodontia.jpg",
     descricao:
       "A periodontia é a especialidade que trata das doenças gengivais e do suporte ósseo dos dentes. Doenças periodontais, como gengivite e periodontite, podem levar à perda dentária se não forem tratadas adequadamente.",

@@ -12,7 +12,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   html,body{
-    background-color: #E8F4F8;
+    background-color: ${defaultTheme.white_200};
     font-family: Poppins, sans-serif;
   }
 

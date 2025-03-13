@@ -46,7 +46,9 @@ export const AboutMe = styled.section`
 
     & p {
       line-height: 1.6;
+      margin-bottom: 2px;
       font-size: 0.85rem;
+      text-align: justify;
 
       &:focus {
       box-shadow: none;

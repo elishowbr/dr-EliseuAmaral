@@ -43,6 +43,7 @@ export const Main = styled.main`
 
       & p {
         line-height: 1.4;
+        text-align: justify;
       }
     }
   }

@@ -36,6 +36,7 @@ export const Hero = styled.section`
     align-items: center;
     transition: background-color 0.3s ease-in-out;
     padding: 0 1rem;
+    text-align: justify;
 
     &:focus {
       border: 1px solid ${defaultTheme.blue_600};

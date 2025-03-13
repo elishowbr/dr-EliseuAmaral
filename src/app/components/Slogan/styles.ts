@@ -10,6 +10,8 @@ export const SloganSection = styled.section`
 
     & h2, p, h4 {
         color: ${defaultTheme.white};
+        text-align: justify;
+        line-height: 1.6;
     }
 
     div {
@@ -35,6 +37,19 @@ export const SloganSection = styled.section`
                 text-shadow: 4px 4px 6px #000000;
             }
         }
+
+        .sloganPhrase {
+            display: flex;
+            flex-flow: column;
+            align-items: end;
+            gap: 0;
+            margin: 0;
+
+            & h3 {
+                color: ${defaultTheme.white};
+                font-weight: 400;
+            }
+        }
     }
 
     & div:last-of-type {
@@ -42,7 +57,7 @@ export const SloganSection = styled.section`
     }
 
     #wppContact {
-            align-self: end;
+            align-self: last baseline;
             background-color: ${defaultTheme.white};
             color: ${defaultTheme.blue_600};
 
