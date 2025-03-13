@@ -3,7 +3,7 @@ import { styled } from 'styled-components';
 
 export const SloganSection = styled.section`
     display: flex;
-    max-height: 400px;
+    height: fit-content;
     padding: 3rem 14rem;
     justify-content: space-between;
     background: ${defaultTheme.blue_600};
@@ -14,47 +14,45 @@ export const SloganSection = styled.section`
         line-height: 1.6;
     }
 
-    div {
+    .objectiveInfo {
         display: grid;
-        grid-template-rows: 20% 80%;
+        grid-template-rows: 20% 70%;
         grid-row-gap: 2rem;
-        max-height: 80%;
         width: 24rem;
+    }
 
-        .container {
-            height: 100%;
-            grid-row-start: 2;
-            display: flex;
-            justify-content: space-between;
-            flex-flow: column;
+    .gridContainer {
+            display: grid;
+            grid-template-rows: 20% 70%;
+            grid-row-gap: 2rem;
+            width: 30rem;
 
-            & h4 {
-                text-align: end;
-                font-size: 1.1rem;
-                font-style: italic;
-                letter-spacing: 1px;
-                font-weight: 300;
-                text-shadow: 4px 4px 6px #000000;
-            }
-        }
+            .sloganContainer {
+                display: flex;
+                flex-flow: column;
+                align-items: end;
+                justify-content: space-between;
+                grid-row-start: 2;
 
-        .sloganPhrase {
-            display: flex;
-            flex-flow: column;
-            align-items: end;
-            gap: 0;
-            margin: 0;
+            .authorText {
+                & h4 {
+                    font-size: 1.1rem;
+                    font-style: italic;
+                    letter-spacing: 1px;
+                    font-weight: 300;
+                    text-shadow: 4px 4px 6px #000000;
+                    text-align: end;
+                }
 
-            & h3 {
-                color: ${defaultTheme.white};
-                font-weight: 400;
+                & h3 {
+                    color: ${defaultTheme.white};
+                    font-weight: 400;
+                    text-align: end;
+                }
             }
         }
     }
 
-    & div:last-of-type {
-        width: 38rem;
-    }
 
     #wppContact {
             align-self: last baseline;
@@ -68,16 +66,32 @@ export const SloganSection = styled.section`
         }
 
     @media (min-width: 375px) or (max-width: 375px) {
+        flex-direction: column;
+        padding: 4rem 1rem;
 
+        .objectiveInfo {
+            max-width: 100%;
+        }
+
+    .gridContainer {
+        width: 100%;
+
+        .sloganContainer {
+            height: 10rem;
+        }
+    }
     }
 
+    @media (min-width: 768px) {
+        padding-inline: 4rem;
+    }
 
+    @media (min-width: 1440px) {
+        flex-direction: row;
+        padding-inline: 14rem;
 
-
-
-
-
-
-
-
+        .objectiveInfo {
+            width: 32rem;
+        }
+    }
 `
