@@ -67,8 +67,8 @@ export const Main = styled.main`
       transition: background-color 0.2s, color 0.2s, outline 0.05s ease-in-out,
         margin 0.3s;
 
-      & h4 {
-        font-weight: 600;
+      & h3 {
+        font-weight: 500;
       }
 
       &:focus {
@@ -121,7 +121,7 @@ export const Main = styled.main`
         &:focus {
         margin-left: 0rem;
       }
-        h4 {
+        h3 {
           display: none;
         }
       }
@@ -194,7 +194,7 @@ export const Main = styled.main`
         padding: 0.75rem 0.5rem;
 
 
-      h4 {
+      h3 {
         display: block;
       }
 

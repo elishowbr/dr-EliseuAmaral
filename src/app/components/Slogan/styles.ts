@@ -8,7 +8,7 @@ export const SloganSection = styled.section`
     justify-content: space-between;
     background: ${defaultTheme.blue_600};
 
-    & h2, p, h4 {
+    & h2, p, h3 {
         color: ${defaultTheme.white};
         text-align: justify;
         line-height: 1.6;
@@ -31,20 +31,20 @@ export const SloganSection = styled.section`
                 display: flex;
                 flex-flow: column;
                 align-items: end;
-                justify-content: space-between;
                 grid-row-start: 2;
+                gap: 2rem;
 
             .authorText {
-                & h4 {
-                    font-size: 1.1rem;
+                & h3 {
+                    font-size: 1.3rem;
                     font-style: italic;
                     letter-spacing: 1px;
-                    font-weight: 300;
+                    font-weight: 400;
                     text-shadow: 4px 4px 6px #000000;
                     text-align: end;
                 }
 
-                & h3 {
+                & h4 {
                     color: ${defaultTheme.white};
                     font-weight: 400;
                     text-align: end;
@@ -67,7 +67,7 @@ export const SloganSection = styled.section`
 
     @media (min-width: 375px) or (max-width: 375px) {
         flex-direction: column;
-        padding: 4rem 1rem;
+        padding: 6rem 1rem;
 
         .objectiveInfo {
             max-width: 100%;

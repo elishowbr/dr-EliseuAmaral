@@ -1,5 +1,12 @@
 import { WhatsappButton } from "../Header/styles";
 import { SloganSection } from "./styles";
+import { Playfair_Display } from "next/font/google";
+
+
+const playfair = Playfair_Display({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700", "800", "900"],
+});
 
 export function Slogan() {
     return (
@@ -13,8 +20,8 @@ export function Slogan() {
                 <div tabIndex={0} className="gridContainer">
                     <div className="sloganContainer">
                         <div className="authorText">
-                            <h4>"Entre a Arte e a Ciência vivem os bons dentistas"</h4>
-                            <h3>Eliseu Amaral</h3>
+                            <h3 className={playfair.className}>"Entre a Arte e a Ciência estagiam os bons dentistas"</h3>
+                            <h4>Eliseu Amaral</h4>
                         </div>
                         <WhatsappButton
                         id="wppContact"

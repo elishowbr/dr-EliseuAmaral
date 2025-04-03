@@ -78,7 +78,7 @@ export function Especialidades() {
                 onFocus={() => setSelect(item)}
               >
                 <Image src={item.pathIcon} alt={item.alt} width={50} height={50} />
-                <h4>{item.name}</h4>
+                <h3>{item.name}</h3>
               </li>
             );
           })}

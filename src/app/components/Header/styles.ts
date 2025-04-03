@@ -61,7 +61,7 @@ export const Head = styled.header`
       color: ${defaultTheme.blue_600};
 
       &:hover {
-        color: ${defaultTheme.heroCard};
+        color: ${defaultTheme.blue_400};
       }
     }
     
@@ -74,7 +74,7 @@ export const Head = styled.header`
         transition: color 0.3s ease-in-out;
 
       &:hover {
-        color: ${defaultTheme.heroCard};
+        color: ${defaultTheme.blue_400};
       }
     }
   }

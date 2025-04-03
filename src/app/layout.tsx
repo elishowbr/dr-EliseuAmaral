@@ -5,7 +5,7 @@ import StyledComponentsRegistry from "./lib/registry";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  preload: true,
+  preload: true
 });
 
 export const metadata: Metadata = {

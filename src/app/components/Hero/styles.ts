@@ -14,7 +14,7 @@ export const Hero = styled.section`
   & h2 {
     width: 650px;
     font-size: 2.25rem;
-    color: ${defaultTheme.white_200};
+    color: ${defaultTheme.white};
 
     &:focus {
       box-shadow: none;
@@ -28,8 +28,8 @@ export const Hero = styled.section`
 
     & .hero-item {
     display: flex;
-    background-color: ${defaultTheme.heroCard};
-    border-radius: 18px;
+    background-color: ${defaultTheme.blue_400};
+    border-radius: 6px;
     height: 6rem;
     min-width: 12rem;
     gap: 1rem;
@@ -39,11 +39,11 @@ export const Hero = styled.section`
     text-align: justify;
 
     &:focus {
-      border: 1px solid ${defaultTheme.blue_600};
+      border: 1px solid ${defaultTheme.blue_500};
     }
 
     &:hover {
-      background-color: ${defaultTheme.blue_600};
+      background-color: ${defaultTheme.blue_500};
   }
 
     & p {

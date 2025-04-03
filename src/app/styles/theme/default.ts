@@ -1,11 +1,11 @@
 export const defaultTheme = {
   white: "#FFFFFF",
-  white_200: "#E8F4F8",
   black: "000000",
-
-  blue_400 : "#4A90E2",
-  blue_600: "#154277",
-  heroCard : "#2C5B90",
+  
+  white_200: "#F6F6F4",
+  blue_400 : "#376BB2",
+  blue_500 : "#3A75C4",
+  blue_600: "#23314D",
 
 } as const;
 
