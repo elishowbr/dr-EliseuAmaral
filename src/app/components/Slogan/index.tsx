@@ -9,6 +9,7 @@ const playfair = Playfair_Display({
 });
 
 export function Slogan() {
+    const frase = `"Entre a Arte e a Ciência estagiam os bons dentistas"`
     return (
         <SloganSection id="slogan">
 
@@ -20,7 +21,7 @@ export function Slogan() {
                 <div tabIndex={0} className="gridContainer">
                     <div className="sloganContainer">
                         <div className="authorText">
-                            <h3 className={playfair.className}>"Entre a Arte e a Ciência estagiam os bons dentistas"</h3>
+                            <h3 className={playfair.className}>{frase}</h3>
                             <h4>Eliseu Amaral</h4>
                         </div>
                         <WhatsappButton

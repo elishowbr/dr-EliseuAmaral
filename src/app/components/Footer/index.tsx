@@ -23,6 +23,7 @@ export function Rodape() {
                 <li>
                     <h3>Sobre</h3>
                     <a href="#sobre">Sobre mim</a>
+                    <a href="#slogan">Meu objetivo</a>
                 </li>
 
                 <li>

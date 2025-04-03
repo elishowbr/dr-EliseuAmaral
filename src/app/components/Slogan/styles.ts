@@ -3,8 +3,6 @@ import { styled } from 'styled-components';
 
 export const SloganSection = styled.section`
     display: flex;
-    height: fit-content;
-    padding: 3rem 14rem;
     justify-content: space-between;
     background: ${defaultTheme.blue_600};
 
@@ -52,7 +50,6 @@ export const SloganSection = styled.section`
             }
         }
     }
-
 
     #wppContact {
             align-self: last baseline;
