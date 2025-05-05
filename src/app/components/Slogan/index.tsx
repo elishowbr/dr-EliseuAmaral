@@ -1,11 +1,11 @@
 import { WhatsappButton } from "../Header/styles";
 import { SloganSection } from "./styles";
-import { Playfair_Display } from "next/font/google";
+import { Oooh_Baby } from "next/font/google";
 
 
-const playfair = Playfair_Display({
+const babyFont = Oooh_Baby({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700", "800", "900"],
+    weight: ["400"]
 });
 
 export function Slogan() {
@@ -21,14 +21,14 @@ export function Slogan() {
                 <div tabIndex={0} className="gridContainer">
                     <div className="sloganContainer">
                         <div className="authorText">
-                            <h3 className={playfair.className}>{frase}</h3>
+                            <h3 className={babyFont.className}>{frase}</h3>
                             <h4>Eliseu Amaral</h4>
                         </div>
                         <WhatsappButton
                         id="wppContact"
                         target="_blank"
                         $text={'Agende sua Consulta'}
-                        href="https://wa.me/85988994048?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
+                        href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
                         aria-label="ContatoWhatsapp"
                     />
                     </div>

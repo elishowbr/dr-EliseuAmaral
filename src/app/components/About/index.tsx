@@ -6,7 +6,7 @@ export function About() {
     <AboutMe id="sobre">
       <Image
         id="imgProfile"
-        src={"/images/imgProfileExample.jpg"}
+        src={"/images/imgProfile.jpeg"}
         alt="Imagem do profissional odontologico"
         width={440}
         height={418}

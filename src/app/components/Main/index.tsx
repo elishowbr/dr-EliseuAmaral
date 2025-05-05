@@ -6,25 +6,25 @@ const especialidades = [
   {
     id : "implantodontia",
     name: "Implantodontia",
-    pathIcon: "/images/implantIcon.png",
+    pathIcon: "/icons/implantIcon.png",
     alt: "ImplantodontiaIcon",
-    exampleImg : "/images/implantodontia-1.jpg",
+    exampleImg : "/images/Implantodontia.jpg",
     descricao:
       "A implantodontia é a especialidade responsável pela reabilitação de pacientes que perderam um ou mais dentes, utilizando pequenos parafusos de titânio fixados no osso da mandíbula ou maxila, substituindo o dente perdido, e sobre ele é colocada uma coroa protética que imita um dente natural.",
   },
   {
     id : "reabilitacao",
     name: "Reabilitação Oral",
-    pathIcon: "/images/rehabIcon.png",
+    pathIcon: "/icons/rehabIcon.png",
     alt: "Reabilitação Oral Icon",
-    exampleImg : "/images/reabilitacao-oral-1.jpg",
+    exampleImg : "/images/Reabilitacao.jpg",
     descricao:
       "A reabilitação oral é um conjunto de procedimentos odontológicos que restauram a função, a saúde e a estética do sorriso. É indicada para pacientes que apresentam perdas dentárias, desgastes severos, problemas na mordida ou dificuldades na fala e mastigação.",
   },
   {
     id : "proteses",
     name: "Próteses",
-    pathIcon: "/images/prothesisIcon.png",
+    pathIcon: "/icons/prothesisIcon.png",
     alt: "Próteses Icon",
     exampleImg : "/images/proteses.jpg",
     descricao:
@@ -33,16 +33,16 @@ const especialidades = [
   {
     id : "cirurgias",
     name: "Cirurgias",
-    pathIcon: "/images/surgeryIcon.png",
+    pathIcon: "/icons/surgeryIcon.png",
     alt: "Cirurgias Icon",
-    exampleImg : "/images/Cirurgia-odontologica.jpg",
+    exampleImg : "/images/Cirurgia.jpg",
     descricao:
       "A cirurgia odontológica abrange diversos procedimentos que exigem intervenções mais complexas para a saúde bucal. Essas cirurgias podem ser corretivas, reparadoras ou preventivas.",
   },
   {
     id : "endodontia",
     name: "Endodontia",
-    pathIcon: "/images/endoIcon.png",
+    pathIcon: "/icons/endoIcon.png",
     alt: "Endodontia Icon",
     exampleImg : "/images/endodontia.jpg",
     descricao:
@@ -51,7 +51,7 @@ const especialidades = [
   {
     id : "periodontia",
     name: "Periodontia",
-    pathIcon: "/images/periIcon.png",
+    pathIcon: "/icons/periIcon.png",
     alt: "Periodontia Icon",
     exampleImg : "/images/periodontia.jpg",
     descricao:

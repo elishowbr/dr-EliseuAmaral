@@ -27,7 +27,7 @@ export function Header() {
           id="wppContact"
           target="_blank"
           $text={'Fale conosco'}
-          href="https://wa.me/85988994048?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
+          href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
           aria-label="ContatoWhatsapp"
         />
       </div>

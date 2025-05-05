@@ -34,11 +34,10 @@ export const SloganSection = styled.section`
 
             .authorText {
                 & h3 {
-                    font-size: 1.3rem;
+                    font-size: 1.8rem;
                     font-style: italic;
                     letter-spacing: 1px;
                     font-weight: 400;
-                    text-shadow: 4px 4px 6px #000000;
                     text-align: end;
                 }
 
