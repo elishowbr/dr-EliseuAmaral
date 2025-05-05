@@ -4,6 +4,15 @@ import Image from "next/image";
 
 const especialidades = [
   {
+    id : "padrao",
+    name: "Saiba Mais",
+    pathIcon: "",
+    alt: "",
+    exampleImg : "/images/saiba-mais.jpg",
+    descricao:
+      "Clique nos itens ao lado para conhecer um pouco mais sobre minhas especialidades de trabalho!",
+  },
+  {
     id : "implantodontia",
     name: "Implantodontia",
     pathIcon: "/icons/implantIcon.png",
@@ -69,6 +78,11 @@ export function Especialidades() {
 
         <ul className="specialtys">
           {especialidades.map((item, index) => {
+
+            if (item.id == 'padrao') {
+              return 
+            }
+            
             return (
               <li
                 key={index}

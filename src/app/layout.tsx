@@ -11,7 +11,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Dr. Eliseu Amaral",
   description: "Consultório Odontológico",
-  keywords: "cirurgia, cirurgião-dentista, dentista, saúde bucal, implantodontia, periodontia, endodontia, reabilitação oral, próteses, cirurgias, consulta odontológica",
+  keywords: "cirurgia, cirurgião-dentista, dentista, saúde bucal, implantodontia, periodontia, endodontia, reabilitação oral, próteses, cirurgias, consulta odontológica, dentista fortaleza",
   authors: {name: "Dr. Eliseu Amaral"},
   robots: "index, follow",
   icons: {icon: "icon", href: "/favicon.ico"}
