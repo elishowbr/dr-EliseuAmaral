@@ -26,6 +26,7 @@ export default function RootLayout({
     <html lang="pt-BR">
       <head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+        <meta name="google-site-verification" content="-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" />
       </head>
 
       <body className={poppins.className}>
