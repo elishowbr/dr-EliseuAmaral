@@ -168,7 +168,7 @@ export const Main = styled.main`
       margin-bottom: 1rem;
 
       #imgCard {
-        height: 50%;
+        height: 60%;
       }
     }
   }
