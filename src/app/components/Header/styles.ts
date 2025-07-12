@@ -212,7 +212,7 @@ export const Head = styled.header`
 
       #wppContact {
         font-size: 1.15rem;
-        padding: 0.5 0.75rem;
+        padding: 0.5rem 0.75rem;
       }
     }
 
