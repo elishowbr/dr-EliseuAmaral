@@ -65,7 +65,7 @@ const especialidades = [
     exampleImg : "/images/periodontia.jpg",
     descricao:
       "A periodontia é a especialidade que trata das doenças gengivais e do suporte ósseo dos dentes. Doenças periodontais, como gengivite e periodontite, podem levar à perda dentária se não forem tratadas adequadamente.",
-  },
+  }
 ];
 
 export function Especialidades() {
@@ -99,6 +99,7 @@ export function Especialidades() {
         </ul>
 
         <article className="card">
+
           <Image
             src={select.exampleImg}
             alt={select.alt}
@@ -106,11 +107,12 @@ export function Especialidades() {
             width={600}
             height={300}
           />
-          <div id="textCard">
 
+          <div id="textCard">
             <h3 id="titleCard">{select.name}</h3>
             <p>{select.descricao}</p>
           </div>
+
         </article>
       </section>
     </Main>

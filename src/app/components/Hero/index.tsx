@@ -14,17 +14,17 @@ export function HeroSection() {
         <ul className="hero-items">
 
           <li tabIndex={0} className="hero-item">
-            <Image src={dentist} width={75} height={75} alt="Logo" id="logoIcon" />
+            <Image src={dentist} width={75} height={75} alt="Logo" />
             <p>Cuidado individualizado com foco na confiança e no conforto do paciente.</p>
           </li>
 
           <li tabIndex={0} className="hero-item">
-          <Image src={heart} width={75} height={75} alt="Logo" id="logoIcon" />
+          <Image src={heart} width={75} height={75} alt="Logo" />
             <p>Equipamentos de ponta que garantem precisão, conforto e segurança no tratamento.</p>
           </li>
 
           <li tabIndex={0} className="hero-item">
-          <Image src={safety} width={75} height={75} alt="Logo" id="logoIcon" />
+          <Image src={safety} width={75} height={75} alt="Logo" />
             <p>Padrões de biossegurança para proteger sua saúde.</p>
           </li>
 
