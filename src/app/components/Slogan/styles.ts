@@ -50,7 +50,7 @@ export const SloganSection = styled.section`
         }
     }
 
-    #wppContact {
+    #whatsappButton {
             align-self: last baseline;
             background-color: ${defaultTheme.white};
             color: ${defaultTheme.blue_600};

@@ -25,7 +25,7 @@ export function Slogan() {
                             <h4>Eliseu Amaral</h4>
                         </div>
                         <WhatsappButton
-                        id="wppContact"
+                        id="whatsappButton"
                         target="_blank"
                         $text={'Agende sua Consulta'}
                         href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
