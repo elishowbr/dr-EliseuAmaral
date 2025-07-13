@@ -6,8 +6,8 @@ export function Rodape() {
         <ul>
           <li>
             <h3>Dr. Eliseu Amaral</h3>
+            <p>Entre a arte e a ciência estagiam os bons dentistas.</p>
             <p>&copy; 2025. Todos os direitos reservados.</p>
-            <a href="#">CRO-CE 2354</a>
           </li>
 
                 <li>
