@@ -34,6 +34,7 @@ export const Head = styled.header`
   top: 0;
   background-color: ${defaultTheme.white_200};
   box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
 
   & .logo {
     display: flex;
@@ -45,12 +46,13 @@ export const Head = styled.header`
       box-shadow: none;
     }
     &:focus{
-    box-shadow: none;
-   }
+      box-shadow: none;
+    }
 
     #logoIcon {
       width: 75px;
       height: 75px;
+      transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
     }
 
     & .logoInfo {
@@ -67,6 +69,7 @@ export const Head = styled.header`
     
     & p:first-of-type {
       line-height: 0;
+      transition: color 0.3s ease-in-out;
     }
 
       & p:last-of-type {
@@ -180,19 +183,36 @@ export const Head = styled.header`
     padding: 0.5rem 1rem;
 
   .logo {
-    margin: 0;
+      margin: 0;
 
     & img {
       display: block;
     }
 
     & p:first-of-type {
-    line-height: 1.1;
+      line-height: 1.1;
     }
   
     & p:last-of-type {
-    line-height: 1.1;
-    text-align: end;
+      line-height: 1.1;
+      text-align: end;
+    }
+  }
+  // Atualização para encolher o logo ao rolar a página
+  .encolhe {
+    #logoIcon {
+      width: 50px;
+      height: 50px;
+    }
+
+      & .logoInfo {
+        & p:first-of-type {
+          display: none;
+        }
+
+        & p:last-of-type {
+          display: none;
+        }
     }
   }
   }
