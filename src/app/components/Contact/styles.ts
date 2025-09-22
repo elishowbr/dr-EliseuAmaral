@@ -92,6 +92,7 @@ export const ContactSection = styled.section`
   @media (min-width: 1440px) {
     & {
       padding-inline: 8rem;
+      padding-block: 1rem;
     }
   }
 `;  

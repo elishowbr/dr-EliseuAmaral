@@ -85,7 +85,7 @@ export const SloganSection = styled.section`
     @media (min-width: 1440px) {
         flex-direction: row;
         padding-inline: 14rem;
-
+        
         .objectiveInfo {
             width: 32rem;
         }

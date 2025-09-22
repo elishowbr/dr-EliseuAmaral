@@ -46,7 +46,7 @@ export const Head = styled.header`
     }
     &:focus{
     box-shadow: none;
-   }
+  }
 
     #logoIcon {
       width: 75px;
@@ -61,7 +61,7 @@ export const Head = styled.header`
       color: ${defaultTheme.blue_600};
 
       &:hover {
-        color: ${defaultTheme.blue_400};
+        color: ${defaultTheme.lightblue};
       }
     }
     
@@ -74,7 +74,7 @@ export const Head = styled.header`
         transition: color 0.3s ease-in-out;
 
       &:hover {
-        color: ${defaultTheme.blue_400};
+        color: ${defaultTheme.lightblue};
       }
     }
   }
@@ -219,15 +219,14 @@ export const Head = styled.header`
   }
 
 @media (min-width: 1440px) {
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 6rem;
 
   .logo {
-      margin-left: 4rem;
+      margin-left: 6rem;
     }
 
     .headerInfo {
-      margin-right: 4rem;
+      margin-right: 6rem;
     }
-
 }
 `;

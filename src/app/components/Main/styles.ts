@@ -88,7 +88,7 @@ export const Main = styled.main`
   /* Revisado! 24/02/25 */
   /* Smartphones médios e grandes */
   @media (min-width: 375px) or (max-width: 375px) {
-    padding: 3rem 0;
+    padding: 6rem 0;
 
     h2 {
       text-align: center;

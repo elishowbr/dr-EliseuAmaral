@@ -14,6 +14,7 @@ export const GlobalStyle = createGlobalStyle`
   html,body{
     background-color: ${defaultTheme.white_200};
     font-family: Poppins, sans-serif;
+    font-family: 'Lora', serif;
   }
 
 

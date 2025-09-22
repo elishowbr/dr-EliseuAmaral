@@ -99,7 +99,7 @@ export const AboutMe = styled.section`
   }
 
   @media (min-width: 1440px) {
-    padding: 6.5rem 14rem 3rem 14rem;
+    padding: 8rem 14rem 8rem 14rem;
   }
 
 `;

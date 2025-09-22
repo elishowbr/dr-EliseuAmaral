@@ -2,87 +2,94 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 
 export const Hero = styled.section`
-  height: 600px;
   display: flex;
   flex-flow: column;
-  justify-content: space-between;
+  align-items: center;
   user-select: none;
-  background-image: url("images/foto.jpg");
-  background-size: cover;
   background-position: center;
-  
-  & h2 {
-    width: 650px;
-    font-size: 2.25rem;
+  background-size: cover;
+  background-image: url("images/foto.jpg");
+  background-color: rgba(0, 0, 0, 0.3);
+  background-blend-mode: multiply;
+  text-align: center;
+
+  & h1 {
     color: ${defaultTheme.white};
+    font-weight: 700;
 
     &:focus {
       box-shadow: none;
     }
   }
 
-  & .hero-items {
+  & h3 {
+    color: ${defaultTheme.white_200};
+    font-weight: 400;
+    line-height: 1.5;
+    background: linear-gradient(0deg,${defaultTheme.drkblue} 0%, ${defaultTheme.blue}  100%);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+  }
+
+  & .hero-buttons {
     display: flex;
     justify-content: space-around;
-    padding: 0 2rem;
 
-    & .hero-item {
-    display: flex;
-    background-color: ${defaultTheme.blue_400};
+    & .hero-button {
+    color: ${defaultTheme.white};
+    font-weight: 400;
+    font-size: 1.15rem;
     border-radius: 6px;
-    height: 6rem;
-    min-width: 12rem;
-    gap: 1rem;
-    align-items: center;
-    transition: background-color 0.3s ease-in-out;
-    padding: 0 1rem;
-    text-align: justify;
+    transition: background-color 0.3s, border 0.3s, color 0.3s;
+    line-height: 1.20;
 
     &:focus {
       border: 1px solid ${defaultTheme.blue_500};
     }
 
-    &:hover {
-      background-color: ${defaultTheme.blue_500};
-  }
+    &:first-of-type {
+      border: 2px solid ${defaultTheme.white_200};
+      &:hover {
+        border: 2px solid ${defaultTheme.softblue};
+        color: ${defaultTheme.lightblue};
+        background-color: ${defaultTheme.fundo};
+      }
+    }
 
-    & p {
-      color: ${defaultTheme.white_200};
-      transition: color 0.3s ease-in-out;
-      font-size: 1rem;
-      margin-left: 2rem;
+    &:last-of-type {
+      background-color: ${defaultTheme.blue_400};
+      &:hover {
+        background-color: ${defaultTheme.lightblue};
+      }
     }
 }
 }
 
-
-
-/* Revisado! 20/02/2025 */
 /* Smartphones médios e grandes */
-/* Adicional dos menores! */
 @media (min-width: 375px) or (max-width: 375px) {
   & {
-    padding: 0;
-    height: fit-content;
+    gap: 1rem;
 
-    & h2 {
-      display: none;
+    & h1 {
+      width: 85%;
+      padding-top: 2rem;
+      font-size: 2rem;
     }
 
-    & .hero-items{
+    & h3 {
+      width: 85%;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    & .hero-buttons{
       flex-direction: column;
-      gap: 2rem;
-      margin: 3rem 0;
-      padding: 0 1rem;
+      gap: 1rem;
+      width: 90%;
+      padding-bottom: 2rem;
 
-      & .hero-item{
-        height: fit-content;
-        padding-block: 0.5rem;
-        min-width: calc(14rem + 2vw);
-
-        & p {
-        margin-left: 0;
-        }
+      .hero-button{
+        padding: 0.75rem 1rem;
       }
     }
   }
@@ -91,62 +98,57 @@ export const Hero = styled.section`
 /* Tablets e smartphones no modo paisagem */
 @media (min-width: 768px) {
 
-  & h2 {
-    display: block;
-    max-width: 80%;
-    margin: 0 2rem;
-    margin-top: 2rem;
+  & {
+    height: 60vh;
+    padding-top: 6rem;
   }
 
-  & .hero-items {
-    margin-left: 1rem;
-    & .hero-item{
-        height: 90px;
-        max-width: 24rem;
+  & h1 {
+    font-size: 2.5rem;
+  }
 
-        & p {
-        margin-left: 0;
-        }
+  & h3 {
+    font-size: 1.15rem;
+  }
+
+    & .hero-buttons{
+      flex-direction: row;
+      
+      .hero-button{
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
       }
-  }
+    }
 }
 
 @media (min-width: 1024px) {
 
   & {
-    padding: 2rem 4rem;
-    gap: 2rem;
-    height: 600px;
+    height: 80vh;
   }
-
-  h2 {
-    margin: 0 1rem;
-  }
-
-  & .hero-items{
-    margin-left: 0rem;
-
-      & .hero-item{
-        min-width: 26rem;
-      }
-    }
-
 }
 
 @media (min-width: 1440px) {
 
-  
-  h2 {
-    margin: 0 2rem;
+  & h1 {
+    font-size: 3.25rem;
+    width: 650px;
   }
 
-  & .hero-items{
-      flex-direction: row;
+  & h3 {
+    font-size: 1.25rem;
+    width: 650px;
+    margin-bottom: 2rem;
+  }
 
-      .hero-item {
-        padding: 0 1rem;
-        min-width: 24rem;
-      }
+  & .hero-buttons{
+    width: 650px;
+    gap: 2rem;
+
+    .hero-button{
+      padding: 0.75rem 2.5rem;
+      font-size: 1.15rem;
     }
+  }
 }
 `;
