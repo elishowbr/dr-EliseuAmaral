@@ -7,7 +7,6 @@ import { Header } from "./components/Header";
 import { HeroSection } from "./components/Hero";
 import { Especialidades } from "./components/Main";
 import { About } from "./components/About";
-import { Slogan } from "./components/Slogan";
 import { Contact } from "./components/Contact";
 import { Rodape } from "./components/Footer";
 import { Cards } from "./components/Cards";
