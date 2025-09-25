@@ -2,18 +2,19 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 
 export const Hero = styled.section`
-  height: 600px;
   display: flex;
   flex-flow: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   user-select: none;
-  background-image: url("images/foto.jpg");
-  background-size: cover;
   background-position: center;
-  
-  & h2 {
-    width: 650px;
-    font-size: 2.25rem;
+  background-size: cover;
+  background-image: url("images/foto.jpg");
+  background-color: rgba(0, 0, 0, 0.3);
+  background-blend-mode: multiply;
+  text-align: center;
+
+  & h1 {
     color: ${defaultTheme.white};
 
     &:focus {
@@ -21,132 +22,132 @@ export const Hero = styled.section`
     }
   }
 
-  & .hero-items {
+  & h3 {
+    color: ${defaultTheme.white_200};
+    font-weight: 400;
+    line-height: 1.5;
+    background: linear-gradient(0deg,${defaultTheme.drkblue} 0%, ${defaultTheme.blue}  100%);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+  }
+
+  & .hero-buttons {
     display: flex;
     justify-content: space-around;
-    padding: 0 2rem;
 
-    & .hero-item {
-    display: flex;
-    background-color: ${defaultTheme.blue_400};
+    & .hero-button {
+    color: ${defaultTheme.white};
+    font-weight: 400;
+    font-size: 1.15rem;
     border-radius: 6px;
-    height: 6rem;
-    min-width: 12rem;
-    gap: 1rem;
-    align-items: center;
-    transition: background-color 0.3s ease-in-out;
-    padding: 0 1rem;
-    text-align: justify;
+    transition: background-color 0.3s, border 0.3s, color 0.3s;
+    line-height: 1.20;
 
     &:focus {
       border: 1px solid ${defaultTheme.blue_500};
     }
 
-    &:hover {
-      background-color: ${defaultTheme.blue_500};
-  }
-
-    & p {
-      color: ${defaultTheme.white_200};
-      transition: color 0.3s ease-in-out;
-      font-size: 1rem;
-      margin-left: 2rem;
-    }
-}
-}
-
-
-
-/* Revisado! 20/02/2025 */
-/* Smartphones médios e grandes */
-/* Adicional dos menores! */
-@media (min-width: 375px) or (max-width: 375px) {
-  & {
-    padding: 0;
-    height: fit-content;
-
-    & h2 {
-      display: none;
-    }
-
-    & .hero-items{
-      flex-direction: column;
-      gap: 2rem;
-      margin: 3rem 0;
-      padding: 0 1rem;
-
-      & .hero-item{
-        height: fit-content;
-        padding-block: 0.5rem;
-        min-width: calc(14rem + 2vw);
-
-        & p {
-        margin-left: 0;
-        }
+    &:first-of-type {
+      border: 2px solid ${defaultTheme.white_200};
+      &:hover {
+        border: 2px solid ${defaultTheme.softblue};
+        color: ${defaultTheme.lightblue};
+        background-color: ${defaultTheme.fundo};
       }
     }
-  }
+
+    &:last-of-type {
+      background-color: ${defaultTheme.blue_400};
+      &:hover {
+        background-color: ${defaultTheme.lightblue};
+      }
+    }
+}
+}
+
+/* Smartphones médios e grandes */
+@media (min-width: 375px) or (max-width: 375px) {
+    gap: 1rem;
+
+    & h1 {
+      width: 90vw;
+      padding-top: 2rem;
+      font-size: 2rem;
+    }
+
+    & h3 {
+      width: 90vw;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    & .hero-buttons{
+      flex-direction: column;
+      gap: 1rem;
+      width: 90vw;
+      padding-bottom: 2rem;
+
+      .hero-button{
+        padding: 0.75rem 1rem;
+      }
+    }
 }
 
 /* Tablets e smartphones no modo paisagem */
 @media (min-width: 768px) {
 
-  & h2 {
-    display: block;
-    max-width: 80%;
-    margin: 0 2rem;
-    margin-top: 2rem;
+  height: 60vh;
+
+  h1 {
+    padding-top: 0;
+    font-size: 3rem;
+    width: 80vw;
   }
 
-  & .hero-items {
-    margin-left: 1rem;
-    & .hero-item{
-        height: 90px;
-        max-width: 24rem;
+  h3 {
+    font-size: 1.10rem;
+    width: 70vw;
+  }
 
-        & p {
-        margin-left: 0;
-        }
+    & .hero-buttons{
+      flex-direction: row;
+      width: 70vw;
+      
+      .hero-button{
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
       }
-  }
+    }
 }
 
 @media (min-width: 1024px) {
+  height: 80vh;
 
-  & {
-    padding: 2rem 4rem;
-    gap: 2rem;
-    height: 600px;
+  .hero-buttons {
+    width: 40vw;
   }
-
-  h2 {
-    margin: 0 1rem;
-  }
-
-  & .hero-items{
-    margin-left: 0rem;
-
-      & .hero-item{
-        min-width: 26rem;
-      }
-    }
-
 }
 
 @media (min-width: 1440px) {
 
-  
-  h2 {
-    margin: 0 2rem;
+  h1 {
+    font-size: 4rem;
+    width: 55vw;
   }
 
-  & .hero-items{
-      flex-direction: row;
+  h3 {
+    font-size: 1.25rem;
+    width: 40vw;
+    margin-bottom: 2rem;
+  }
 
-      .hero-item {
-        padding: 0 1rem;
-        min-width: 24rem;
-      }
+  .hero-buttons{
+    gap: 2rem;
+
+    .hero-button{
+      padding: 0.75rem 2.5rem;
+      font-size: 1.15rem;
     }
+  }
 }
 `;

@@ -8,6 +8,8 @@ const poppins = Poppins({
   preload: true
 });
 
+
+
 export const metadata: Metadata = {
   title: "Dr. Eliseu Amaral",
   description: "Consultório Odontológico",

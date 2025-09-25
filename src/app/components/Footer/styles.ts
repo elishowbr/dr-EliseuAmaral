@@ -36,13 +36,13 @@ box-shadow: 0px 5px 3px rgba(0,0,0,0.2) inset;
 /* Revisado! */
 /* Smartphones médios e grandes */
 @media (min-width: 375px) or (max-width: 375px) {
-    padding: 2rem 3rem;
+    padding: 2rem 5vw;
 
     & ul {
         padding: 0;
         display: grid;
         grid-template-columns: repeat(2, 2fr);
-        gap: 2rem;
+        gap: 1rem;
     }
 }
 
@@ -54,7 +54,7 @@ box-shadow: 0px 5px 3px rgba(0,0,0,0.2) inset;
 @media (min-width: 1024px) {
 
     &{
-        padding: 2rem 6rem;
+        padding: 2rem 5vw;
     }
 
     ul {
@@ -65,6 +65,9 @@ box-shadow: 0px 5px 3px rgba(0,0,0,0.2) inset;
 
 
 @media (min-width: 1440px) {
-
+    &{
+        padding: 2rem 15vw;
+    }
+    
 }
 `

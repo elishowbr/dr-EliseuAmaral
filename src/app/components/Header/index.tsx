@@ -1,4 +1,4 @@
-import { Head, WhatsappButton } from "./styles";
+import { Head } from "./styles";
 import Image from "next/image";
 import Logo from "@/../public/LogoHead.png";
 import { useState, useEffect } from 'react';
@@ -41,16 +41,9 @@ export function Header() {
         <nav>
           <a href="#especialidades">Especialidades</a>
           <a href="#sobre">Sobre</a>
+          <a href="#slogan">Objetivo</a>
           <a href="#contact">Contato</a>
         </nav>
-
-        <WhatsappButton
-          id="wppContact"
-          target="_blank"
-          $text={'Fale conosco'}
-          href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!"
-          aria-label="ContatoWhatsapp"
-        />
       </div>
     </Head>
   );

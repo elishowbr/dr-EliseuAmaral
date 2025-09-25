@@ -3,25 +3,18 @@ import styled from 'styled-components'
 
 export const AboutMe = styled.section`
   display: flex;
-  padding-inline: 6rem;
-  padding-block: 6rem;
-  gap: 3rem;
-
   align-items: center;
   justify-content: space-between;
 
   & #imgProfile {
-    height: 100%;
-    width: 100%;
     border-radius: 8px;
     object-fit: cover;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   }
 
   & #containerAbout {
-    max-width: 40rem;
 
-    & h2 {
+    h2 {
     color: ${defaultTheme.blue_600};
     letter-spacing: 1px;
 
@@ -56,40 +49,44 @@ export const AboutMe = styled.section`
     }
   }
 
-
-  /* Revisado! */
   /* Smartphones médios e grandes */
   @media (min-width: 375px) or (max-width: 375px) {
+    padding-block: 3rem;
     padding-inline: 2rem;
     flex-direction: column;
-    gap: 0;
-
-    & #imgProfile {
-      margin-bottom: 4rem;
-    }
+    gap: 2rem;
 
     & #containerAbout {
       text-align: center;
+      width: 90vw;
+    }
+
+    & #imgProfile {
+      width: 90vw;
     }
   }
 
   /* Tablets e smartphones no modo paisagem */
   @media (min-width: 768px) {
-    padding-inline: 2rem;
 
     & #imgProfile {
       width: 32rem;
+      height: 100%;
     }
   }
 
   @media (min-width: 1024px) {
     flex-direction: row;
-    padding: 6rem;
+    padding-inline: 5vw;
+    padding-bottom: 3rem;
+    gap: 2rem;
+
+    h2 {
+      padding-top: 3rem;
+    }
 
     #containerAbout {
-      max-width: 38rem;
       text-align: start;
-      margin-left: 2rem;
     }
 
     #imgProfile {
@@ -99,7 +96,7 @@ export const AboutMe = styled.section`
   }
 
   @media (min-width: 1440px) {
-    padding: 6.5rem 14rem 3rem 14rem;
+    padding: 8rem 15vw;
   }
 
 `;

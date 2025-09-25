@@ -1,30 +1,6 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 
-interface WhatsappButtonProps {
-  $text?: string | null
-}
-
-export const WhatsappButton = styled.a<WhatsappButtonProps>`
-  background-color: ${defaultTheme.blue_400};
-  color: white;
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 8px;
-  font-size: 1.25rem;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
-
-  &::after {
-    content: "${(props) => props.$text || "Fale conosco"}";
-  }
-
-  &:hover {
-    background-color: ${defaultTheme.blue_600};
-  }
-`;
-
 export const Head = styled.header`
   display: flex;
   align-items: center;
@@ -34,7 +10,7 @@ export const Head = styled.header`
   top: 0;
   background-color: ${defaultTheme.white_200};
   box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
-  box-sizing: border-box;
+  z-index: 1;
 
   & .logo {
     display: flex;
@@ -46,8 +22,8 @@ export const Head = styled.header`
       box-shadow: none;
     }
     &:focus{
-      box-shadow: none;
-    }
+    box-shadow: none;
+  }
 
     #logoIcon {
       width: 75px;
@@ -63,7 +39,7 @@ export const Head = styled.header`
       color: ${defaultTheme.blue_600};
 
       &:hover {
-        color: ${defaultTheme.blue_400};
+        color: ${defaultTheme.lightblue};
       }
     }
     
@@ -77,7 +53,7 @@ export const Head = styled.header`
         transition: color 0.3s ease-in-out;
 
       &:hover {
-        color: ${defaultTheme.blue_400};
+        color: ${defaultTheme.lightblue};
       }
     }
   }
@@ -111,32 +87,13 @@ export const Head = styled.header`
     }
   }
 
-  /* Smartphones médios e grandes */
-  /* Revisado! */
-  @media ((min-width: 375px) or (max-width: 375px))  and (max-width: 768px) {
-
-    & #wppContact {
-      display: flex;
-      padding: 0.5rem;
-      align-items: center;
-      justify-content: center;
-
-      border-radius: 50%;
-      &::after {
-        content: "";
-        height: 40px;
-        width: 40px;
-        background: url("/icons/whatsapp.svg") no-repeat center;
-      }
-    }
-  }
-/* Revisado! */
 
 /* Smartphones médios e grandes */
 @media (min-width: 375px)  or (max-width: 375px) {
 
   & {
-    padding: 1rem 1rem;
+    padding-block: 0.5rem 1rem;
+    padding-inline: 1rem;
 
     & img {
       display: none;
@@ -167,11 +124,11 @@ export const Head = styled.header`
 
 /* Tablets e smartphones no modo paisagem */
 @media (min-width: 768px) {
+  padding-block: 1rem;
 
   & .logoInfo {
     & p:first-of-type {
       display: block;
-      padding-top: 0.5rem;
     }
   }
 
@@ -180,7 +137,7 @@ export const Head = styled.header`
 @media (min-width: 1024px) {
 
   & {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 5vw;
 
   .logo {
       margin: 0;
@@ -219,7 +176,6 @@ export const Head = styled.header`
 
     .headerInfo {
       margin: 0;
-      text-align: center;
 
     & nav {
       display: flex;
@@ -239,15 +195,6 @@ export const Head = styled.header`
   }
 
 @media (min-width: 1440px) {
-  padding: 0.5rem 2rem;
-
-  .logo {
-      margin-left: 4rem;
-    }
-
-    .headerInfo {
-      margin-right: 4rem;
-    }
-
+    padding-inline: 15vw;
 }
 `;
