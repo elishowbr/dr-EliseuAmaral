@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <Hero id="inicio">
 
-        <h1 className={lora.className} tabIndex={0}>Chega de esperar para transformar seu sorriso.</h1>
+        <h1 className={lora.className} tabIndex={0}>Chega de esperar para <b>transformar</b> seu sorriso.</h1>
         <h3>Agende sua consulta com cuidado individualizado com foco na confiança e no conforto do paciente.</h3>
 
         <div className="hero-buttons">

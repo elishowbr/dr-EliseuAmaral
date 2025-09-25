@@ -7,23 +7,21 @@ export const SloganSection = styled.section`
     background: ${defaultTheme.blue_600};
 
     & h2, p, h3 {
-        color: ${defaultTheme.white};
+        color: ${defaultTheme.white_200};
         text-align: justify;
         line-height: 1.6;
     }
 
     .objectiveInfo {
-        display: grid;
-        grid-template-rows: 20% 70%;
-        grid-row-gap: 2rem;
-        width: 24rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
     }
 
     .gridContainer {
             display: grid;
             grid-template-rows: 20% 70%;
             grid-row-gap: 2rem;
-            width: 30rem;
 
             .sloganContainer {
                 display: flex;
@@ -51,7 +49,9 @@ export const SloganSection = styled.section`
     }
 
     #wppContact {
-            align-self: last baseline;
+            padding: 0.75rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
             background-color: ${defaultTheme.white};
             color: ${defaultTheme.blue_600};
 
@@ -61,33 +61,32 @@ export const SloganSection = styled.section`
             }
         }
 
-    @media (min-width: 375px) or (max-width: 375px) {
-        flex-direction: column;
-        padding: 6rem 1rem;
+@media (min-width: 375px) or (max-width: 375px) {
+    flex-direction: column;
+    padding-block: 6rem;
 
-        .objectiveInfo {
-            max-width: 100%;
-        }
+    .objectiveInfo {
+        max-width: 90vw;
+    }
 
     .gridContainer {
-        width: 100%;
-
-        .sloganContainer {
-            height: 10rem;
-        }
+        width: 90vw;
     }
-    }
+}
 
     @media (min-width: 768px) {
-        padding-inline: 4rem;
+        padding-inline: 5vw;
     }
 
     @media (min-width: 1440px) {
         flex-direction: row;
-        padding-inline: 14rem;
+        padding-inline: 15vw;
         
         .objectiveInfo {
-            width: 32rem;
+            width: 42rem;
+            background-color: red;
         }
     }
-`
+`;
+
+/* TODO SLOGAN */

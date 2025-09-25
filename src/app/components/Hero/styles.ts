@@ -5,6 +5,7 @@ export const Hero = styled.section`
   display: flex;
   flex-flow: column;
   align-items: center;
+  justify-content: center;
   user-select: none;
   background-position: center;
   background-size: cover;
@@ -15,7 +16,6 @@ export const Hero = styled.section`
 
   & h1 {
     color: ${defaultTheme.white};
-    font-weight: 700;
 
     &:focus {
       box-shadow: none;
@@ -67,17 +67,16 @@ export const Hero = styled.section`
 
 /* Smartphones médios e grandes */
 @media (min-width: 375px) or (max-width: 375px) {
-  & {
     gap: 1rem;
 
     & h1 {
-      width: 85%;
+      width: 90vw;
       padding-top: 2rem;
       font-size: 2rem;
     }
 
     & h3 {
-      width: 85%;
+      width: 90vw;
       font-size: 1rem;
       margin-bottom: 1rem;
     }
@@ -85,34 +84,34 @@ export const Hero = styled.section`
     & .hero-buttons{
       flex-direction: column;
       gap: 1rem;
-      width: 90%;
+      width: 90vw;
       padding-bottom: 2rem;
 
       .hero-button{
         padding: 0.75rem 1rem;
       }
     }
-  }
 }
 
 /* Tablets e smartphones no modo paisagem */
 @media (min-width: 768px) {
 
-  & {
-    height: 60vh;
-    padding-top: 6rem;
+  height: 60vh;
+
+  h1 {
+    padding-top: 0;
+    font-size: 3rem;
+    width: 80vw;
   }
 
-  & h1 {
-    font-size: 2.5rem;
-  }
-
-  & h3 {
-    font-size: 1.15rem;
+  h3 {
+    font-size: 1.10rem;
+    width: 70vw;
   }
 
     & .hero-buttons{
       flex-direction: row;
+      width: 70vw;
       
       .hero-button{
         padding: 0.75rem 2rem;
@@ -122,27 +121,27 @@ export const Hero = styled.section`
 }
 
 @media (min-width: 1024px) {
+  height: 80vh;
 
-  & {
-    height: 80vh;
+  .hero-buttons {
+    width: 40vw;
   }
 }
 
 @media (min-width: 1440px) {
 
-  & h1 {
-    font-size: 3.25rem;
-    width: 650px;
+  h1 {
+    font-size: 4rem;
+    width: 55vw;
   }
 
-  & h3 {
+  h3 {
     font-size: 1.25rem;
-    width: 650px;
+    width: 40vw;
     margin-bottom: 2rem;
   }
 
-  & .hero-buttons{
-    width: 650px;
+  .hero-buttons{
     gap: 2rem;
 
     .hero-button{

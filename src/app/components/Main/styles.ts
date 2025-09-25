@@ -64,8 +64,7 @@ export const Main = styled.main`
       border-radius: 8px;
       background-color: ${defaultTheme.white};
       border: 1px solid ${defaultTheme.blue_600};
-      transition: background-color 0.2s, color 0.2s, outline 0.05s ease-in-out,
-        margin 0.3s;
+      transition: background-color 0.2s, color 0.2s, outline 0.05s ease-in-out, margin 0.3s;
 
       & h3 {
         font-weight: 500;
@@ -85,13 +84,13 @@ export const Main = styled.main`
     }
   }
 
-  /* Revisado! 24/02/25 */
   /* Smartphones médios e grandes */
   @media (min-width: 375px) or (max-width: 375px) {
-    padding: 6rem 0;
+    padding: 2rem 0;
 
     h2 {
       text-align: center;
+      font-size: 2rem;
     }
 
     .servicos {
@@ -128,10 +127,10 @@ export const Main = styled.main`
     }
 
     .card {
-      width: 80%;
+      width: 90vw;
       max-width: 400px;
       margin-bottom: 1rem;
-      height: 30rem;
+      height: 32rem;
 
       #imgCard{
         height: 40%;
@@ -174,15 +173,17 @@ export const Main = styled.main`
   }
 
   @media (min-width: 1024px) {
-    padding: 4rem 6rem;
+    padding: 4rem 5vw;
 
     h2 {
       text-align: start;
+      font-size: 2.25rem;
       padding-top: 3rem;
     }
 
     .servicos {
       flex-direction: row;
+      gap: 2rem;
     }
 
     .specialtys {
@@ -207,9 +208,7 @@ export const Main = styled.main`
     .card {
       max-width: 38rem;
       margin-bottom: 0;
-      margin-left: 2rem;
       height: 33rem;
-
 
       h3, p{
         line-height: 1.2;
@@ -220,21 +219,7 @@ export const Main = styled.main`
 
   @media (min-width: 1440px) {
 
-    h2 {
-      margin-left: 8rem;
-    }
-
-    .servicos {
-      margin: 0 8rem;
-
-      .specialtys {
-        .specialtyitem {
-          &:focus {
-            margin-left: 1rem;
-          }
-        }
-      }
-    }
+    padding-inline: 15vw;
 
     .card {
       width: 38rem;
