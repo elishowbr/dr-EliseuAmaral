@@ -16,6 +16,8 @@ export const Hero = styled.section`
 
   & h1 {
     color: ${defaultTheme.white};
+    font-family: var(--font-lora);
+    font-weight: 400;
 
     &:focus {
       box-shadow: none;
@@ -44,7 +46,7 @@ export const Hero = styled.section`
     line-height: 1.20;
 
     &:focus {
-      border: 1px solid ${defaultTheme.blue_500};
+      box-shadow: none;
     }
 
     &:first-of-type {
@@ -58,6 +60,7 @@ export const Hero = styled.section`
 
     &:last-of-type {
       background-color: ${defaultTheme.blue_400};
+      
       &:hover {
         background-color: ${defaultTheme.lightblue};
       }

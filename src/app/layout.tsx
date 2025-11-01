@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Lora } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 
 const poppins = Poppins({
+  variable : "--font-poppins",
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   preload: true
 });
 
-
+const lora = Lora({
+  variable : "--font-lora",
+  subsets: ["latin"],
+  weight: "400",
+  preload: true
+})
 
 export const metadata: Metadata = {
   title: "Dr. Eliseu Amaral",
@@ -16,7 +22,14 @@ export const metadata: Metadata = {
   keywords: "cirurgia, cirurgião-dentista, dentista, saúde bucal, implantodontia, periodontia, endodontia, reabilitação oral, próteses, cirurgias, consulta odontológica, dentista fortaleza",
   authors: {name: "Dr. Eliseu Amaral"},
   robots: "index, follow",
-  icons: {icon: "icon", href: "/favicon.ico"}
+  icons: {icon: "icon", href: "/favicon.ico"},
+  openGraph : {
+    title: "Dr. Eliseu Amaral - Consultório Odontológico",
+    description: "Especialista em Cirurgia e Implantodontia. Agende sua consulta hoje mesmo!",
+    url: "https://www.eliseuamaraldentista.com.br",
+    siteName: "Dr. Eliseu Amaral",
+    images: []
+  }
 };
 
 export default function RootLayout({
@@ -31,7 +44,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" />
       </head>
 
-      <body className={poppins.className}>
+      <body className={`${poppins.variable} ${lora.variable}`}>
         <StyledComponentsRegistry>
           {children}
           </StyledComponentsRegistry>
