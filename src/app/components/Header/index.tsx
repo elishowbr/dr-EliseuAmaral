@@ -9,7 +9,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 5) {
+      if (window.scrollY > 50) {
         setShrunk(true);
       } else {
         setShrunk(false);

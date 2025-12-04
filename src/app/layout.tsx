@@ -19,7 +19,7 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "Dr. Eliseu Amaral",
   description: "Consultório Odontológico",
-  keywords: "cirurgia, cirurgião-dentista, dentista, saúde bucal, implantodontia, periodontia, endodontia, reabilitação oral, próteses, cirurgias, consulta odontológica, dentista fortaleza",
+  keywords: ["Odontologia", "Dentista", "Cirurgia", "Implantodontia", "Saúde Bucal", "Consultório Odontológico", "Dr. Eliseu Amaral", "Tratamentos Dentários", "Estética Dental", "Clínica Odontológica", "Cuidados com os Dentes", "cirurgião-dentista", "periodontia", "endodontia", "reabilitação oral", "próteses", "cirurgias", "consulta odontológica", "dentista fortaleza"],
   authors: {name: "Dr. Eliseu Amaral"},
   robots: "index, follow",
   icons: {icon: "icon", href: "/favicon.ico"},
