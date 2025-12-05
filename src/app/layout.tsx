@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     siteName: "Dr. Eliseu Amaral",
     images: []
   }
+};
 
 export default function RootLayout({
   children,
