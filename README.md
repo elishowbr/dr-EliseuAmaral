@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦷 Dr. Eliseu Amaral - Website Institucional
 
-## Getting Started
+![Project Status](https://img.shields.io/badge/status-online-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Tech](https://img.shields.io/badge/tech-Next.js%20%7C%20Tailwind-black)
 
-First, run the development server:
+Website institucional desenvolvido para apresentar os serviços odontológicos do **Dr. Eliseu Amaral** (CRO-CE 2354). O projeto tem como objetivo centralizar informações sobre especialidades, trajetória profissional e facilitar o agendamento de consultas através de uma interface limpa, moderna e responsiva.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔗 **Acesse o site:** [www.eliseuamaraldentista.com.br](https://www.eliseuamaraldentista.com.br)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Objetivo do Projeto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Criar uma presença digital sólida que reflita a filosofia de atendimento humanizado e holístico do Dr. Eliseu, conectando pacientes a tratamentos de alta complexidade como **Implantodontia** e **Reabilitação Oral**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Funcionalidades e Seções
 
-## Learn More
+* **Apresentação Profissional:** Seção "Sobre Mim" detalhando a formação na UFC (1990) e a vasta experiência no serviço público (FUNASA) e privado.
+* **Catálogo de Especialidades:** Cards interativos apresentando serviços como:
+    * Implantodontia
+    * Reabilitação Oral
+    * Próteses
+    * Cirurgias, Endodontia e Periodontia
+* **Facilidade de Contato:** Botões de ação rápida (CTA) para agendamento via WhatsApp e telefone.
+* **Localização:** Integração com mapas e endereço detalhado.
+* **Design Responsivo:** Otimizado para funcionar perfeitamente em celulares, tablets e desktops.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tecnologias Utilizadas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Este projeto foi construído com foco em performance e SEO:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Frontend:** [Next.js](https://nextjs.org/) (React)
+* **Estilização:** [Tailwind CSS](https://tailwindcss.com/) - para um design moderno e customizável.
+* **Ícones:** [Lucide React / Heroicons] *(ajuste conforme necessário)*
+* **Deploy:** Vercel
