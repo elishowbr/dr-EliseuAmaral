@@ -10,6 +10,7 @@ import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Rodape } from "./components/Footer";
 import { Cards } from "./components/Cards";
+import { Slogan } from "./components/Slogan";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <Cards/>
         <Especialidades/>
         <About/>
+        <Slogan/>
         <Contact/>
         <Rodape />
       </ThemeProvider>

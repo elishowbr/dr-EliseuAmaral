@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 export function Header() {
 
   const [isShrunk, setShrunk] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +24,19 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
 
   return (
     <Head>
@@ -38,11 +52,24 @@ export function Header() {
       </div>
 
       <div className="headerInfo">
-        <nav>
-          <a href="#especialidades">Especialidades</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#slogan">Objetivo</a>
-          <a href="#contact">Contato</a>
+        <button
+          type="button"
+          className={`menuButton ${isMenuOpen ? 'open' : ''}`}
+          aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="menu"
+          onClick={() => setMenuOpen(!isMenuOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav id="menu" className={isMenuOpen ? 'open' : ''}>
+          <a href="#especialidades" onClick={closeMenu}>Especialidades</a>
+          <a href="#sobre" onClick={closeMenu}>Sobre</a>
+          <a href="#slogan" onClick={closeMenu}>Objetivo</a>
+          <a href="#contact" onClick={closeMenu}>Contato</a>
         </nav>
       </div>
     </Head>

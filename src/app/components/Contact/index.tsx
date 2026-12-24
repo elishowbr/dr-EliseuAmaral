@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ContactSection } from "./styles";
+import { WHATSAPP_URL } from "@/app/lib/contact";
 
 export function Contact() {
   return (
@@ -27,7 +28,7 @@ export function Contact() {
           <li>
             <Image src={"/icons/whatsapp.svg"} alt="" width={25} height={25} />
             <a
-              href="https://wa.me/85988994048?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!" target="_blank">
+              href={WHATSAPP_URL} target="_blank">
               Contato via Whatsapp
             </a>
           </li>

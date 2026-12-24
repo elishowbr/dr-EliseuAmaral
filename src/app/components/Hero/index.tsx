@@ -1,4 +1,5 @@
 import { Hero } from "./styles";
+import { WHATSAPP_URL } from "@/app/lib/contact";
 
 export function HeroSection() {
   return (
@@ -12,7 +13,7 @@ export function HeroSection() {
             Conhecer Soluções
           </a>
 
-          <a href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!" target="_blank" className="hero-button">
+          <a href={WHATSAPP_URL} target="_blank" className="hero-button">
             Agendar Consulta
           </a>
         </div>

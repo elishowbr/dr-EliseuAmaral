@@ -63,6 +63,7 @@ export const SloganSection = styled.section`
 
 @media (min-width: 375px) or (max-width: 375px) {
     flex-direction: column;
+    align-items: center;
     padding-block: 6rem;
 
     .objectiveInfo {
@@ -80,13 +81,11 @@ export const SloganSection = styled.section`
 
     @media (min-width: 1440px) {
         flex-direction: row;
+        align-items: stretch;
         padding-inline: 15vw;
         
         .objectiveInfo {
             width: 42rem;
-            background-color: red;
         }
     }
 `;
-
-/* TODO SLOGAN */
