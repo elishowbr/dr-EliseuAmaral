@@ -1,59 +1,50 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
+import { Section } from "../ui";
 
-export const FirstVisitSection = styled.section`
-  padding: 3.5rem 5vw 2rem;
+const { color, media, space } = defaultTheme;
 
+export const FirstVisitSection = styled(Section)`
   h2 {
-    margin-bottom: 2rem;
+    max-width: 16ch;
+    margin-bottom: ${space.lg};
   }
 
   ol {
     display: grid;
-    gap: 2rem;
-    list-style: none;
+    gap: ${space.lg};
     counter-reset: step;
   }
 
   li {
-    position: relative;
-    padding-left: 3.75rem;
     counter-increment: step;
 
     &::before {
       content: counter(step);
-      position: absolute;
-      left: 0;
-      top: -0.35rem;
-      color: ${defaultTheme.blue_400};
-      font-family: var(--font-lora);
-      font-size: 3rem;
-      line-height: 1;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: ${space.sm};
+      background-color: ${color.cobalt};
+      color: ${color.white};
+      font-size: 1.5rem;
+      font-weight: 800;
     }
   }
 
   h3 {
-    margin-bottom: 0.4rem;
-    color: ${defaultTheme.blue_600};
-    font-size: 1.15rem;
-    font-weight: 600;
+    margin-bottom: ${space.xs};
   }
 
   p {
-    max-width: 42ch;
-    line-height: 1.6;
+    max-width: 40ch;
   }
 
-  @media (min-width: 1024px) {
-    padding-block: 5rem 2rem;
-
+  ${media.desktop} {
     ol {
       grid-template-columns: repeat(3, 1fr);
-      gap: 3rem;
+      gap: ${space.xl};
     }
-  }
-
-  @media (min-width: 1440px) {
-    padding-inline: 15vw;
   }
 `;

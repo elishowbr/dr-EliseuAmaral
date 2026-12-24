@@ -1,4 +1,5 @@
 import { FaqSection } from "./styles";
+import { TextLink } from "../ui";
 import { WHATSAPP_URL } from "@/app/lib/contact";
 
 const questions = [
@@ -35,7 +36,7 @@ export function Faq() {
       <div className="faqIntro">
         <h2>Dúvidas frequentes</h2>
         <p>
-          Não achou a sua? <a href={WHATSAPP_URL} target="_blank" rel="noopener">Pergunte pelo WhatsApp</a>.
+          Não achou a sua? <TextLink href={WHATSAPP_URL} target="_blank" rel="noopener">Pergunte pelo WhatsApp</TextLink>.
         </p>
       </div>
 

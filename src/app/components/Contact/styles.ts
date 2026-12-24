@@ -1,125 +1,54 @@
-import { defaultTheme } from '@/app/styles/theme/default';
-import { styled } from 'styled-components'
+import { defaultTheme } from "@/app/styles/theme/default";
+import { styled } from "styled-components";
+import { Section } from "../ui";
 
-export const ContactSection = styled.section` 
+const { color, media, space } = defaultTheme;
 
-  & h2 {
-    margin-bottom: 1.5rem;
+export const ContactSection = styled(Section)`
+  display: grid;
+  gap: ${space.lg};
+
+  dl {
+    display: grid;
+    gap: ${space.md};
+    margin-block: ${space.lg};
   }
 
-  .hours p {
-    max-width: 40ch;
-    color: ${defaultTheme.white};
-    line-height: 1.6;
+  dt {
+    font-weight: 700;
   }
 
-  & #contact-container {
+  dd {
+    max-width: 44ch;
+  }
+
+  .contactActions {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 1rem 0;
-    background-color: ${defaultTheme.blue_400};
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    & ul {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-
-      & li {
-        display: flex;
-        gap: 0.75rem;
-
-        & a {
-          color: white;
-
-          &:hover {
-            text-decoration: underline;
-            color: white;
-          }
-        }
-      }
-    }
-
-    & .contact-map {
-      border-radius: 8px;
-      height: 25rem;
-    }
+    gap: ${space.md};
   }
 
-/* Smartphones médios e grandes */
-@media (min-width: 375px) or (max-width: 375px) {
-  padding-block: 4rem;
-
-  h2 {
-    padding-inline: 5vw;
-  }
-
-  #contact-container{
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    border-radius: 0;
-  }
-
-  ul {
-      width: 90vw;
-  }
-
-  .contact-map{
-      width: 90vw;
-  }
-}
-
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-  padding-inline: 5vw;
-  padding-bottom: 6rem;
-
-  h2 {
-    padding-inline: 0;
-  }
-
-  #contact-container {
-    border-radius: 8px;
-    padding: 1.5rem;
-  }
-
-  ul, .contact-map {
+  iframe {
     width: 100%;
-  }
-}
-
-@media (min-width: 1024px) {
-
-  h2 {
-  text-align: start;
-  padding-top: 3rem;
+    height: 22rem;
+    border: 0;
+    background-color: ${color.ice};
   }
 
-  #contact-container {
-    flex-direction: row;
-    border-radius: 8px;
-    padding-inline: 1.5rem;
+  ${media.tablet} {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
-  ul {
-    width: 40%;
-  }
+  ${media.desktop} {
+    grid-template-columns: 1fr 1fr;
+    gap: ${space.xl};
 
-  .contact-map {
-    width: 50%;
+    iframe {
+      height: 100%;
+      min-height: 28rem;
+    }
   }
-
-}
-
-  @media (min-width: 1440px) {
-      padding-inline: 15vw;
-      padding-bottom: 6rem;
-      
-      & h2 {
-          padding-top: 2rem;
-      }
-  }
-`;  
+`;

@@ -1,30 +1,30 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
+import { Split } from "../ui";
 
-export const FaqSection = styled.section`
-  display: grid;
-  gap: 2rem;
-  padding: 3.5rem 5vw 0;
+const { color, grout, space } = defaultTheme;
 
-  .faqIntro {
-    h2 {
-      margin-bottom: 0.75rem;
-    }
+export const FaqSection = styled(Split)`
+  .faqIntro h2 {
+    margin-bottom: ${space.sm};
+  }
 
-    a {
-      color: ${defaultTheme.blue};
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+  .faqList {
+    display: grid;
+    gap: ${grout};
+    align-content: start;
   }
 
   details {
-    border-bottom: 1px solid ${defaultTheme.softblue};
+    background-color: ${color.mist};
+
+    &[open] {
+      background-color: ${color.ice};
+    }
 
     p {
       max-width: 65ch;
-      padding-bottom: 1.25rem;
-      line-height: 1.6;
+      padding: 0 ${space.md} ${space.md};
     }
   }
 
@@ -32,11 +32,9 @@ export const FaqSection = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1.1rem;
-    color: ${defaultTheme.blue_600};
-    font-size: 1.05rem;
-    font-weight: 500;
+    gap: ${space.sm};
+    padding: 1.1rem ${space.md};
+    font-weight: 700;
     cursor: pointer;
     list-style: none;
 
@@ -47,31 +45,20 @@ export const FaqSection = styled.section`
     &::after {
       content: "";
       flex: none;
-      width: 0.6rem;
-      height: 0.6rem;
-      margin-right: 0.25rem;
-      border-right: 2px solid ${defaultTheme.blue_400};
-      border-bottom: 2px solid ${defaultTheme.blue_400};
-      transform: rotate(45deg);
+      width: 0.65rem;
+      height: 0.65rem;
+      border-right: 3px solid ${color.cobalt};
+      border-bottom: 3px solid ${color.cobalt};
+      transform: translateY(-25%) rotate(45deg);
       transition: transform 0.2s;
     }
 
     &:hover {
-      color: ${defaultTheme.blue_400};
+      color: ${color.cobalt};
     }
   }
 
   details[open] summary::after {
-    transform: rotate(-135deg);
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-    padding-top: 5rem;
-  }
-
-  @media (min-width: 1440px) {
-    padding-inline: 15vw;
+    transform: translateY(25%) rotate(-135deg);
   }
 `;

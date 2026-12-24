@@ -1,68 +1,74 @@
-import { createGlobalStyle } from 'styled-components'
-import { defaultTheme } from './theme/default';
+import { createGlobalStyle } from "styled-components";
+import { defaultTheme } from "./theme/default";
+
+const { color, font } = defaultTheme;
 
 export const GlobalStyle = createGlobalStyle`
-
-  *{
-    padding: 0;
-    margin: 0;
+  * {
     box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
     scroll-behavior: smooth;
+    /* Altura do cabeçalho fixo, para ele não cobrir os títulos */
+    scroll-padding-top: 4.75rem;
   }
 
-  html,body{
-    background-color: ${defaultTheme.white_200};
-    font-family: var(--font-poppins);
+  body {
+    overflow-x: clip;
+    background-color: ${color.white};
+    color: ${color.ink};
+    font-family: var(--font-onest), system-ui, sans-serif;
+    font-size: ${font.body};
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
-
-  /* Evita que o cabeçalho fixo cubra o título ao usar os links do menu */
-  @media (max-width: 1023px) {
-    html{
-      scroll-padding-top: 5rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *{
-      scroll-behavior: auto;
-    }
-  }
-
-  a{
-    text-decoration: none;
-    color: #000000;
-  }
-
-  h1{
-    font-size: 2.5rem;
-  }
-
-  h2{
-    color: ${defaultTheme.blue_600};
-    font-family: var(--font-lora);
-    font-size: clamp(1.85rem, 4vw, 2.5rem);
-    font-weight: 400;
-    line-height: 1.2;
+  h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
-  p{
-    font-size: 1rem;
+  p {
+    text-wrap: pretty;
   }
 
-  ul{
+  h2 {
+    font-size: ${font.title};
+  }
+
+  h3 {
+    font-size: ${font.subtitle};
+    font-weight: 700;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul, ol {
     list-style: none;
   }
 
-  :focus-visible{
-    outline: 3px solid ${defaultTheme.lightblue};
-    outline-offset: 2px;
+  img {
+    display: block;
+    object-fit: cover;
   }
 
-  footer {
-    background-color: #D2DDE3;
+  :focus-visible {
+    outline: 3px solid ${color.cobalt};
+    outline-offset: 3px;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 `;

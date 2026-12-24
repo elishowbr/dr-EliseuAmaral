@@ -5,14 +5,14 @@ import { GlobalStyle } from "./styles/Global";
 import { defaultTheme } from "./styles/theme/default";
 import { Header } from "./components/Header";
 import { HeroSection } from "./components/Hero";
-import { Especialidades } from "./components/Main";
+import { Specialties } from "./components/Specialties";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Rodape } from "./components/Footer";
 import { FirstVisit } from "./components/FirstVisit";
 import { Faq } from "./components/Faq";
 import { WhatsappButton } from "./components/WhatsappButton";
-import { Slogan } from "./components/Slogan";
+import { Fear } from "./components/Fear";
 
 export default function Home() {
   return (
@@ -22,9 +22,9 @@ export default function Home() {
         <Header /> 
         <HeroSection/>
         <FirstVisit/>
-        <Especialidades/>
+        <Specialties/>
         <About/>
-        <Slogan/>
+        <Fear/>
         <Faq/>
         <Contact/>
         <Rodape />

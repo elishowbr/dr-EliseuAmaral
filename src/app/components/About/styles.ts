@@ -1,96 +1,79 @@
 import { defaultTheme } from "@/app/styles/theme/default";
-import styled from "styled-components";
+import { styled } from "styled-components";
+import { Section } from "../ui";
 
-export const AboutMe = styled.section`
+const { color, media, space } = defaultTheme;
+
+export const AboutMe = styled(Section)`
   display: grid;
-  gap: 2rem;
-  padding: 3.5rem 5vw 4rem;
+  gap: ${space.lg};
 
   .aboutPhoto img {
-    display: block;
     width: 100%;
-    height: 14rem;
-    border-radius: 8px;
-    object-fit: cover;
+    height: 15rem;
   }
 
   h2 {
-    margin-bottom: 1rem;
-  }
-
-  .aboutLead {
-    max-width: 48ch;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    margin-bottom: ${space.sm};
   }
 
   dl {
     display: grid;
-    gap: 1rem;
-    margin-block: 1.75rem;
+    gap: ${space.sm};
+    margin-block: ${space.lg};
 
     div {
       display: grid;
-      grid-template-columns: 4.5rem 1fr;
-      gap: 1rem;
+      grid-template-columns: 5rem 1fr;
+      gap: ${space.sm};
       align-items: baseline;
     }
 
     dt {
-      color: ${defaultTheme.blue_400};
-      font-family: var(--font-lora);
+      color: ${color.cobalt};
       font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.2;
-    }
-
-    dd {
-      max-width: 52ch;
-      line-height: 1.6;
     }
   }
 
   details {
     h3 {
-      margin-block: 1.25rem 0.4rem;
-      color: ${defaultTheme.blue_600};
-      font-size: 1.1rem;
-      font-weight: 600;
+      margin-block: ${space.md} ${space.xs};
     }
 
     p {
       max-width: 65ch;
       margin-bottom: 0.75rem;
-      line-height: 1.6;
     }
   }
 
   summary {
     width: fit-content;
-    color: ${defaultTheme.blue};
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: ${color.cobalt};
+    font-weight: 700;
     cursor: pointer;
-  }
 
-  @media (min-width: 768px) {
-    .aboutPhoto img {
-      height: 20rem;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
   }
 
-  @media (min-width: 1024px) {
-    grid-template-columns: 2fr 3fr;
-    gap: 4rem;
+  ${media.tablet} {
+    .aboutPhoto img {
+      height: 22rem;
+    }
+  }
+
+  ${media.desktop} {
+    grid-template-columns: 1fr 1fr;
+    gap: ${space.xl};
     align-items: start;
-    padding-block: 5rem;
 
     .aboutPhoto img {
-      height: 28rem;
+      height: 30rem;
     }
-  }
-
-  @media (min-width: 1440px) {
-    padding-inline: 15vw;
   }
 `;

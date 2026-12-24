@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AboutMe } from "./styles";
+import { Lead } from "../ui";
 
 export function About() {
   return (
@@ -15,9 +16,9 @@ export function About() {
 
       <div className="aboutText">
         <h2>Sobre mim</h2>
-        <p className="aboutLead">
+        <Lead>
           Não separo o dente da pessoa. Cada atendimento considera a sua saúde, a sua rotina e o que você espera do tratamento.
-        </p>
+        </Lead>
 
         <dl>
           <div>
@@ -51,6 +52,9 @@ export function About() {
           <p>Minha abordagem à odontologia transcende o tratamento convencional. Acredito firmemente que o <strong>cuidado odontológico deve ir além da estética e da funcionalidade</strong>, representando um aspecto fundamental da saúde integral.</p>
 
           <p>Para mim, é impossível separar o ser humano de seu contexto biológico, psicológico e social. Esta <strong>visão holística</strong> guia cada atendimento, buscando harmonia entre todos estes aspectos na vida do paciente.</p>
+
+          <h3>Meu objetivo</h3>
+          <p>Minha atuação vai além da reabilitação oral: envolve o acompanhamento completo das condições de saúde, sempre em busca de resultados que efetivamente <strong>melhorem a qualidade de vida</strong> de cada pessoa que confia em meus cuidados.</p>
         </details>
       </div>
     </AboutMe>
