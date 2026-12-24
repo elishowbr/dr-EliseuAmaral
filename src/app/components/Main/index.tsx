@@ -10,7 +10,7 @@ const especialidades = [
     alt: "",
     exampleImg : "/images/saiba-mais.jpg",
     descricao:
-      "Clique nos itens ao lado para conhecer um pouco mais sobre minhas especialidades de trabalho!",
+      "Escolha uma das especialidades para conhecer um pouco mais sobre o meu trabalho!",
   },
   {
     id : "implantodontia",
@@ -84,15 +84,17 @@ export function Especialidades() {
             }
             
             return (
-              <li
-                key={index}
-                id={item.id}
-                className="specialtyitem"
-                tabIndex={0}
-                onFocus={() => setSelect(item)}
-              >
-                <Image src={item.pathIcon} alt={item.alt} width={50} height={50} />
-                <h3>{item.name}</h3>
+              <li key={index}>
+                <button
+                  type="button"
+                  id={item.id}
+                  className="specialtyitem"
+                  aria-pressed={select.id === item.id}
+                  onClick={() => setSelect(item)}
+                >
+                  <Image src={item.pathIcon} alt="" width={50} height={50} />
+                  <span>{item.name}</span>
+                </button>
               </li>
             );
           })}

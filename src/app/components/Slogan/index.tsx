@@ -1,4 +1,5 @@
 import { SloganSection } from "./styles";
+import { WHATSAPP_URL } from "@/app/lib/contact";
 import { Oooh_Baby } from "next/font/google";
 
 
@@ -24,7 +25,7 @@ export function Slogan() {
                             <h3 className={babyFont.className}>{frase}</h3>
                             <h4>Eliseu Amaral</h4>
                         </div>
-                        <a id="wppContact" href="https://wa.me/85988989216?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação!" target="_blank">Agende sua Consulta</a>
+                        <a id="wppContact" href={WHATSAPP_URL} target="_blank">Agende sua Consulta</a>
                     </div>
             </div>
 

@@ -64,17 +64,25 @@ export const Main = styled.main`
       border-radius: 8px;
       background-color: ${defaultTheme.white};
       border: 1px solid ${defaultTheme.blue_600};
-      transition: background-color 0.2s, color 0.2s, outline 0.05s ease-in-out, margin 0.3s;
+      color: ${defaultTheme.black};
+      font-family: inherit;
+      font-size: 1.17rem;
+      font-weight: 500;
+      text-align: start;
+      transition: background-color 0.2s, color 0.2s, outline 0.05s ease-in-out;
 
-      & h3 {
-        font-weight: 500;
+      &:focus-visible {
+        box-shadow: 0 0 0 4px ${defaultTheme.softblue};
       }
 
-      &:focus {
-        box-shadow: 0 0 0 2px ${defaultTheme.blue_400};
+      &[aria-pressed="true"] {
         background-color: ${defaultTheme.blue_600};
         color: ${defaultTheme.white};
-        margin-left: 2rem;
+
+        & img {
+          background-color: ${defaultTheme.white};
+          border-radius: 6px;
+        }
       }
 
       &:hover {
@@ -94,15 +102,16 @@ export const Main = styled.main`
     }
 
     .servicos {
-      flex-direction: column-reverse;
+      flex-direction: column;
+      gap: 1.5rem;
     }
 
     .specialtys {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       align-self: center;
-      grid-column-gap: 24px;
-      grid-row-gap: 1rem;
+      gap: 0.75rem;
+      width: 90vw;
       max-width: 400px;
 
       img {
@@ -112,17 +121,11 @@ export const Main = styled.main`
 
 
       .specialtyitem {
-        width: 3.5rem;
-        margin: 0;
-        padding-left: 0.8rem;
-        justify-self: center;
-
-        &:focus {
-        margin-left: 0rem;
-      }
-        h3 {
-          display: none;
-        }
+        width: 100%;
+        height: 100%;
+        gap: 8px;
+        padding: 0.75rem 0.6rem;
+        font-size: 0.9rem;
       }
     }
 
@@ -147,19 +150,7 @@ export const Main = styled.main`
 
     .specialtys {
       max-width: 32rem;
-      grid-gap: 8px;
-      grid-template-columns: repeat(6, 1fr);
-
-
-      img {
-        width: 3rem;
-      }
-
-      .specialtyitem {
-        width: 5rem;
-        height: 5rem;
-        padding-left: 1rem;
-      }
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .card {
@@ -187,23 +178,23 @@ export const Main = styled.main`
     }
 
     .specialtys {
-      margin-right: 0rem;
       display: flex;
-      
-      .specialtyitem{
-        width: 24rem;
-        padding: 0.75rem 0.5rem;
+      width: fit-content;
+      max-width: none;
+      align-self: stretch;
 
-
-      h3 {
-        display: block;
+      img {
+        width: 3rem;
       }
 
-      &:focus {
-        margin-left: 0rem;
+      .specialtyitem {
+        width: 24rem;
+        height: auto;
+        gap: 12px;
+        padding: 0.75rem 0.5rem;
+        font-size: 1.17rem;
       }
     }
-    }      
 
     .card {
       max-width: 38rem;

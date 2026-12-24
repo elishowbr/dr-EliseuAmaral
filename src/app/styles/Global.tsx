@@ -17,6 +17,13 @@ export const GlobalStyle = createGlobalStyle`
   }
 
 
+  /* Evita que o cabeçalho fixo cubra o título ao usar os links do menu */
+  @media (max-width: 1023px) {
+    html{
+      scroll-padding-top: 5rem;
+    }
+  }
+
   a{
     text-decoration: none;
     color: #000000;

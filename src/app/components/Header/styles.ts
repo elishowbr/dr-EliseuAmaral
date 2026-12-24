@@ -116,9 +116,59 @@ export const Head = styled.header`
   }
 
   .headerInfo {
+    & .menuButton {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: none;
+      cursor: pointer;
+
+      & span {
+        width: 26px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: ${defaultTheme.blue_600};
+        transition: transform 0.2s, opacity 0.2s;
+      }
+
+      &.open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      &.open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      &.open span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+    }
+
     & nav {
-    display: none;
-  }
+      display: none;
+    }
+
+    & nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0.5rem 1rem 1rem;
+      background-color: ${defaultTheme.white_200};
+      box-shadow: 0px 6px 6px 0px rgba(0, 0, 0, 0.2);
+
+      & a {
+        padding: 0.75rem 0.5rem;
+      }
+    }
   }
 }
 
@@ -177,11 +227,20 @@ export const Head = styled.header`
     .headerInfo {
       margin: 0;
 
-    & nav {
+    & .menuButton {
+      display: none;
+    }
+
+    & nav, & nav.open {
       display: flex;
+      flex-direction: row;
+      position: static;
+      padding: 0;
+      box-shadow: none;
       gap: 1rem;
 
         a {
+          padding: 0.3rem 0.5rem;
           font-size: 1rem;
         }
       }
