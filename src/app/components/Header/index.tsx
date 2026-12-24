@@ -69,6 +69,7 @@ export function Header() {
           <a href="#especialidades" onClick={closeMenu}>Especialidades</a>
           <a href="#sobre" onClick={closeMenu}>Sobre</a>
           <a href="#slogan" onClick={closeMenu}>Objetivo</a>
+          <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
           <a href="#contact" onClick={closeMenu}>Contato</a>
         </nav>
       </div>

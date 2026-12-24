@@ -1,156 +1,162 @@
 import { defaultTheme } from "@/app/styles/theme/default";
-import { styled } from "styled-components";
+import { keyframes, styled } from "styled-components";
+
+const reveal = keyframes`
+  from { clip-path: ellipse(100% 0% at 50% 0%); }
+  to { clip-path: ellipse(100% 100% at 50% 0%); }
+`;
 
 export const Hero = styled.section`
   display: flex;
-  flex-flow: column;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  background-position: center;
-  background-size: cover;
-  background-image: url("images/foto.jpg");
-  background-color: rgba(0, 0, 0, 0.3);
-  background-blend-mode: multiply;
-  text-align: center;
+  flex-direction: column;
+  background-color: ${defaultTheme.blue_600};
+  color: ${defaultTheme.white};
 
-  & h1 {
-    color: ${defaultTheme.white};
-    font-family: var(--font-lora);
-    font-weight: 400;
-
-    &:focus {
-      box-shadow: none;
-    }
-  }
-
-  & h3 {
-    color: ${defaultTheme.white_200};
-    font-weight: 400;
-    line-height: 1.5;
-    background: linear-gradient(0deg,${defaultTheme.drkblue} 0%, ${defaultTheme.blue}  100%);
-    border-radius: 6px;
-    padding: 0.5rem 1rem;
-  }
-
-  & .hero-buttons {
+  .heroText {
     display: flex;
-    justify-content: space-around;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 2.5rem 5vw;
+  }
 
-    & .hero-button {
-    color: ${defaultTheme.white};
+  h1 {
+    max-width: 16ch;
+    font-family: var(--font-lora);
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
     font-weight: 400;
-    font-size: 1.15rem;
-    border-radius: 6px;
-    transition: background-color 0.3s, border 0.3s, color 0.3s;
-    line-height: 1.20;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
 
-    &:focus {
-      box-shadow: none;
+  .heroLead {
+    max-width: 44ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .heroHours {
+    color: ${defaultTheme.softblue};
+    line-height: 1.5;
+  }
+
+  .heroButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+
+    a {
+      flex: 1 1 14rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      text-align: center;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    &:first-of-type {
-      border: 2px solid ${defaultTheme.white_200};
+    .primary {
+      background-color: ${defaultTheme.white};
+      color: ${defaultTheme.blue_600};
+
       &:hover {
-        border: 2px solid ${defaultTheme.softblue};
-        color: ${defaultTheme.lightblue};
-        background-color: ${defaultTheme.fundo};
+        background-color: ${defaultTheme.softblue};
       }
     }
 
-    &:last-of-type {
-      background-color: ${defaultTheme.blue_400};
-      
+    .secondary {
+      border: 1px solid ${defaultTheme.softblue};
+      color: ${defaultTheme.white};
+
       &:hover {
-        background-color: ${defaultTheme.lightblue};
+        background-color: ${defaultTheme.drkblue};
       }
     }
-}
-}
+  }
 
-/* Smartphones médios e grandes */
-@media (min-width: 375px) or (max-width: 375px) {
-    gap: 1rem;
+  /* A borda de baixo da foto repete a curva do sorriso do logo */
+  .heroPhoto {
+    height: 22rem;
+    background: linear-gradient(${defaultTheme.blue_600} 60%, ${defaultTheme.white_200} 60%);
 
-    & h1 {
-      width: 90vw;
-      padding-top: 2rem;
-      font-size: 2rem;
+    .photoFrame {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      clip-path: ellipse(100% 100% at 50% 0%);
     }
 
-    & h3 {
-      width: 90vw;
-      font-size: 1rem;
-      margin-bottom: 1rem;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 12%;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .heroText {
+      padding-block: 4rem;
     }
 
-    & .hero-buttons{
-      flex-direction: column;
-      gap: 1rem;
-      width: 90vw;
-      padding-bottom: 2rem;
+    .heroButtons a {
+      flex: 0 1 auto;
+    }
 
-      .hero-button{
-        padding: 0.75rem 1rem;
+    .heroPhoto {
+      height: 30rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4rem;
+    min-height: min(80vh, 44rem);
+    padding-inline: 5vw;
+
+    .heroText {
+      flex: 1 1 55%;
+      justify-content: center;
+      gap: 1.5rem;
+      padding-inline: 0;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 4.6vw, 4.25rem);
+    }
+
+    .heroPhoto {
+      flex: 0 1 26rem;
+      height: auto;
+      padding-bottom: 3rem;
+      background: none;
+
+      /* Aproxima o enquadramento do dentista */
+      img {
+        position: absolute;
+        top: 0;
+        left: -14%;
+        width: 128%;
+        height: 128%;
       }
     }
-}
-
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-
-  height: 60vh;
-
-  h1 {
-    padding-top: 0;
-    font-size: 3rem;
-    width: 80vw;
   }
 
-  h3 {
-    font-size: 1.10rem;
-    width: 70vw;
-  }
+  @media (min-width: 1440px) {
+    padding-inline: 15vw;
 
-    & .hero-buttons{
-      flex-direction: row;
-      width: 70vw;
-      
-      .hero-button{
-        padding: 0.75rem 2rem;
-        font-size: 1.1rem;
-      }
-    }
-}
-
-@media (min-width: 1024px) {
-  height: 80vh;
-
-  .hero-buttons {
-    width: 40vw;
-  }
-}
-
-@media (min-width: 1440px) {
-
-  h1 {
-    font-size: 4rem;
-    width: 55vw;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    width: 40vw;
-    margin-bottom: 2rem;
-  }
-
-  .hero-buttons{
-    gap: 2rem;
-
-    .hero-button{
-      padding: 0.75rem 2.5rem;
-      font-size: 1.15rem;
+    .heroPhoto {
+      flex-basis: 30rem;
     }
   }
-}
+
+  @media (prefers-reduced-motion: no-preference) {
+    .photoFrame {
+      animation: ${reveal} 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
 `;

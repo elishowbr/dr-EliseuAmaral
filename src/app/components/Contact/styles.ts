@@ -4,7 +4,13 @@ import { styled } from 'styled-components'
 export const ContactSection = styled.section` 
 
   & h2 {
-    color: ${defaultTheme.blue_600};
+    margin-bottom: 1.5rem;
+  }
+
+  .hours p {
+    max-width: 40ch;
+    color: ${defaultTheme.white};
+    line-height: 1.6;
   }
 
   & #contact-container {
@@ -46,6 +52,10 @@ export const ContactSection = styled.section`
 @media (min-width: 375px) or (max-width: 375px) {
   padding-block: 4rem;
 
+  h2 {
+    padding-inline: 5vw;
+  }
+
   #contact-container{
     display: flex;
     flex-direction: column;
@@ -67,16 +77,17 @@ export const ContactSection = styled.section`
   padding-inline: 5vw;
   padding-bottom: 6rem;
 
-  #contact-container { 
+  h2 {
+    padding-inline: 0;
+  }
+
+  #contact-container {
     border-radius: 8px;
+    padding: 1.5rem;
   }
 
-  ul {
-    width: 40%;
-  }
-
-  .contact-map{
-      width: 50%;
+  ul, .contact-map {
+    width: 100%;
   }
 }
 
@@ -85,14 +96,20 @@ export const ContactSection = styled.section`
   h2 {
   text-align: start;
   padding-top: 3rem;
-  margin-bottom: 0;
-  padding-bottom: 0;
   }
 
   #contact-container {
     flex-direction: row;
     border-radius: 8px;
-    padding-inline: 1rem;
+    padding-inline: 1.5rem;
+  }
+
+  ul {
+    width: 40%;
+  }
+
+  .contact-map {
+    width: 50%;
   }
 
 }

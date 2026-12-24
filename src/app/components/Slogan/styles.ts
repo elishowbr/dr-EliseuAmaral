@@ -8,7 +8,6 @@ export const SloganSection = styled.section`
 
     & h2, p, h3 {
         color: ${defaultTheme.white_200};
-        text-align: justify;
         line-height: 1.6;
     }
 
@@ -64,7 +63,7 @@ export const SloganSection = styled.section`
 @media (min-width: 375px) or (max-width: 375px) {
     flex-direction: column;
     align-items: center;
-    padding-block: 6rem;
+    padding-block: 4rem;
 
     .objectiveInfo {
         max-width: 90vw;

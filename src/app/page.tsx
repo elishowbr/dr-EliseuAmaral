@@ -9,7 +9,9 @@ import { Especialidades } from "./components/Main";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Rodape } from "./components/Footer";
-import { Cards } from "./components/Cards";
+import { FirstVisit } from "./components/FirstVisit";
+import { Faq } from "./components/Faq";
+import { WhatsappButton } from "./components/WhatsappButton";
 import { Slogan } from "./components/Slogan";
 
 export default function Home() {
@@ -19,12 +21,14 @@ export default function Home() {
         <GlobalStyle />
         <Header /> 
         <HeroSection/>
-        <Cards/>
+        <FirstVisit/>
         <Especialidades/>
         <About/>
         <Slogan/>
+        <Faq/>
         <Contact/>
         <Rodape />
+        <WhatsappButton/>
       </ThemeProvider>
     </>
   );

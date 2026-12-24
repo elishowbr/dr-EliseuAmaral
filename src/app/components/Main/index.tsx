@@ -1,17 +1,9 @@
 import { useState } from "react";
 import { Main } from "./styles";
+import { whatsappUrl } from "@/app/lib/contact";
 import Image from "next/image";
 
 const especialidades = [
-  {
-    id : "padrao",
-    name: "Saiba Mais",
-    pathIcon: "",
-    alt: "",
-    exampleImg : "/images/saiba-mais.jpg",
-    descricao:
-      "Escolha uma das especialidades para conhecer um pouco mais sobre o meu trabalho!",
-  },
   {
     id : "implantodontia",
     name: "Implantodontia",
@@ -68,8 +60,11 @@ const especialidades = [
   }
 ];
 
+// Começa em Cirurgias porque a foto não destaca o rosto de nenhum paciente.
+const especialidadeInicial = especialidades.find((item) => item.id === "cirurgias") ?? especialidades[0];
+
 export function Especialidades() {
-  const [select, setSelect] = useState(especialidades[0]);
+  const [select, setSelect] = useState(especialidadeInicial);
 
   return (
     <Main id="especialidades">
@@ -78,11 +73,6 @@ export function Especialidades() {
 
         <ul className="specialtys">
           {especialidades.map((item, index) => {
-
-            if (item.id == 'padrao') {
-              return 
-            }
-            
             return (
               <li key={index}>
                 <button
@@ -113,6 +103,13 @@ export function Especialidades() {
           <div id="textCard">
             <h3 id="titleCard">{select.name}</h3>
             <p>{select.descricao}</p>
+            <a
+              href={whatsappUrl(`Olá! Gostaria de saber mais sobre ${select.name}.`)}
+              target="_blank"
+              rel="noopener"
+            >
+              Perguntar sobre {select.name}
+            </a>
           </div>
 
         </article>

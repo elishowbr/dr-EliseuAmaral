@@ -36,7 +36,7 @@ box-shadow: 0px 5px 3px rgba(0,0,0,0.2) inset;
 /* Revisado! */
 /* Smartphones médios e grandes */
 @media (min-width: 375px) or (max-width: 375px) {
-    padding: 2rem 5vw;
+    padding: 2rem 5vw 6rem;
 
     & ul {
         padding: 0;

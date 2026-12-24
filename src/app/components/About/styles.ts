@@ -1,102 +1,96 @@
-import { defaultTheme } from '@/app/styles/theme/default';
-import styled from 'styled-components'
+import { defaultTheme } from "@/app/styles/theme/default";
+import styled from "styled-components";
 
 export const AboutMe = styled.section`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  gap: 2rem;
+  padding: 3.5rem 5vw 4rem;
 
-  & #imgProfile {
+  .aboutPhoto img {
+    display: block;
+    width: 100%;
+    height: 14rem;
     border-radius: 8px;
     object-fit: cover;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   }
 
-  & #containerAbout {
-
-    h2 {
-    color: ${defaultTheme.blue_600};
-    letter-spacing: 1px;
-
-    &:focus {
-      box-shadow: none;
-    }
+  h2 {
+    margin-bottom: 1rem;
   }
 
-  & h3 {
-      color: ${defaultTheme.blue_600};
-      margin-top: 8px;
-      font-size: 1.2rem;
-      
-      &:focus {
-      box-shadow: none;
+  .aboutLead {
+    max-width: 48ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  dl {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.75rem;
+
+    div {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
     }
 
-      &:first-of-type {
-        margin-top: 0;
-      }
+    dt {
+      color: ${defaultTheme.blue_400};
+      font-family: var(--font-lora);
+      font-size: 1.6rem;
+      line-height: 1.2;
     }
 
-    & p {
+    dd {
+      max-width: 52ch;
       line-height: 1.6;
-      margin-bottom: 2px;
-      font-size: 0.85rem;
-      text-align: justify;
-
-      &:focus {
-      box-shadow: none;
-    }
     }
   }
 
-  /* Smartphones médios e grandes */
-  @media (min-width: 375px) or (max-width: 375px) {
-    padding-block: 3rem;
-    padding-inline: 2rem;
-    flex-direction: column;
-    gap: 2rem;
-
-    & #containerAbout {
-      text-align: center;
-      width: 90vw;
+  details {
+    h3 {
+      margin-block: 1.25rem 0.4rem;
+      color: ${defaultTheme.blue_600};
+      font-size: 1.1rem;
+      font-weight: 600;
     }
 
-    & #imgProfile {
-      width: 90vw;
+    p {
+      max-width: 65ch;
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
     }
   }
 
-  /* Tablets e smartphones no modo paisagem */
+  summary {
+    width: fit-content;
+    color: ${defaultTheme.blue};
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
   @media (min-width: 768px) {
-
-    & #imgProfile {
-      width: 32rem;
-      height: 100%;
+    .aboutPhoto img {
+      height: 20rem;
     }
   }
 
   @media (min-width: 1024px) {
-    flex-direction: row;
-    padding-inline: 5vw;
-    padding-bottom: 3rem;
-    gap: 2rem;
+    grid-template-columns: 2fr 3fr;
+    gap: 4rem;
+    align-items: start;
+    padding-block: 5rem;
 
-    h2 {
-      padding-top: 3rem;
-    }
-
-    #containerAbout {
-      text-align: start;
-    }
-
-    #imgProfile {
-      margin-bottom: 0;
-      width: 24rem;
+    .aboutPhoto img {
+      height: 28rem;
     }
   }
 
   @media (min-width: 1440px) {
-    padding: 8rem 15vw;
+    padding-inline: 15vw;
   }
-
 `;

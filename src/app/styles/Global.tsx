@@ -24,6 +24,12 @@ export const GlobalStyle = createGlobalStyle`
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *{
+      scroll-behavior: auto;
+    }
+  }
+
   a{
     text-decoration: none;
     color: #000000;
@@ -34,8 +40,12 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   h2{
-    font-size: 2.25rem;
-    font-weight: bold;
+    color: ${defaultTheme.blue_600};
+    font-family: var(--font-lora);
+    font-size: clamp(1.85rem, 4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   p{
@@ -46,10 +56,9 @@ export const GlobalStyle = createGlobalStyle`
     list-style: none;
   }
 
-  :focus{
-    outline: 0;
-    border-radius: 2px;
-    box-shadow: 0 0 0 2px  ${defaultTheme.blue_600};
+  :focus-visible{
+    outline: 3px solid ${defaultTheme.lightblue};
+    outline-offset: 2px;
   }
 
   footer {

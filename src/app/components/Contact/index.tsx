@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ContactSection } from "./styles";
-import { WHATSAPP_URL } from "@/app/lib/contact";
+import { OPENING_HOURS, WHATSAPP_URL } from "@/app/lib/contact";
 
 export function Contact() {
   return (
@@ -8,6 +8,9 @@ export function Contact() {
       <h2>Contato</h2>
       <div id="contact-container">
         <ul>
+          <li className="hours">
+            <p>{OPENING_HOURS} Confirme o seu horário pelo WhatsApp.</p>
+          </li>
           <li>
             <Image src={"/icons/compass.svg"} alt="" width={25} height={25} />
             <a target="_blank" href="https://www.google.com/maps?ll=-3.713843,-38.560541&z=16&t=m&hl=pt-BR&gl=BR&mapclient=embed&q=R.+Cruzeiro+do+Sul,+321+-+Álvaro+Weyne+Fortaleza+-+CE+60335-190">
@@ -29,7 +32,7 @@ export function Contact() {
             <Image src={"/icons/whatsapp.svg"} alt="" width={25} height={25} />
             <a
               href={WHATSAPP_URL} target="_blank">
-              Contato via Whatsapp
+              Agendar pelo WhatsApp
             </a>
           </li>
           <li>
