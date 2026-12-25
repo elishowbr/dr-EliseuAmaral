@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, radius, space } = defaultTheme;
+const { color, media, space } = defaultTheme;
 
 export const ContactSection = styled(Section)`
   display: grid;
@@ -33,8 +33,7 @@ export const ContactSection = styled(Section)`
     width: 100%;
     height: 22rem;
     border: 0;
-    border-radius: ${radius.large};
-    background-color: ${color.linen};
+    background-color: ${color.ice};
   }
 
   ${media.tablet} {

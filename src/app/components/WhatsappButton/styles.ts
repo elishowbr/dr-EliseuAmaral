@@ -12,7 +12,7 @@ export const FloatingLink = styled.a`
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 1.25rem;
-  border-radius: ${radius.small};
+  border-radius: ${radius};
   background-color: ${color.whatsapp};
   color: ${color.white};
   font-weight: 700;

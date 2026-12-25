@@ -6,7 +6,7 @@ const MAPS_URL = "https://www.google.com/maps?ll=-3.713843,-38.560541&z=16&t=m&h
 
 export function Contact() {
   return (
-    <ContactSection id="contact">
+    <ContactSection id="contact" $tone="mist">
       <div>
         <h2>Venha conhecer a gente</h2>
 

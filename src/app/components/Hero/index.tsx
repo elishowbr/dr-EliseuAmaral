@@ -12,7 +12,7 @@ export function HeroSection() {
         <Lead>
           Sou o Dr. Eliseu Amaral, dentista desde 1990. Atendo em Fortaleza, num consultório de família, com calma e atenção a cada pessoa.
         </Lead>
-        <ButtonLink href={WHATSAPP_URL} target="_blank" rel="noopener">
+        <ButtonLink href={WHATSAPP_URL} target="_blank" rel="noopener" $variant="light">
           Agendar pelo WhatsApp
         </ButtonLink>
         <p className="heroHours">{OPENING_HOURS}</p>

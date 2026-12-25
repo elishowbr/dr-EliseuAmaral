@@ -4,16 +4,17 @@ import { css, styled } from "styled-components";
 const { color, font, media, radius, space } = defaultTheme;
 
 /** Faixa de página inteira, com a margem lateral e o respiro padrão. */
-export const Section = styled.section<{ $tone?: "white" | "paper" | "honey" }>`
+export const Section = styled.section<{ $tone?: "white" | "mist" | "cobalt" }>`
   padding: ${space.section} ${space.gutter};
   background-color: ${color.white};
 
-  ${({ $tone }) => $tone === "paper" && css`
-    background-color: ${color.paper};
+  ${({ $tone }) => $tone === "mist" && css`
+    background-color: ${color.mist};
   `}
 
-  ${({ $tone }) => $tone === "honey" && css`
-    background-color: ${color.honey};
+  ${({ $tone }) => $tone === "cobalt" && css`
+    background-color: ${color.cobalt};
+    color: ${color.white};
   `}
 `;
 
@@ -28,11 +29,11 @@ export const Split = styled(Section)`
   }
 `;
 
-/** Botão de ação. */
-export const ButtonLink = styled.a`
+/** Botão de ação. "light" é a versão para fundo cobalt. */
+export const ButtonLink = styled.a<{ $variant?: "primary" | "light" }>`
   display: inline-block;
   padding: 0.85rem 1.4rem;
-  border-radius: ${radius.small};
+  border-radius: ${radius};
   background-color: ${color.cobalt};
   color: ${color.white};
   font-weight: 700;
@@ -43,6 +44,19 @@ export const ButtonLink = styled.a`
   &:hover {
     background-color: ${color.ink};
   }
+
+  ${({ $variant }) => $variant === "light" && css`
+    background-color: ${color.white};
+    color: ${color.cobalt};
+
+    &:hover {
+      background-color: ${color.ice};
+    }
+
+    &:focus-visible {
+      outline-color: ${color.white};
+    }
+  `}
 `;
 
 /** Link dentro de texto ou de pastilha. */

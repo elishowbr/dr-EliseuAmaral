@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, radius, space } = defaultTheme;
+const { color, media, space } = defaultTheme;
 
 export const AboutMe = styled(Section)`
   display: grid;
@@ -11,7 +11,6 @@ export const AboutMe = styled(Section)`
   .aboutPhoto img {
     width: 100%;
     height: 15rem;
-    border-radius: ${radius.large};
   }
 
   h2 {

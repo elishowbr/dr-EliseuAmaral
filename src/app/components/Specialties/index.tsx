@@ -34,7 +34,7 @@ const specialties = [
 
 export function Specialties() {
   return (
-    <SpecialtiesSection id="especialidades">
+    <SpecialtiesSection id="especialidades" $tone="mist">
       <h2>No que posso ajudar</h2>
       <ul>
         {specialties.map((item) => (

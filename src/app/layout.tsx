@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Gabarito, Onest } from "next/font/google";
+import { Onest } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 
 const onest = Onest({
   variable: "--font-onest",
-  subsets: ["latin"],
-});
-
-const gabarito = Gabarito({
-  variable: "--font-gabarito",
   subsets: ["latin"],
 });
 
@@ -39,7 +34,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" />
       </head>
 
-      <body className={`${onest.variable} ${gabarito.variable}`}>
+      <body className={onest.variable}>
         <StyledComponentsRegistry>
           {children}
           </StyledComponentsRegistry>

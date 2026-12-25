@@ -9,7 +9,8 @@ export const Hero = styled.section`
   display: grid;
   gap: ${space.lg};
   padding: ${space.xl} ${space.gutter} 0;
-  background-color: ${color.paper};
+  background-color: ${color.cobalt};
+  color: ${color.white};
 
   .heroText {
     position: relative;
@@ -23,11 +24,12 @@ export const Hero = styled.section`
   h1 {
     max-width: 17ch;
     font-size: ${font.display};
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     line-height: 1.06;
   }
 
   .heroHours {
+    color: ${color.onDark};
     font-size: ${font.small};
   }
 

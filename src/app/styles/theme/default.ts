@@ -2,19 +2,18 @@
 export const defaultTheme = {
   color: {
     white: "#ffffff",
-    /** Fundos claros e quentes */
-    paper: "#fdf6e8",
-    linen: "#f9ebcf",
-    /** Luz do consultório: acolhimento e destaques */
-    honey: "#ffd27d",
-    /** Azul das pastilhas: botões, links e o sorriso */
-    cobalt: "#2546ad",
-    cobaltLight: "#4a6fd3",
+    /** Texto e fundos escuros */
+    ink: "#101c47",
+    /** Cor principal: abertura, botões e destaques */
+    cobalt: "#1c3fa8",
+    cobaltDark: "#19389a",
+    cobaltLight: "#2349b8",
+    /** Pastilhas claras */
     sky: "#a9c1f5",
-    /** Texto e rodapé */
-    ink: "#1b2450",
-    /** Texto secundário sobre ink */
-    onDark: "#d5dcf5",
+    ice: "#e4ebfb",
+    mist: "#eef2fc",
+    /** Texto secundário sobre cobalt ou ink */
+    onDark: "#c9d7ff",
     /** Só no botão fixo de WhatsApp */
     whatsapp: "#1b7a47",
   },
@@ -37,12 +36,9 @@ export const defaultTheme = {
     body: "1.0625rem",
     small: "1rem",
   },
-  radius: {
-    /** Botões e pastilhas pequenas */
-    small: "12px",
-    /** Fotos, mapa e blocos */
-    large: "24px",
-  },
+  radius: "4px",
+  /** Junta entre pastilhas */
+  grout: "4px",
   media: {
     tablet: "@media (min-width: 768px)",
     desktop: "@media (min-width: 1024px)",

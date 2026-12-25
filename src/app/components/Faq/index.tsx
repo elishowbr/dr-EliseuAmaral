@@ -32,7 +32,7 @@ const questions = [
 
 export function Faq() {
   return (
-    <FaqSection id="duvidas" $tone="paper">
+    <FaqSection id="duvidas">
       <div className="faqIntro">
         <h2>Dúvidas frequentes</h2>
         <p>

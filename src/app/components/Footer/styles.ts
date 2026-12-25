@@ -15,7 +15,6 @@ export const Footer = styled.footer`
   .quote {
     max-width: 24ch;
     color: ${color.white};
-    font-family: var(--font-gabarito), system-ui, sans-serif;
     font-size: ${font.subtitle};
     font-weight: 700;
     line-height: 1.3;
