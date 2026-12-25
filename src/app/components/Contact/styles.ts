@@ -1,108 +1,54 @@
-import { defaultTheme } from '@/app/styles/theme/default';
-import { styled } from 'styled-components'
+import { defaultTheme } from "@/app/styles/theme/default";
+import { styled } from "styled-components";
+import { Section } from "../ui";
 
-export const ContactSection = styled.section` 
+const { color, media, space } = defaultTheme;
 
-  & h2 {
-    color: ${defaultTheme.blue_600};
+export const ContactSection = styled(Section)`
+  display: grid;
+  gap: ${space.lg};
+
+  dl {
+    display: grid;
+    gap: ${space.md};
+    margin-block: ${space.lg};
   }
 
-  & #contact-container {
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    max-width: 44ch;
+  }
+
+  .contactActions {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 1rem 0;
-    background-color: ${defaultTheme.blue_400};
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    gap: ${space.md};
+  }
 
-    & ul {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
+  iframe {
+    width: 100%;
+    height: 22rem;
+    border: 0;
+    background-color: ${color.ice};
+  }
 
-      & li {
-        display: flex;
-        gap: 0.75rem;
-
-        & a {
-          color: white;
-
-          &:hover {
-            text-decoration: underline;
-            color: white;
-          }
-        }
-      }
-    }
-
-    & .contact-map {
-      border-radius: 8px;
-      height: 25rem;
+  ${media.tablet} {
+    dl {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
-/* Smartphones médios e grandes */
-@media (min-width: 375px) or (max-width: 375px) {
-  padding-block: 4rem;
+  ${media.desktop} {
+    grid-template-columns: 1fr 1fr;
+    gap: ${space.xl};
 
-  #contact-container{
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    border-radius: 0;
+    iframe {
+      height: 100%;
+      min-height: 28rem;
+    }
   }
-
-  ul {
-      width: 90vw;
-  }
-
-  .contact-map{
-      width: 90vw;
-  }
-}
-
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-  padding-inline: 5vw;
-  padding-bottom: 6rem;
-
-  #contact-container { 
-    border-radius: 8px;
-  }
-
-  ul {
-    width: 40%;
-  }
-
-  .contact-map{
-      width: 50%;
-  }
-}
-
-@media (min-width: 1024px) {
-
-  h2 {
-  text-align: start;
-  padding-top: 3rem;
-  margin-bottom: 0;
-  padding-bottom: 0;
-  }
-
-  #contact-container {
-    flex-direction: row;
-    border-radius: 8px;
-    padding-inline: 1rem;
-  }
-
-}
-
-  @media (min-width: 1440px) {
-      padding-inline: 15vw;
-      padding-bottom: 6rem;
-      
-      & h2 {
-          padding-top: 2rem;
-      }
-  }
-`;  
+`;
