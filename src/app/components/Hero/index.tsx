@@ -8,11 +8,11 @@ export function HeroSection() {
   return (
     <Hero id="inicio">
       <div className="heroText">
-        <h1>Cuidar do seu sorriso começa com uma conversa.</h1>
+        <h1>Da primeira conversa ao último retorno, quem cuida de você sou eu.</h1>
         <Lead>
-          Implantes, próteses e tratamento dentário em Fortaleza com o Dr. Eliseu Amaral, dentista desde 1990.
+          Sou o Dr. Eliseu Amaral, dentista desde 1990. Atendo em Fortaleza, num consultório de família, com calma e atenção a cada pessoa.
         </Lead>
-        <ButtonLink href={WHATSAPP_URL} target="_blank" rel="noopener" $variant="light">
+        <ButtonLink href={WHATSAPP_URL} target="_blank" rel="noopener">
           Agendar pelo WhatsApp
         </ButtonLink>
         <p className="heroHours">{OPENING_HOURS}</p>

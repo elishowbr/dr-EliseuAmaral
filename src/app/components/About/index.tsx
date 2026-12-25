@@ -15,28 +15,19 @@ export function About() {
       </div>
 
       <div className="aboutText">
-        <h2>Sobre mim</h2>
+        <h2>Aqui somos só dois</h2>
         <Lead>
-          Não separo o dente da pessoa. Cada atendimento considera a sua saúde, a sua rotina e o que você espera do tratamento.
+          Eu faço o seu tratamento. Ao meu lado, em cada atendimento, está quem me auxilia em tudo que for preciso. Somos família, e é assim que gostamos de receber você.
         </Lead>
-
-        <dl>
-          <div>
-            <dt>1990</dt>
-            <dd>Formatura em Odontologia pela Universidade Federal do Ceará.</dd>
-          </div>
-          <div>
-            <dt>1994</dt>
-            <dd>Ingresso por concurso no Ministério da Saúde, atuando na FUNASA.</dd>
-          </div>
-          <div>
-            <dt>Hoje</dt>
-            <dd>Clínica particular com foco em implantodontia e coordenação de equipes de saúde bucal em áreas indígenas do Ceará e do Piauí.</dd>
-          </div>
-        </dl>
+        <p>
+          Não separo o dente da pessoa. Antes de olhar a sua boca, quero saber como você está, como é a sua rotina e o que espera do tratamento.
+        </p>
+        <p>
+          Eu me formei na Universidade Federal do Ceará em 1990. Além do consultório, coordeno equipes de saúde bucal em áreas indígenas do Ceará e do Piauí.
+        </p>
 
         <details>
-          <summary>Ler a trajetória completa</summary>
+          <summary>Ler a minha trajetória completa</summary>
 
           <h3>Formação e Trajetória Profissional</h3>
           <p>Formado pela <strong>Universidade Federal do Ceará</strong> em <strong>Janeiro de 1990</strong>, iniciei minha jornada na odontologia com um propósito claro: contribuir para a saúde e o bem-estar das pessoas através de cuidados odontológicos de excelência.</p>

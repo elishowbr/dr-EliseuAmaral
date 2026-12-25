@@ -1,4 +1,7 @@
+import { defaultTheme } from "@/app/styles/theme/default";
 import { keyframes, styled } from "styled-components";
+
+const { radius } = defaultTheme;
 
 const place = keyframes`
   from { opacity: 0; }
@@ -10,20 +13,12 @@ export const MosaicFrame = styled.div`
   width: 100%;
   aspect-ratio: 14 / 13;
 
-  /* 7 x 4 vezes o tamanho da moldura, alinhado a ela, para as juntas coincidirem */
-  .background {
-    position: absolute;
-    right: -300%;
-    bottom: 0;
-    width: 700%;
-    height: 400%;
-  }
-
   .photo {
     position: absolute;
     /* Termina atrás das pastilhas, para não aparecer na borda de baixo */
     inset: 0 0 4%;
     overflow: hidden;
+    border-radius: ${radius.large} ${radius.large} 0 0;
 
     img {
       width: 100%;

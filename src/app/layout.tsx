@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import { Gabarito, Onest } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 
 const onest = Onest({
@@ -7,9 +7,14 @@ const onest = Onest({
   subsets: ["latin"],
 });
 
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Dr. Eliseu Amaral",
-  description: "Consultório Odontológico",
+  description: "Consultório de família em Fortaleza, com o Dr. Eliseu Amaral, dentista desde 1990.",
   keywords: ["Odontologia", "Dentista", "Cirurgia", "Implantodontia", "Saúde Bucal", "Consultório Odontológico", "Dr. Eliseu Amaral", "Tratamentos Dentários", "Estética Dental", "Clínica Odontológica", "Cuidados com os Dentes", "cirurgião-dentista", "periodontia", "endodontia", "reabilitação oral", "próteses", "cirurgias", "consulta odontológica", "dentista fortaleza"],
   authors: {name: "Dr. Eliseu Amaral"},
   robots: "index, follow",
@@ -34,7 +39,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" />
       </head>
 
-      <body className={onest.variable}>
+      <body className={`${onest.variable} ${gabarito.variable}`}>
         <StyledComponentsRegistry>
           {children}
           </StyledComponentsRegistry>

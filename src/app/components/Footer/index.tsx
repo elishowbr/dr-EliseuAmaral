@@ -7,7 +7,7 @@ export function Rodape() {
       <p>
         Dr. Eliseu Amaral, cirurgião-dentista, CRO-CE 2354
         <br />
-        &copy; Dr. Eliseu Amaral. Todos os direitos reservados.
+        Rua Cruzeiro do Sul, 321, Álvaro Weyne, Fortaleza
       </p>
     </Footer>
   );

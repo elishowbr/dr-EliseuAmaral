@@ -7,18 +7,18 @@ const steps = [
   },
   {
     title: "Conversamos e avaliamos",
-    text: "O Dr. Eliseu ouve a sua história, examina com calma e pede exames, se forem necessários.",
+    text: "Eu ouço a sua história, examino com calma e peço exames, se forem necessários.",
   },
   {
     title: "Você decide com tranquilidade",
-    text: "Você recebe a explicação das opções de tratamento, das etapas e dos valores antes de começar.",
+    text: "Explico as opções, as etapas e os valores antes de começar. Pode perguntar tudo.",
   },
 ];
 
 export function FirstVisit() {
   return (
-    <FirstVisitSection id="primeira-consulta">
-      <h2>Como funciona a primeira consulta</h2>
+    <FirstVisitSection id="primeira-consulta" $tone="paper">
+      <h2>Como vai ser a sua primeira consulta</h2>
       <ol>
         {steps.map((step) => (
           <li key={step.title}>

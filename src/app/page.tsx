@@ -21,10 +21,10 @@ export default function Home() {
         <GlobalStyle />
         <Header /> 
         <HeroSection/>
-        <FirstVisit/>
-        <Specialties/>
         <About/>
+        <FirstVisit/>
         <Fear/>
+        <Specialties/>
         <Faq/>
         <Contact/>
         <Rodape />

@@ -6,8 +6,9 @@ import { ButtonLink } from "../ui";
 import { WHATSAPP_URL } from "@/app/lib/contact";
 
 const links = [
-  { href: "#especialidades", label: "Especialidades" },
-  { href: "#sobre", label: "Sobre" },
+  { href: "#sobre", label: "Quem somos" },
+  { href: "#primeira-consulta", label: "Primeira consulta" },
+  { href: "#especialidades", label: "Tratamentos" },
   { href: "#duvidas", label: "Dúvidas" },
   { href: "#contact", label: "Contato" },
 ];

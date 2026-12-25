@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Split } from "../ui";
 
-const { color, grout, space } = defaultTheme;
+const { color, radius, space } = defaultTheme;
 
 export const FaqSection = styled(Split)`
   .faqIntro h2 {
@@ -11,16 +11,13 @@ export const FaqSection = styled(Split)`
 
   .faqList {
     display: grid;
-    gap: ${grout};
+    gap: ${space.xs};
     align-content: start;
   }
 
   details {
-    background-color: ${color.mist};
-
-    &[open] {
-      background-color: ${color.ice};
-    }
+    border-radius: ${radius.small};
+    background-color: ${color.white};
 
     p {
       max-width: 65ch;

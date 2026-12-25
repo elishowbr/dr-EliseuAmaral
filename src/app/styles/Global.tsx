@@ -28,9 +28,10 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   h1, h2, h3 {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-family: var(--font-gabarito), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -44,7 +45,6 @@ export const GlobalStyle = createGlobalStyle`
 
   h3 {
     font-size: ${font.subtitle};
-    font-weight: 700;
   }
 
   a {

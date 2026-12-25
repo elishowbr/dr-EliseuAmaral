@@ -2,11 +2,11 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, media, radius, space } = defaultTheme;
 
 export const FirstVisitSection = styled(Section)`
   h2 {
-    max-width: 16ch;
+    max-width: 18ch;
     margin-bottom: ${space.lg};
   }
 
@@ -26,10 +26,11 @@ export const FirstVisitSection = styled(Section)`
       width: 3rem;
       height: 3rem;
       margin-bottom: ${space.sm};
-      background-color: ${color.cobalt};
-      color: ${color.white};
+      border-radius: ${radius.small};
+      background-color: ${color.honey};
+      font-family: var(--font-gabarito), system-ui, sans-serif;
       font-size: 1.5rem;
-      font-weight: 800;
+      font-weight: 700;
     }
   }
 

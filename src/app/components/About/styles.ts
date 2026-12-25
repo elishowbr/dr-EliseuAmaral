@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, media, radius, space } = defaultTheme;
 
 export const AboutMe = styled(Section)`
   display: grid;
@@ -11,34 +11,21 @@ export const AboutMe = styled(Section)`
   .aboutPhoto img {
     width: 100%;
     height: 15rem;
+    border-radius: ${radius.large};
   }
 
   h2 {
     margin-bottom: ${space.sm};
   }
 
-  dl {
-    display: grid;
-    gap: ${space.sm};
-    margin-block: ${space.lg};
-
-    div {
-      display: grid;
-      grid-template-columns: 5rem 1fr;
-      gap: ${space.sm};
-      align-items: baseline;
-    }
-
-    dt {
-      color: ${color.cobalt};
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
+  .aboutText > p {
+    max-width: 54ch;
+    margin-bottom: ${space.sm};
   }
 
   details {
+    margin-top: ${space.md};
+
     h3 {
       margin-block: ${space.md} ${space.xs};
     }
@@ -70,7 +57,7 @@ export const AboutMe = styled(Section)`
   ${media.desktop} {
     grid-template-columns: 1fr 1fr;
     gap: ${space.xl};
-    align-items: start;
+    align-items: center;
 
     .aboutPhoto img {
       height: 30rem;

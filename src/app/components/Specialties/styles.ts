@@ -2,48 +2,34 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Split } from "../ui";
 
-const { color, grout, media, space } = defaultTheme;
+const { color, font, media, space } = defaultTheme;
 
 export const SpecialtiesSection = styled(Split)`
   ul {
     display: grid;
-    gap: ${grout};
+    gap: ${space.lg};
   }
 
-  li {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: ${space.xs};
-    padding: ${space.md};
-    background-color: ${color.white};
+  h3 {
+    margin-bottom: ${space.xs};
+  }
 
-    &:nth-child(1) {
-      background-color: ${color.cobalt};
-      color: ${color.white};
-
-      a:focus-visible {
-        outline-color: ${color.white};
-      }
-    }
-
-    &:nth-child(4) {
-      background-color: ${color.sky};
-    }
+  .technical {
+    margin-block: -0.4rem ${space.xs};
+    color: ${color.cobalt};
+    font-size: ${font.small};
   }
 
   a {
-    margin-top: auto;
-    padding-top: ${space.xs};
+    display: inline-block;
+    margin-top: ${space.xs};
+    color: ${color.cobalt};
   }
 
   ${media.tablet} {
     ul {
       grid-template-columns: 1fr 1fr;
-    }
-
-    li {
-      min-height: 14rem;
+      column-gap: ${space.xl};
     }
   }
 `;

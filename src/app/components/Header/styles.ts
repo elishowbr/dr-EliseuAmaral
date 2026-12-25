@@ -12,7 +12,7 @@ export const Head = styled.header`
   justify-content: space-between;
   min-height: 4.75rem;
   padding: 0.75rem ${space.gutter};
-  background-color: ${color.white};
+  background-color: ${color.paper};
 
   .brand {
     display: flex;
@@ -50,7 +50,7 @@ export const Head = styled.header`
       left: 0;
       right: 0;
       padding: 0 ${space.gutter} ${space.sm};
-      background-color: ${color.white};
+      background-color: ${color.paper};
     }
 
     a {
@@ -111,7 +111,8 @@ export const Head = styled.header`
     nav, nav.open {
       display: flex;
       flex-direction: row;
-      gap: 2.25rem;
+      gap: 1.75rem;
+      white-space: nowrap;
       position: static;
       padding: 0;
 
