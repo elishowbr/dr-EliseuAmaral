@@ -1,14 +1,16 @@
 import { Footer } from "./styles";
+import { Logo } from "../Logo";
 
 export function Rodape() {
   return (
     <Footer>
-      <p className="quote">Entre a arte e a ciência estagiam os bons dentistas.</p>
+      <Logo size={64} />
       <p>
-        Dr. Eliseu Amaral, cirurgião-dentista, CRO-CE 2354
+        Dr. Eliseu Amaral, cirurgião-dentista
         <br />
-        Rua Cruzeiro do Sul, 321, Álvaro Weyne, Fortaleza
+        CRO-CE 2354
       </p>
+      <a href="https://g.co/kgs/YPYjymC" target="_blank" rel="noopener">Avalie no Google</a>
     </Footer>
   );
 }

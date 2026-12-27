@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import { Archivo } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, structuredData } from "./lib/site";
 
-const onest = Onest({
-  variable: "--font-onest",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  // Eixo de largura, usado nos títulos (font-stretch: 115%)
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={onest.variable}>
+      <body className={archivo.variable}>
         <StyledComponentsRegistry>
           {children}
         </StyledComponentsRegistry>

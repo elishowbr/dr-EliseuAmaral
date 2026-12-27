@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, media, radius, space } = defaultTheme;
 
 export const FirstVisitSection = styled(Section)`
   h2 {
@@ -28,17 +28,20 @@ export const FirstVisitSection = styled(Section)`
       margin-bottom: ${space.sm};
       background-color: ${color.cobalt};
       color: ${color.white};
+      border-radius: ${radius};
       font-size: 1.5rem;
-      font-weight: 800;
+      font-stretch: 115%;
+      font-weight: 700;
     }
   }
 
   h3 {
-    margin-bottom: ${space.xs};
+    margin-bottom: 0.75rem;
   }
 
   p {
     max-width: 40ch;
+    color: ${color.text};
   }
 
   ${media.desktop} {

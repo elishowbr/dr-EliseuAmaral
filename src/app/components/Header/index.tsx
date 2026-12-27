@@ -1,14 +1,13 @@
 import { Head } from "./styles";
-import Image from "next/image";
-import Logo from "@/../public/LogoHead.png";
 import { useState, useEffect } from "react";
+import { Logo } from "../Logo";
 import { ButtonLink } from "../ui";
 import { WHATSAPP_URL } from "@/app/lib/contact";
 
 const links = [
-  { href: "#sobre", label: "Quem somos" },
-  { href: "#primeira-consulta", label: "Primeira consulta" },
   { href: "#especialidades", label: "Tratamentos" },
+  { href: "#sobre", label: "Dr. Eliseu" },
+  { href: "#primeira-consulta", label: "Primeira consulta" },
   { href: "#duvidas", label: "Dúvidas" },
   { href: "#contact", label: "Contato" },
 ];
@@ -29,15 +28,11 @@ export function Header() {
 
   return (
     <Head>
-      <a className="brand" href="#inicio">
-        <Image src={Logo} alt="" width={46} height={46} />
-        <span>
-          <strong>Dr. Eliseu Amaral</strong>
-          <small>Cirurgião-dentista, CRO-CE 2354</small>
-        </span>
+      <a className="brand" href="#inicio" aria-label="Dr. Eliseu Amaral, início">
+        <Logo size={46} />
       </a>
 
-      <nav id="menu" className={isMenuOpen ? "open" : ""}>
+      <nav id="menu" aria-label="Principal" className={isMenuOpen ? "open" : ""}>
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
             {link.label}
@@ -45,7 +40,7 @@ export function Header() {
         ))}
       </nav>
 
-      <ButtonLink className="cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
+      <ButtonLink className="cta" href={WHATSAPP_URL} target="_blank" rel="noopener" $variant="light">
         Agendar
       </ButtonLink>
 

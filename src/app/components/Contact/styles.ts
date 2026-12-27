@@ -2,53 +2,90 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, grout, media, radius, space } = defaultTheme;
 
 export const ContactSection = styled(Section)`
   display: grid;
-  gap: ${space.lg};
+  gap: ${grout};
 
-  dl {
-    display: grid;
-    gap: ${space.md};
-    margin-block: ${space.lg};
-  }
-
-  dt {
-    font-weight: 700;
-  }
-
-  dd {
-    max-width: 44ch;
-  }
-
-  .contactActions {
+  .talk {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: ${space.md};
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: ${radius};
+    background-color: ${color.cobalt};
+    color: ${color.white};
+
+    p {
+      max-width: 40ch;
+      color: ${color.onDark};
+    }
+
+    a:last-child {
+      margin-top: auto;
+    }
+
+    :focus-visible {
+      outline-color: ${color.white};
+    }
   }
 
-  iframe {
-    width: 100%;
-    height: 22rem;
-    border: 0;
+  address {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 500;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+  }
+
+  .place {
+    display: flex;
+    flex-direction: column;
+    padding: ${grout};
+    border-radius: ${radius};
     background-color: ${color.ice};
   }
 
-  ${media.tablet} {
-    dl {
-      grid-template-columns: 1fr 1fr;
+  iframe {
+    flex: 1 0 auto;
+    width: 100%;
+    height: 18rem;
+    border: 0;
+    border-radius: 3px;
+    background-color: ${color.sky};
+  }
+
+  .placeText {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${space.xs} 2rem;
+    padding: ${space.md} 1.25rem ${space.sm};
+    font-size: 1.1875rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: ${color.cobalt};
     }
   }
 
-  ${media.desktop} {
+  ${media.tablet} {
     grid-template-columns: 1fr 1fr;
-    gap: ${space.xl};
-
-    iframe {
-      height: 100%;
-      min-height: 28rem;
-    }
   }
 `;

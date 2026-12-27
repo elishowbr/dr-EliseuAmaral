@@ -12,26 +12,11 @@ export const Head = styled.header`
   justify-content: space-between;
   min-height: 4.75rem;
   padding: 0.75rem ${space.gutter};
-  background-color: ${color.white};
+  background-color: ${color.cobalt};
+  color: ${color.white};
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    line-height: 1.25;
-
-    strong, small {
-      display: block;
-    }
-
-    strong {
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-
-    small {
-      font-size: 0.85rem;
-    }
+  :focus-visible {
+    outline-color: ${color.white};
   }
 
   .cta {
@@ -49,8 +34,8 @@ export const Head = styled.header`
       top: 100%;
       left: 0;
       right: 0;
-      padding: 0 ${space.gutter} ${space.sm};
-      background-color: ${color.white};
+      padding: ${space.xs} ${space.gutter} ${space.sm};
+      background-color: ${color.ink};
     }
 
     a {
@@ -58,7 +43,6 @@ export const Head = styled.header`
       font-size: 1.15rem;
 
       &:hover {
-        color: ${color.cobalt};
         text-decoration: underline;
         text-decoration-thickness: 2px;
         text-underline-offset: 6px;
@@ -82,7 +66,7 @@ export const Head = styled.header`
     span {
       width: 26px;
       height: 3px;
-      background-color: ${color.ink};
+      background-color: ${color.white};
       transition: transform 0.2s, opacity 0.2s;
     }
 
@@ -105,7 +89,10 @@ export const Head = styled.header`
     }
 
     .cta {
-      display: inline-block;
+      display: inline-flex;
+      min-height: 2.75rem;
+      padding-inline: 1.25rem;
+      font-size: 1.0625rem;
     }
 
     nav, nav.open {
@@ -115,9 +102,10 @@ export const Head = styled.header`
       white-space: nowrap;
       position: static;
       padding: 0;
+      background: none;
 
       a {
-        font-size: 1.05rem;
+        font-size: 1.0625rem;
       }
     }
   }

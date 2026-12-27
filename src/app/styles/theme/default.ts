@@ -2,21 +2,29 @@
 export const defaultTheme = {
   color: {
     white: "#ffffff",
-    /** Texto e fundos escuros */
-    ink: "#101c47",
-    /** Cor principal: abertura, botões e destaques */
-    cobalt: "#1c3fa8",
-    cobaltDark: "#19389a",
-    cobaltLight: "#2349b8",
-    /** Pastilhas claras */
-    sky: "#a9c1f5",
-    ice: "#e4ebfb",
-    mist: "#eef2fc",
+    /** "Noite": títulos e fundos escuros */
+    ink: "#0b1e57",
+    /** Texto corrido sobre fundo claro */
+    text: "#33416e",
+    /** "Pastilha": cor principal, fundos e botões */
+    cobalt: "#1746c7",
+    /** "Gelo": blocos claros */
+    ice: "#eaf1ff",
+    /** Linhas finas e marcas apagadas */
+    sky: "#c3d6ff",
     /** Texto secundário sobre cobalt ou ink */
-    onDark: "#c9d7ff",
+    onDark: "#d5e0ff",
+    /** Contorno tracejado do dente que falta */
+    outline: "#7fa0f0",
+    /** "Gengiva": só destaque, gengiva e ponto do tratamento */
+    gum: "#f47c9b",
     /** Só no botão fixo de WhatsApp */
     whatsapp: "#1b7a47",
   },
+  /** Azuis da parede de pastilhas da abertura */
+  wall: ["#1746c7", "#2558e0", "#1f52da", "#123cb0", "#0f359f", "#1b4dd3"],
+  /** Parafuso do implante. O brilho é exclusivo dele */
+  silver: { base: "#b9c3cf", light: "#f6f9fc", shade: "#76839a" },
   space: {
     xs: "0.5rem",
     sm: "1rem",
@@ -24,21 +32,21 @@ export const defaultTheme = {
     lg: "2.5rem",
     xl: "4rem",
     /** Respiro vertical das seções */
-    section: "clamp(4rem, 8vw, 6.5rem)",
-    /** Margem lateral: 5vw, com conteúdo de até 1240px */
-    gutter: "max(5vw, calc((100vw - 1240px) / 2))",
+    section: "clamp(3.5rem, 7.4vw, 6rem)",
+    /** Margem lateral, com conteúdo de até 1040px */
+    gutter: "max(clamp(20px, 5vw, 60px), calc((100vw - 1040px) / 2))",
   },
   font: {
-    display: "clamp(2.35rem, 4.4vw, 3.9rem)",
-    title: "clamp(2rem, 3.4vw, 3rem)",
-    subtitle: "1.3rem",
-    lead: "1.2rem",
-    body: "1.0625rem",
-    small: "1rem",
+    display: "clamp(2.625rem, 5.4vw, 4.375rem)",
+    title: "clamp(2.0625rem, 4vw, 3.125rem)",
+    subtitle: "1.5625rem",
+    lead: "1.25rem",
+    body: "1.125rem",
+    small: "1.0625rem",
   },
   radius: "4px",
-  /** Junta entre pastilhas */
-  grout: "4px",
+  /** Junta entre blocos */
+  grout: "8px",
   media: {
     tablet: "@media (min-width: 768px)",
     desktop: "@media (min-width: 1024px)",

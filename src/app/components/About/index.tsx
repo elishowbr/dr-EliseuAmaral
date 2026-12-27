@@ -1,30 +1,36 @@
-import Image from "next/image";
 import { AboutMe } from "./styles";
+import { Gallery } from "../Gallery";
 import { Lead } from "../ui";
+
+const milestones = [
+  {
+    year: "1990",
+    text: "Me formei em Odontologia pela Universidade Federal do Ceará. Comecei a carreira em Russas, pela FAE, do Ministério da Educação.",
+  },
+  {
+    year: "1994",
+    text: "Ingressei por concurso público no Ministério da Saúde, na FUNASA. Também fui dentista concursado em Caucaia e Beberibe.",
+  },
+  {
+    year: "Hoje",
+    text: "Atendo na minha clínica, como especialista em Implantodontia, e coordeno equipes de saúde bucal em áreas indígenas do Ceará e do Piauí.",
+  },
+];
 
 export function About() {
   return (
     <AboutMe id="sobre">
-      <div className="aboutPhoto">
-        <Image
-          src="/images/saiba-mais.jpg"
-          alt="Consultório do Dr. Eliseu Amaral, com a cadeira e os equipamentos de atendimento"
-          width={600}
-          height={300}
-        />
-      </div>
+      <Gallery />
 
       <div className="aboutText">
-        <h2>Aqui somos só dois</h2>
+        <h2>Mais de 35 anos cuidando de gente no Ceará</h2>
         <Lead>
-          Eu faço o seu tratamento. Ao meu lado, em cada atendimento, está quem me auxilia em tudo que for preciso. Somos família, e é assim que gostamos de receber você.
+          Aqui somos só dois. Eu faço o seu tratamento. Ao meu lado, em cada atendimento, está quem me auxilia em tudo que for preciso. Somos família, e é assim que gostamos de receber você.
         </Lead>
-        <p>
+        <Lead>
           Não separo o dente da pessoa. Antes de olhar a sua boca, quero saber como você está, como é a sua rotina e o que espera do tratamento.
-        </p>
-        <p>
-          Eu me formei na Universidade Federal do Ceará em 1990. Além do consultório, coordeno equipes de saúde bucal em áreas indígenas do Ceará e do Piauí.
-        </p>
+        </Lead>
+        <p className="signature">Dr. Eliseu Amaral</p>
 
         <details>
           <summary>Ler a minha trajetória completa</summary>
@@ -48,6 +54,15 @@ export function About() {
           <p>Minha atuação vai além da reabilitação oral: envolve o acompanhamento completo das condições de saúde, sempre em busca de resultados que efetivamente <strong>melhorem a qualidade de vida</strong> de cada pessoa que confia em meus cuidados.</p>
         </details>
       </div>
+
+      <ul className="milestones">
+        {milestones.map((item) => (
+          <li key={item.year}>
+            <h3>{item.year}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
     </AboutMe>
   );
 }

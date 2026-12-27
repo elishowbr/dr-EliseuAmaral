@@ -3,18 +3,20 @@ import { css, styled } from "styled-components";
 
 const { color, font, media, radius, space } = defaultTheme;
 
+const onDarkFocus = css`
+  :focus-visible {
+    outline-color: ${color.white};
+  }
+`;
+
 /** Faixa de página inteira, com a margem lateral e o respiro padrão. */
-export const Section = styled.section<{ $tone?: "white" | "mist" | "cobalt" }>`
+export const Section = styled.section<{ $tone?: "white" | "ice" | "cobalt" | "ink" }>`
   padding: ${space.section} ${space.gutter};
-  background-color: ${color.white};
+  background-color: ${({ $tone = "white" }) => color[$tone]};
 
-  ${({ $tone }) => $tone === "mist" && css`
-    background-color: ${color.mist};
-  `}
-
-  ${({ $tone }) => $tone === "cobalt" && css`
-    background-color: ${color.cobalt};
+  ${({ $tone }) => ($tone === "cobalt" || $tone === "ink") && css`
     color: ${color.white};
+    ${onDarkFocus}
   `}
 `;
 
@@ -31,13 +33,17 @@ export const Split = styled(Section)`
 
 /** Botão de ação. "light" é a versão para fundo cobalt. */
 export const ButtonLink = styled.a<{ $variant?: "primary" | "light" }>`
-  display: inline-block;
-  padding: 0.85rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.625rem;
+  padding: 0.5rem 1.75rem;
   border-radius: ${radius};
   background-color: ${color.cobalt};
   color: ${color.white};
+  font-size: 1.1875rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.3;
   text-align: center;
   transition: background-color 0.2s;
 
@@ -47,19 +53,15 @@ export const ButtonLink = styled.a<{ $variant?: "primary" | "light" }>`
 
   ${({ $variant }) => $variant === "light" && css`
     background-color: ${color.white};
-    color: ${color.cobalt};
+    color: ${color.ink};
 
     &:hover {
-      background-color: ${color.ice};
-    }
-
-    &:focus-visible {
-      outline-color: ${color.white};
+      background-color: ${color.sky};
     }
   `}
 `;
 
-/** Link dentro de texto ou de pastilha. */
+/** Link dentro de texto. */
 export const TextLink = styled.a`
   font-weight: 700;
   text-decoration: underline;
@@ -72,6 +74,6 @@ export const TextLink = styled.a`
 `;
 
 export const Lead = styled.p`
-  max-width: 44ch;
+  max-width: 56ch;
   font-size: ${font.lead};
 `;

@@ -1,56 +1,50 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
+import { Section } from "../ui";
 
 const { color, font, media, space } = defaultTheme;
 
-export const Hero = styled.section`
-  position: relative;
-  overflow: hidden;
+export const Hero = styled(Section)`
   display: grid;
-  gap: ${space.lg};
-  padding: ${space.xl} ${space.gutter} 0;
-  background-color: ${color.cobalt};
-  color: ${color.white};
+  gap: 3rem;
+  padding-block: ${space.lg} clamp(3rem, 6.4vw, 5rem);
 
   .heroText {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: ${space.md};
+    gap: 1.875rem;
   }
 
   h1 {
-    max-width: 17ch;
     font-size: ${font.display};
-    letter-spacing: -0.03em;
-    line-height: 1.06;
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
 
-  .heroHours {
+  p {
+    max-width: 36ch;
     color: ${color.onDark};
-    font-size: ${font.small};
   }
 
-  .heroPhoto {
-    width: 100%;
-    max-width: 36rem;
-    justify-self: center;
+  .heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem ${space.md};
   }
 
-  ${media.desktop} {
-    grid-template-columns: 1fr minmax(0, 38rem);
-    align-items: end;
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+
+  ${media.tablet} {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
     gap: ${space.xl};
-
-    .heroText {
-      align-self: center;
-      padding-bottom: ${space.xl};
-    }
-
-    .heroPhoto {
-      max-width: none;
-    }
   }
 `;

@@ -21,16 +21,17 @@ export const GlobalStyle = createGlobalStyle`
     overflow-x: clip;
     background-color: ${color.white};
     color: ${color.ink};
-    font-family: var(--font-onest), system-ui, sans-serif;
+    font-family: var(--font-archivo), system-ui, sans-serif;
     font-size: ${font.body};
-    line-height: 1.6;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3 {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-stretch: 115%;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -44,7 +45,8 @@ export const GlobalStyle = createGlobalStyle`
 
   h3 {
     font-size: ${font.subtitle};
-    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 
   a {
@@ -56,8 +58,11 @@ export const GlobalStyle = createGlobalStyle`
     list-style: none;
   }
 
-  img {
+  img, svg {
     display: block;
+  }
+
+  img {
     object-fit: cover;
   }
 

@@ -17,7 +17,7 @@ const steps = [
 
 export function FirstVisit() {
   return (
-    <FirstVisitSection id="primeira-consulta" $tone="mist">
+    <FirstVisitSection id="primeira-consulta" $tone="ice">
       <h2>Como vai ser a sua primeira consulta</h2>
       <ol>
         {steps.map((step) => (

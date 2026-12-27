@@ -6,7 +6,9 @@ Leia antes de mudar qualquer coisa visual no site.
 
 Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e quem o auxilia em tudo. Quem chega precisa sentir que vai ser recebido por eles, pelo nome, e não por uma empresa. Se uma parte do site serviria para uma rede de clínicas, ela está errada.
 
-O visual vem da parede de pastilhas azuis do consultório: blocos retos, cor chapada, junta fina entre eles e muito branco em volta. A paleta é azul, sem fundo bege ou amarelo (testado e recusado). O acolhimento vem do texto e das fotos. O sorriso do logo aparece uma única vez, em pastilhas, sobre a foto da abertura. É o elemento marcante, então o resto fica quieto.
+O visual vem da parede de pastilhas azuis do consultório. Tudo que é desenho no site é feito de pastilhas quadradas: o logo, o dente da abertura, os ícones, a animação do implante e as setas das fotos. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
+
+O dente da abertura, que se monta sozinho com uma pastilha rosa no lugar da que faltava, é o elemento marcante. O resto fica quieto.
 
 O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para uma ação: chamar no WhatsApp.
 
@@ -17,7 +19,12 @@ O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para 
 | Cores, espaços, tamanhos de letra, telas | `src/app/styles/theme/default.ts` |
 | Estilos básicos de título, link e foco | `src/app/styles/Global.tsx` |
 | Seção, botão, link e texto de abertura | `src/app/components/ui/index.ts` |
-| Pastilhas e sorriso | `src/app/components/Mosaic/` |
+| Desenho com pastilhas | `src/app/components/Tiles/` |
+| Logo | `src/app/components/Logo/` |
+| Dente da abertura | `src/app/components/Tooth/` |
+| Ícones dos tratamentos | `src/app/components/Symptoms/icons.ts` |
+| Animação do implante | `src/app/components/Implant/` |
+| Fotos | `src/app/components/Gallery/` |
 | WhatsApp e horário | `src/app/lib/contact.ts` |
 
 Não escreva cor, espaço de seção ou tamanho de título direto no componente. Se faltar um valor, acrescente no tema.
@@ -26,52 +33,69 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 
 | Nome | Valor | Uso |
 |---|---|---|
-| `cobalt` | `#1c3fa8` | Cor principal: abertura, botões, uma pastilha de destaque por grupo |
-| `ink` | `#101c47` | Texto e rodapé |
-| `sky` | `#a9c1f5` | Segunda pastilha de destaque |
-| `ice`, `mist` | `#e4ebfb`, `#eef2fc` | Pastilhas e fundos claros |
-| `onDark` | `#c9d7ff` | Texto secundário sobre `cobalt` ou `ink` |
+| `cobalt` (Pastilha) | `#1746c7` | Cor principal: abertura, botões, fundo dos ícones |
+| `ink` (Noite) | `#0b1e57` | Títulos, rodapé e a seção do implante |
+| `text` | `#33416e` | Texto corrido sobre fundo claro |
+| `ice` (Gelo) | `#eaf1ff` | Blocos e fundos claros |
+| `sky` | `#c3d6ff` | Linhas finas e marcas apagadas |
+| `onDark` | `#d5e0ff` | Texto secundário sobre `cobalt` ou `ink` |
+| `outline` | `#7fa0f0` | Tracejado do dente que falta |
+| `gum` (Gengiva) | `#f47c9b` | Destaque pequeno, sempre em desenho |
 | `whatsapp` | `#1b7a47` | Só no botão fixo do celular |
 
-`cobaltDark` e `cobaltLight` existem só para variar as pastilhas da abertura. Alterne o fundo das seções entre `white` e `mist`, com no máximo uma faixa `cobalt` além da abertura.
+- `gum` não é cor de texto nem de botão, porque o contraste é baixo.
+- `wall` são os azuis da parede da abertura. `silver` é só do parafuso do implante.
+- Alterne o fundo das seções entre `white` e `ice`, com uma faixa `ink` (implante) e no máximo uma `cobalt` além da abertura.
+
+## Desenhos de pastilha
+
+Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha e `.` é vazio. Para mudar um ícone, mude as letras.
+
+- **Dente é sempre branco**, então o ícone precisa de fundo `cobalt` ou `ink`.
+- **Gengiva é sempre rosa**, inclusive entre as raízes. Não deixe buraco azul no meio dela.
+- O rosa também marca o ponto do tratamento, como o canal do dente.
+- Símbolo que não é dente, como a cruz de cirurgia, usa uma cor só.
 
 ## Letra
 
-Onest em tudo. Título em 800, subtítulo e botão em 700, menu em 500, texto em 400. Nada abaixo de 0,85rem. Texto corrido alinhado à esquerda, nunca justificado, com até 65 caracteres por linha.
+Archivo em tudo. Títulos em 700 com largura de 115% (`font-stretch`), botão e link em 700, menu em 500, texto em 400. Nada abaixo de 1rem. Texto corrido alinhado à esquerda, nunca justificado, com até 65 caracteres por linha.
 
 ## Forma
 
-- Botões têm canto de 4px. Pastilhas, fotos e blocos têm canto reto.
-- Blocos do mesmo grupo ficam separados por `grout` (4px), como a junta da parede.
-- Sem sombra, degradê ou borda decorativa.
+- Botões, blocos e fotos têm canto de 4px.
+- Blocos do mesmo grupo ficam separados por `grout` (8px), como a junta da parede.
+- Sem sombra, degradê ou borda decorativa. O brilho do parafuso é a única exceção, e é feito com formas chapadas.
 
 ## Fotos
 
 Gente antes de equipamento. Em ordem de prioridade:
 
-1. Os dois juntos no consultório, sorrindo e sem máscara. Entra em "Aqui somos só dois".
-2. O Dr. Eliseu de rosto à mostra, conversando. Entra na abertura.
+1. Os dois juntos no consultório, sorrindo e sem máscara.
+2. O Dr. Eliseu de rosto à mostra, conversando.
 3. O consultório arrumado, com a parede de pastilhas.
 
-Não use banco de imagens. Foto com rosto de paciente só com autorização.
+As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espaço reservado para foto que ainda não existe. Foto com rosto de paciente só com autorização.
 
 ## Componentes
 
-- `Section`: faixa da página. `$tone` aceita `white`, `mist` e `cobalt`.
+- `Section`: faixa da página. `$tone` aceita `white`, `ice`, `cobalt` e `ink`.
 - `Split`: título à esquerda e conteúdo à direita no computador.
 - `ButtonLink`: a ação principal. Um por seção. `$variant="light"` sobre `cobalt`.
 - `TextLink`: ação secundária.
-- `Mosaic`: só na abertura.
+- `Tiles`: pastilhas dentro de um `<svg>`. Cada uma ocupa 10 unidades.
 
 ## Movimento
 
-Só o sorriso, que aparece pastilha por pastilha ao abrir a página, e respostas a cliques. Nada de animação ao rolar. Respeite `prefers-reduced-motion`.
+- O dente da abertura se monta ao abrir a página, e de novo a cada clique.
+- A animação do implante se repete a cada 8 segundos e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, e a coroa encaixa.
+- O resto só responde a clique ou ao mouse. Nada de animação ao rolar.
+- Com `prefers-reduced-motion`, tudo fica parado na cena final.
 
 ## Texto
 
 - Quem fala é o Dr. Eliseu, em primeira pessoa: "eu ouço a sua história". Use "a gente" quando forem os dois.
 - Evite palavras de empresa: "nossa equipe", "soluções", "excelência", "referência". Mostre o cuidado com um fato.
-- Linguagem simples primeiro, termo técnico depois: "Tratamento de canal", com "Endodontia" embaixo.
+- Comece pelo que a pessoa sente, com o termo técnico depois: "Meu dente dói por dentro", com "Endodontia" no texto.
 - O botão diz o que acontece: "Agendar pelo WhatsApp".
 - Não prometa resultado nem compare com outros dentistas. O Dr. Eliseu revisa todo texto, porque é a voz dele.
 

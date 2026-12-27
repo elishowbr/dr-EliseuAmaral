@@ -4,25 +4,36 @@ import { styled } from "styled-components";
 const { color, font, media, space } = defaultTheme;
 
 export const Footer = styled.footer`
-  display: grid;
-  gap: ${space.md};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3.5rem;
   /* Espaço para o botão fixo de WhatsApp */
-  padding: ${space.lg} ${space.gutter} 6rem;
+  padding: 3rem ${space.gutter} 6rem;
   background-color: ${color.ink};
-  color: ${color.onDark};
+  color: ${color.white};
   font-size: ${font.small};
 
-  .quote {
-    max-width: 24ch;
-    color: ${color.white};
-    font-size: ${font.subtitle};
-    font-weight: 700;
-    line-height: 1.3;
+  p {
+    color: ${color.onDark};
+    line-height: 1.6;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:focus-visible {
+      outline-color: ${color.white};
+    }
   }
 
   ${media.desktop} {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    padding-bottom: ${space.lg};
+    padding-bottom: 3rem;
   }
 `;

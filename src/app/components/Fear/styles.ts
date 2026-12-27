@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section } from "../ui";
 
-const { media, space } = defaultTheme;
+const { color, media, space } = defaultTheme;
 
 export const FearSection = styled(Section)`
   display: grid;
@@ -10,6 +10,10 @@ export const FearSection = styled(Section)`
 
   h2 {
     max-width: 16ch;
+  }
+
+  p {
+    color: ${color.onDark};
   }
 
   a {

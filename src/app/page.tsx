@@ -5,8 +5,10 @@ import { GlobalStyle } from "./styles/Global";
 import { defaultTheme } from "./styles/theme/default";
 import { Header } from "./components/Header";
 import { HeroSection } from "./components/Hero";
-import { Specialties } from "./components/Specialties";
+import { Symptoms } from "./components/Symptoms";
+import { Implant } from "./components/Implant";
 import { About } from "./components/About";
+import { Quote } from "./components/Quote";
 import { Contact } from "./components/Contact";
 import { Rodape } from "./components/Footer";
 import { FirstVisit } from "./components/FirstVisit";
@@ -21,11 +23,13 @@ export default function Home() {
         <GlobalStyle />
         <Header /> 
         <HeroSection/>
+        <Symptoms/>
+        <Implant/>
         <About/>
         <FirstVisit/>
         <Fear/>
-        <Specialties/>
         <Faq/>
+        <Quote/>
         <Contact/>
         <Rodape />
         <WhatsappButton/>

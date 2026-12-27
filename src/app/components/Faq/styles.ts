@@ -2,11 +2,15 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Split } from "../ui";
 
-const { color, grout, space } = defaultTheme;
+const { color, grout, radius, space } = defaultTheme;
 
 export const FaqSection = styled(Split)`
   .faqIntro h2 {
     margin-bottom: ${space.sm};
+  }
+
+  .faqIntro p {
+    color: ${color.text};
   }
 
   .faqList {
@@ -16,15 +20,13 @@ export const FaqSection = styled(Split)`
   }
 
   details {
-    background-color: ${color.mist};
-
-    &[open] {
-      background-color: ${color.ice};
-    }
+    border-radius: ${radius};
+    background-color: ${color.ice};
 
     p {
       max-width: 65ch;
       padding: 0 ${space.md} ${space.md};
+      color: ${color.text};
     }
   }
 

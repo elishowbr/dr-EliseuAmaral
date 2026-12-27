@@ -25,7 +25,7 @@ export const structuredData = {
       description: SITE_DESCRIPTION,
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image.jpg`,
-      logo: `${SITE_URL}/LogoHead.png`,
+      logo: `${SITE_URL}/logo.png`,
       telephone: ["+55 85 98898-9216", "+55 85 98899-4048"],
       email: "eliseu.mrl@gmail.com",
       address: {
