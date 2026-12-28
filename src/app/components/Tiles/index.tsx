@@ -1,7 +1,7 @@
 type TilesProps = {
-  /** Desenho em linhas de texto: cada caractere é uma pastilha e "." é um espaço vazio. */
+  /** Desenho em linhas de texto: cada caractere é uma pastilha. Fica vazio o que não tem cor em "colors". */
   rows: readonly string[];
-  colors: Record<string, string>;
+  colors: Record<string, string> | readonly string[];
   /** Junta entre as pastilhas. Cada pastilha ocupa 10 unidades. */
   gap?: number;
 };
@@ -26,7 +26,9 @@ export function tileBox(column: number, row: number, gap: number) {
 
 /** Pastilhas de um desenho, para usar dentro de um <svg>. */
 export function Tiles({ rows, colors, gap = 0.9 }: TilesProps) {
-  return eachTile(rows).map(({ key, column, row }) => (
-    <rect key={`${column}-${row}`} {...tileBox(column, row, gap)} fill={colors[key]} />
+  const fills = new Map(Object.entries(colors));
+
+  return eachTile(rows).filter(({ key }) => fills.has(key)).map(({ key, column, row }) => (
+    <rect key={`${column}-${row}`} {...tileBox(column, row, gap)} fill={fills.get(key)} />
   ));
 }

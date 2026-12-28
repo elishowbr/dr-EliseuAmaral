@@ -25,11 +25,13 @@ export const defaultTheme = {
   },
   /** Azuis da parede de pastilhas da abertura */
   wall: ["#1746c7", "#2558e0", "#1f52da", "#123cb0", "#0f359f", "#1b4dd3"],
-  /** Luz da parede em volta do mouse. "reach" é a distância em pastilhas */
+  /** Os mesmos azuis, mais próximos entre si, para a parte da parede que fica atrás do texto */
+  wallCalm: ["#1746c7", "#1e51d7", "#1b4dd3", "#133db4", "#1541bc"],
+  /** Luz da parede em volta do mouse. "reach" é a distância em pastilhas, e "calm" é a luz atrás do texto */
   wallGlow: [
-    { reach: 0.8, color: "#8db4ff" },
-    { reach: 1.6, color: "#5c88f0" },
-    { reach: 2.3, color: "#3565e4" },
+    { reach: 0.8, color: "#8db4ff", calm: "#2f60e2" },
+    { reach: 1.6, color: "#5c88f0", calm: "#2657db" },
+    { reach: 2.3, color: "#3565e4", calm: "#1f51d6" },
   ],
   /** Dente desenhado. "onDark" é branco. "onLight" é azul claro, porque branco some no fundo claro */
   tooth: {

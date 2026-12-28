@@ -10,10 +10,16 @@ const climb = keyframes`
 
 export const Hero = styled(Section)`
   display: grid;
+  /* A parede do dente cobre a faixa inteira e é cortada aqui */
+  overflow: hidden;
+  /* No celular, arrastar de lado acende a parede. Rolar e ampliar continuam funcionando */
+  touch-action: pan-y pinch-zoom;
   gap: 3rem;
   padding-block: ${space.lg} clamp(3rem, 6.4vw, 5rem);
 
   .heroText {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

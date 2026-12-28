@@ -8,7 +8,7 @@ Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e 
 
 O visual vem da parede de pastilhas azuis do consultório. O logo, o dente da abertura e as setas das fotos são feitos de pastilhas quadradas. O que explica um tratamento, como os ícones dos cartões e a animação do implante, mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
 
-O dente da abertura, que se monta sozinho com uma pastilha rosa no lugar da que faltava, é o elemento marcante. O resto fica quieto.
+A abertura é uma parede de pastilhas inteira, e o dente que se monta nela, com uma pastilha rosa no lugar da que faltava, é o elemento marcante. O resto fica quieto.
 
 O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para uma ação: chamar no WhatsApp.
 
@@ -21,7 +21,7 @@ O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para 
 | Seção, botão, link e texto de abertura | `src/app/components/ui/index.ts` |
 | Desenho com pastilhas | `src/app/components/Tiles/` |
 | Logo | `src/app/components/Logo/` |
-| Dente da abertura | `src/app/components/Tooth/` |
+| Dente e parede da abertura | `src/app/components/Tooth/` |
 | Ícones dos tratamentos | `src/app/components/Symptoms/icons.tsx` |
 | Animação do implante | `src/app/components/Implant/` (os desenhos ficam em `drawings.tsx`) |
 | Fotos | `src/app/components/Gallery/` |
@@ -47,12 +47,14 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 | `whatsapp` | `#1b7a47` | Só no botão fixo do celular |
 
 - `gum` não é cor de texto nem de botão, porque o contraste é baixo.
-- `wall` são os azuis da parede da abertura. `silver` é só do parafuso do implante.
+- `wall` são os azuis da parede da abertura, e `wallCalm` são os da parte que fica atrás do texto. `silver` é só do parafuso do implante.
 - Alterne o fundo das seções entre `white` e `ice`, com uma faixa `ink` (implante) e no máximo uma `cobalt` além da abertura.
 
 ## Desenhos de pastilha
 
-Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha e `.` é vazio. Para mudar o desenho, mude as letras. O dente de pastilhas é sempre branco e fica sobre `cobalt` ou `ink`.
+Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha. Fica vazio o que não tem cor. Para mudar o desenho, mude as letras. O dente de pastilhas é sempre branco e fica sobre `cobalt` ou `ink`.
+
+A parede da abertura usa a mesma grade do dente, então tudo encaixa em qualquer tela. Atrás do texto só entram os tons de `wallCalm`, para manter o contraste de 4,5:1. Fora da abertura, a parede não vira fundo.
 
 ## Desenhos de dente (ícones e implante)
 
@@ -97,7 +99,7 @@ As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espa�
 
 O movimento vem da parede de pastilhas: peças que encaixam, se soltam ou acendem. Cada efeito está ligado ao que a seção conta.
 
-- Abertura: o título sobe em duas linhas e o dente se monta, de novo a cada clique. Quando a pastilha rosa encaixa, uma luz corre a parede. A parede também acende perto do mouse ou do dedo.
+- Abertura: o título sobe em duas linhas e o dente se monta, de novo a cada clique. Quando a pastilha rosa encaixa, uma luz corre a parede inteira. A parede também acende perto do mouse ou do dedo, com luz mais fraca atrás do texto.
 - Tratamentos: os cartões entram um depois do outro e cada ícone se monta pastilha por pastilha. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
 - Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
 - Dr. Eliseu: a primeira foto surge da parede de pastilhas, e a linha do tempo se desenha ano a ano, com a rosa em "Hoje".
