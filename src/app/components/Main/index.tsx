@@ -33,7 +33,7 @@ const especialidades = [
   {
     id : "proteses",
     name: "Próteses",
-    pathIcon: "/icons/prothesisIcon.png",
+    pathIcon: "/icons/prothesisIcon.svg",
     alt: "Próteses Icon",
     exampleImg : "/images/proteses.jpg",
     descricao:
