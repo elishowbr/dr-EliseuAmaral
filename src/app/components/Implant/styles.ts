@@ -12,19 +12,19 @@ const fade = keyframes`
 `;
 
 const lower = keyframes`
-  0%, 36% { transform: translateY(-75px); opacity: 1; }
+  0%, 36% { transform: translateY(-145px); opacity: 1; }
   52%, 94% { transform: none; opacity: 1; }
   100% { transform: none; opacity: 0; }
 `;
 
 const shine = keyframes`
-  0%, 54% { opacity: 0; }
-  57% { opacity: 0.95; }
-  63%, 100% { opacity: 0; }
+  0%, 53% { transform: translateX(-22px); opacity: 0.9; }
+  63% { transform: translateX(42px); opacity: 0.9; }
+  64%, 100% { transform: translateX(42px); opacity: 0; }
 `;
 
 const fit = keyframes`
-  0%, 60% { transform: translateY(-35px); opacity: 1; }
+  0%, 60% { transform: translateY(-78px); opacity: 1; }
   70%, 94% { transform: none; opacity: 1; }
   100% { transform: none; opacity: 0; }
 `;
@@ -87,6 +87,11 @@ export const ImplantSection = styled(Section)<{ $paused: boolean }>`
     .shine {
       animation-name: ${shine};
       animation-timing-function: ease-out;
+    }
+
+    /* Na terceira cena, o brilho vem depois que a coroa encaixa */
+    .second .shine {
+      animation-delay: 1.44s;
     }
 
     .crown {

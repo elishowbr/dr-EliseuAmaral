@@ -6,7 +6,7 @@ Leia antes de mudar qualquer coisa visual no site.
 
 Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e quem o auxilia em tudo. Quem chega precisa sentir que vai ser recebido por eles, pelo nome, e não por uma empresa. Se uma parte do site serviria para uma rede de clínicas, ela está errada.
 
-O visual vem da parede de pastilhas azuis do consultório. Tudo que é desenho no site é feito de pastilhas quadradas: o logo, o dente da abertura, os ícones, a animação do implante e as setas das fotos. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
+O visual vem da parede de pastilhas azuis do consultório. O logo, o dente da abertura, os ícones e as setas das fotos são feitos de pastilhas quadradas. A animação do implante é a exceção: ela explica um tratamento, então mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
 
 O dente da abertura, que se monta sozinho com uma pastilha rosa no lugar da que faltava, é o elemento marcante. O resto fica quieto.
 
@@ -23,7 +23,7 @@ O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para 
 | Logo | `src/app/components/Logo/` |
 | Dente da abertura | `src/app/components/Tooth/` |
 | Ícones dos tratamentos | `src/app/components/Symptoms/icons.ts` |
-| Animação do implante | `src/app/components/Implant/` |
+| Animação do implante | `src/app/components/Implant/` (os desenhos ficam em `drawings.tsx`) |
 | Fotos | `src/app/components/Gallery/` |
 | WhatsApp e horário | `src/app/lib/contact.ts` |
 
@@ -55,6 +55,12 @@ Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha 
 - **Gengiva é sempre rosa**, inclusive entre as raízes. Não deixe buraco azul no meio dela.
 - O rosa também marca o ponto do tratamento, como o canal do dente.
 - Símbolo que não é dente, como a cruz de cirurgia, usa uma cor só.
+
+## Desenho do implante
+
+- Dente com coroa branca, raiz em `ice` e sombra em `sky`. Gengiva em `gum`, sem buraco azul depois que cicatriza.
+- Cores chapadas, sem contorno preto, sem sangue e sem instrumento: quem vê pode estar com medo.
+- O parafuso usa só os tons de `silver`.
 
 ## Letra
 
