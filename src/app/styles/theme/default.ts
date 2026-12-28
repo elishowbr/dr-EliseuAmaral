@@ -10,7 +10,7 @@ export const defaultTheme = {
     cobalt: "#1746c7",
     /** "Gelo": blocos claros */
     ice: "#eaf1ff",
-    /** Entre ice e sky: cartão tocado e pastilha clara do canto */
+    /** Entre ice e sky: pastilha clara do canto dos tratamentos */
     frost: "#d8e4ff",
     /** Linhas finas e marcas apagadas */
     sky: "#c3d6ff",
