@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="heroText">
         <h1>Cada dente no seu lugar.</h1>
         <Lead>
-          Perdeu um dente, ou vários? Sou o Dr. Eliseu Amaral, especialista em Implantodontia, e atendo em Álvaro Weyne, Fortaleza.
+          Perdeu um dente, ou mais de um? Sou o Dr. Eliseu Amaral, especialista em Implantodontia, e atendo no Álvaro Weyne, em Fortaleza.
         </Lead>
         <div className="heroActions">
           <ButtonLink href={WHATSAPP_URL} target="_blank" rel="noopener" $variant="light">

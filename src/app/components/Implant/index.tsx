@@ -5,7 +5,7 @@ import { ImplantSection } from "./styles";
 const steps = [
   {
     title: "O espaço vazio",
-    text: "Um dente se perdeu, e com ele a raiz que o sustentava no osso.",
+    text: "Quando o dente se perde, vai junto a raiz que o prendia no osso.",
     label: "Fileira de dentes com um espaço vazio",
     scene: (
       <>
@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: "O implante",
-    text: "O parafuso de titânio é fixado no osso da mandíbula ou da maxila e passa a ser a nova raiz.",
+    text: "Eu fixo o parafuso de titânio no osso, em cima ou embaixo da boca, e ele passa a ser a nova raiz.",
     label: "Implante de titânio no osso, no lugar da raiz",
     scene: (
       <>
@@ -28,7 +28,7 @@ const steps = [
   },
   {
     title: "A coroa",
-    text: "Sobre o implante é colocada uma coroa protética, que imita o dente natural.",
+    text: "Em cima do implante vai a coroa, feita para imitar o dente natural.",
     label: "Fileira completa, com a coroa sobre o implante",
     scene: (
       <>

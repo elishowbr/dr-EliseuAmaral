@@ -6,27 +6,27 @@ const questions = [
   {
     question: "Colocar implante dói?",
     answer:
-      "O procedimento é feito com anestesia local, para que você não sinta dor durante a cirurgia. Nos dias seguintes é comum haver inchaço e algum desconforto, que costumam ser controlados com a medicação e os cuidados orientados na consulta.",
+      "A cirurgia é feita com anestesia local, para você não sentir dor na hora. Nos dias seguintes é comum ter inchaço e algum desconforto, que costumam ser controlados com os remédios e os cuidados que eu passo na consulta.",
   },
   {
     question: "Quanto tempo leva um tratamento com implante?",
     answer:
-      "Depende de cada caso. Em geral, o implante precisa de alguns meses para se integrar ao osso antes da coroa definitiva. Na avaliação, você fica sabendo as etapas e o prazo previsto para o seu caso.",
+      "Depende do caso. Em geral, o implante leva alguns meses para se firmar no osso, e só depois vem a coroa definitiva. Na avaliação eu digo as etapas e o prazo previsto para você.",
   },
   {
     question: "Quem pode colocar implante?",
     answer:
-      "Muitos adultos que perderam um ou mais dentes podem. A avaliação considera a saúde da gengiva, a quantidade de osso e condições como diabetes sem controle e tabagismo. Conte na consulta quais remédios você usa.",
+      "Muitos adultos que perderam um ou mais dentes podem. Na avaliação eu vejo a saúde da gengiva, a quantidade de osso e condições como diabetes sem controle e cigarro. Conte na consulta quais remédios você usa.",
   },
   {
     question: "Tenho medo de dentista. E agora?",
     answer:
-      "Isso é mais comum do que parece. Avise já na mensagem: a primeira consulta pode ser só uma conversa, e você pode pedir uma pausa a qualquer momento.",
+      "É mais comum do que parece. Avise já na mensagem. A primeira consulta pode ser só uma conversa, e você pode pedir uma pausa a qualquer momento.",
   },
   {
     question: "Quais são os horários de atendimento?",
     answer:
-      "De segunda a sexta, das 14h às 21h, e no sábado, o dia todo. Os horários podem variar, então confirme o seu pelo WhatsApp antes de vir.",
+      "De segunda a sexta, das 14h às 21h, e no sábado o dia todo. O horário pode variar, então confirme o seu pelo WhatsApp antes de vir.",
   },
 ];
 

@@ -3,15 +3,15 @@ import { FirstVisitSection } from "./styles";
 const steps = [
   {
     title: "Você manda uma mensagem",
-    text: "Conte o que está sentindo ou o que gostaria de resolver. Combinamos um horário que funcione para você.",
+    text: "Conte o que está sentindo ou o que quer resolver, e a gente combina um horário bom para você.",
   },
   {
     title: "Conversamos e avaliamos",
-    text: "Eu ouço a sua história, examino com calma e peço exames, se forem necessários.",
+    text: "Eu ouço a sua história, olho a sua boca com calma e, se for preciso, peço exames.",
   },
   {
     title: "Você decide com tranquilidade",
-    text: "Explico as opções, as etapas e os valores antes de começar. Pode perguntar tudo.",
+    text: "Antes de começar, explico as opções, as etapas e os valores. Pode perguntar tudo.",
   },
 ];
 
