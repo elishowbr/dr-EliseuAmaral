@@ -57,7 +57,8 @@ Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha 
 - Dente com coroa branca, raiz em `ice` e sombra em `sky`. Gengiva em `gum`, sem buraco azul depois que cicatriza.
 - Cores chapadas, sem contorno preto, sem instrumento e sem cena de sangue: quem vê pode estar com medo. A única gota é a do ícone de gengiva, em `gum`.
 - O parafuso usa só os tons de `silver`.
-- O rosa também marca o ponto do tratamento, como o nervo do dente. A cruz de cirurgia tem uma cor só.
+- O rosa também marca o ponto do tratamento, como o nervo do dente e os sinais de dor em volta dele.
+- Cada ícone mostra o caso da frase do cartão, sem símbolo genérico. Cirurgia é um siso inclinado embaixo da gengiva.
 - Reflexo sobre a coroa é em `sky`, porque branco não aparece em cima de branco.
 
 ## Letra

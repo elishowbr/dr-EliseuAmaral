@@ -19,99 +19,109 @@ export function ImplantIcon() {
   );
 }
 
-const SMILE = "M14 38C30 33 42 37 55 39C68 37 80 33 96 38C95 68 78 88 55 88C32 88 15 68 14 38Z";
+const LIPS = "M5 45C18 33 36 24 47 25.5C51 26 53 28.5 55 28.5C57 28.5 59 26 63 25.5C74 24 92 33 105 45C98 76 78 94 55 94C32 94 12 76 5 45Z";
+const MOUTH = "M15 46C30 40 43 38.5 55 39.5C67 38.5 80 40 95 46C88 69 73 82 55 82C37 82 22 69 15 46Z";
 
-/** Sorriso com todos os dentes de cima. */
+/** Boca aberta, com todos os dentes de cima. */
 export function RehabilitationIcon() {
   return (
     <>
+      <path d={LIPS} fill={color.gum} />
       <clipPath id="sorriso">
-        <path d={SMILE} />
+        <path d={MOUTH} />
       </clipPath>
       <g clipPath="url(#sorriso)">
-        <path d={SMILE} fill={color.ink} />
-        <ellipse cx={55} cy={90} rx={25} ry={16} fill={color.gum} />
-        <path d="M10 30H100V50C86 60 70 63 55 63C40 63 24 60 10 50Z" fill={color.white} />
-        <path d="M55 36V64M42 36V63M68 36V63M30 34V60M80 34V60" stroke={color.sky} strokeWidth={2} />
+        <path d={MOUTH} fill={color.ink} />
+        <path d="M8 36H102V50C90 61 73 66 55 66C37 66 20 61 8 50Z" fill={color.white} />
+        <path d="M55 36V67M41 36V66M69 36V66M28.5 36V62M81.5 36V62" stroke={color.sky} strokeWidth={2} />
       </g>
-      <path d={SMILE} fill="none" stroke={color.gum} strokeWidth={6} strokeLinejoin="round" />
+      <ellipse cx={55} cy={82} rx={20} ry={9} fill={color.gum} />
     </>
   );
 }
 
-// Prótese vista de frente. Cada dente vai de "left" a "right" e desce até "bottom".
+// Metade esquerda da prótese, do fundo para a frente. A direita é o espelho dela.
 const DENTURE = [
-  { left: 10, right: 19, bottom: 76 },
-  { left: 19, right: 30, bottom: 81 },
-  { left: 30, right: 42, bottom: 84 },
-  { left: 42, right: 55, bottom: 87 },
-  { left: 55, right: 68, bottom: 87 },
-  { left: 68, right: 80, bottom: 84 },
-  { left: 80, right: 91, bottom: 81 },
-  { left: 91, right: 100, bottom: 76 },
+  { x: 22.1, y: 85.9, angle: -100.8, width: 17.6, height: 20 },
+  { x: 20.3, y: 64.9, angle: -88.2, width: 16.6, height: 19 },
+  { x: 23.5, y: 47.1, angle: -70, width: 12.6, height: 17 },
+  { x: 31.9, y: 33.8, angle: -44.3, width: 12, height: 16 },
+  { x: 46.2, y: 26, angle: -13.2, width: 14, height: 16 },
 ];
 
-// A gengiva faz uma curva sobre cada dente.
-const DENTURE_EDGE = DENTURE.map(({ left, right }) => `Q${(left + right) / 2} 48 ${right} 60`).join("");
+const DENTURE_TEETH = [...DENTURE, ...DENTURE.map((tooth) => ({ ...tooth, x: 110 - tooth.x, angle: -tooth.angle }))];
 
-/** Prótese vista de frente: base de gengiva e a fileira de dentes. */
+/** Prótese vista por dentro: base de gengiva e os dentes em volta do arco. */
 export function ProsthesisIcon() {
   return (
     <>
-      {DENTURE.map(({ left, right, bottom }) => (
-        <path
-          key={left}
-          d={`M${left + 0.6} 45H${right - 0.6}V${bottom - 5}Q${right - 0.6} ${bottom} ${right - 4.5} ${bottom}H${left + 4.5}Q${left + 0.6} ${bottom} ${left + 0.6} ${bottom - 5}Z`}
-          fill={left < 19 || right > 91 ? color.sky : color.white}
-        />
+      <path
+        d="M17 93C10 44 26 20 55 20C84 20 100 44 93 93C92 101 80 101 78 93C75 73 68 64 55 64C42 64 35 73 32 93C30 101 18 101 17 93Z"
+        fill={color.gum}
+      />
+      {DENTURE_TEETH.map(({ x, y, angle, width, height }) => (
+        <g key={`${x} ${y}`} transform={`translate(${x} ${y}) rotate(${angle})`}>
+          {/* A sombra aparece do lado de dentro do arco. */}
+          <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={5.5} fill={color.sky} />
+          <rect x={-width / 2} y={-height / 2} width={width} height={height - 4} rx={5} fill={color.white} />
+        </g>
       ))}
-      <path d={`M10 60${DENTURE_EDGE}Q106 63 106 54C104 34 84 23 55 23C26 23 6 34 4 54Q4 63 10 60Z`} fill={color.gum} />
     </>
   );
 }
 
-/** Dente em corte, com o nervo em destaque. */
+/** Dente em corte, com o nervo em destaque e sinais de dor em volta. */
 export function CanalIcon() {
   return (
-    <g transform="translate(55 3) scale(0.7)">
-      <Tooth />
+    <>
+      <g transform="translate(55 3) scale(0.7)">
+        <Tooth />
+        <path
+          d="M-14 46C-16 35-8 31-5 38C-3 42 3 42 5 38C8 31 16 35 14 46C13 58 17 70 16 86C15.5 104 14.5 116 12.5 128C10.5 114 10 96 4 84C2 80-2 80-4 84C-10 96-10.5 114-12.5 128C-14.5 116-15.5 104-16 86C-17 70-13 58-14 46Z"
+          fill={color.gum}
+        />
+      </g>
       <path
-        d="M-14 46C-16 35-8 31-5 38C-3 42 3 42 5 38C8 31 16 35 14 46C13 58 17 70 16 86C15.5 104 14.5 116 12.5 128C10.5 114 10 96 4 84C2 80-2 80-4 84C-10 96-10.5 114-12.5 128C-14.5 116-15.5 104-16 86C-17 70-13 58-14 46Z"
-        fill={color.gum}
+        d="M18 24L25 29M12 43H21M18 62L25 57M92 24L85 29M98 43H89M92 62L85 57"
+        stroke={color.gum}
+        strokeWidth={4}
+        strokeLinecap="round"
       />
-    </g>
+    </>
   );
 }
 
-const UPPER_TOOTH = "M-16 30V62C-17 78-14 90-7 91C-3 91.5 3 91.5 7 91C14 90 17 78 16 62V30Z";
-const UPPER_SHADE = "M8 30C11 54 10 76 5 91.2L7 91C14 90 17 78 16 62V30Z";
-
-/** Dentes de cima, com uma gota saindo da gengiva. */
+/** Dente de cima com a gengiva inchada dos dois lados e uma gota caindo dela. */
 export function GumIcon() {
   return (
     <>
-      {[19, 55, 91].map((x) => (
-        <g key={x} transform={`translate(${x} 0)`}>
-          <path d={UPPER_TOOTH} fill={color.white} />
-          <path d={UPPER_SHADE} fill={color.sky} />
-        </g>
-      ))}
-      <path d="M-5-10H115V50C110 50 108 54 109 56C105 42 77 42 73 58C69 42 41 42 37 58C33 42 5 42 1 56C2 54 0 50-5 50Z" fill={color.gum} />
-      <path d="M53 52C53 60 46 63 46 69.5C46 74 49.5 77 53.5 77C57.5 77 61 74 61 69.5C61 63 54 60 53 52Z" fill={color.gum} />
+      <g transform="translate(50 103) scale(0.78 -1)">
+        <Crown crease={false} />
+      </g>
+      <path
+        d="M-5-10H115V40C108 40 102 43 99 50C96 57 93 62 86.5 62C80 62 77.5 58 75.5 53C71 42 62 38 50 38C38 38 29 42 24.5 53C22.5 58 20 62 13.5 62C7 62 4 57 1 50C0 47-2 45-5 44Z"
+        fill={color.gum}
+      />
+      <path
+        d="M0-12C1-5 8-1 8 6C8 11 4.5 14 0 14C-4.5 14-8 11-8 6C-8-1-1-5 0-12Z"
+        transform="translate(87.5 84) scale(0.95)"
+        fill={color.gum}
+      />
     </>
   );
 }
 
-/** Dente com a cruz de cuidado médico, em uma cor só. */
+/** Siso inclinado embaixo da gengiva, ao lado de um dente no lugar. */
 export function SurgeryIcon() {
   return (
     <>
-      <g transform="translate(49 3) scale(0.7)">
+      <path d="M-5 48C6 52 16 53 28 53C42 53 50 49 59 45C70 40 92 40 115 47V120H-5Z" fill={color.gum} />
+      <g transform="translate(28 8) scale(0.64)">
         <Tooth />
       </g>
-      <circle cx={78} cy={76} r={24} fill={color.cobalt} />
-      <circle cx={78} cy={76} r={20} fill={color.gum} />
-      <path d="M74 64H82V72H90V80H82V88H74V80H66V72H74Z" fill={color.white} />
+      <g transform="translate(79 79) rotate(-45) scale(0.47) translate(0 -72)">
+        <Tooth />
+      </g>
     </>
   );
 }
