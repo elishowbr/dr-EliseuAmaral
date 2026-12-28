@@ -110,8 +110,8 @@ const toPath = (points: number[][]) => points.map(([x, y]) => `L${x.toFixed(1)} 
 
 const BODY = `M-14.5 65H14.5V71L12 75${toPath(threadSide(1))}L4 138Q0 141.5-4 138${toPath(threadSide(-1).reverse())}L-12 75L-14.5 71Z`;
 
-/** Parafuso de titânio. "id" separa o recorte de cada cena. */
-export function Screw({ id }: { id: string }) {
+/** Parafuso de titânio. "id" separa o recorte de cada cena, e "shines" dá a ele um brilho próprio. */
+export function Screw({ id, shines = false }: { id: string; shines?: boolean }) {
   const clip = `parafuso-${id}`;
 
   return (
@@ -128,8 +128,27 @@ export function Screw({ id }: { id: string }) {
           return <path key={index} d={`M-17 ${y - 0.8}L17 ${y + 1.8}`} stroke={silver.shade} strokeWidth={1.6} />;
         })}
         <path d="M-14.5 72H14.5" stroke={silver.shade} strokeWidth={1.4} />
-        <path className="shine" d="M-12 58H4L-6 146H-22Z" fill={color.white} />
+        {shines && <path className="shine" d="M-12 58H4L-6 146H-22Z" fill={color.white} />}
       </g>
     </>
   );
+}
+
+// O branco não aparece sobre a coroa branca: ali o reflexo é azul claro, e volta a ser branco na sombra e no parafuso.
+const GLEAMS = [
+  { id: "parafuso", shape: BODY, fill: color.white },
+  { id: "dente", shape: CROWN, fill: color.sky },
+  { id: "sombra", shape: CROWN_SHADE, fill: color.white },
+];
+
+/** Reflexo único que atravessa a coroa e o parafuso juntos. */
+export function Gleam() {
+  return GLEAMS.map(({ id, shape, fill }) => (
+    <g key={id} clipPath={`url(#reflexo-${id})`}>
+      <clipPath id={`reflexo-${id}`}>
+        <path d={shape} />
+      </clipPath>
+      <path className="gleam" d="M6 0H24L-6 146H-24Z" fill={fill} />
+    </g>
+  ));
 }

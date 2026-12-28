@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Crown, Jaw, Middle, Outline, SCENE, Screw, Tooth } from "./drawings";
+import { Crown, Gleam, Jaw, Middle, Outline, SCENE, Screw, Tooth } from "./drawings";
 import { ImplantSection } from "./styles";
 
 const steps = [
@@ -22,7 +22,7 @@ const steps = [
     scene: (
       <>
         <Jaw />
-        <Middle className="screw"><Screw id="implante" /></Middle>
+        <Middle className="screw"><Screw id="implante" shines /></Middle>
       </>
     ),
   },
@@ -34,8 +34,9 @@ const steps = [
       <>
         <Jaw />
         <Middle><Outline part="crown" /></Middle>
-        <Middle className="second"><Screw id="coroa" /></Middle>
+        <Middle><Screw id="coroa" /></Middle>
         <Middle className="crown"><Crown /></Middle>
+        <Middle><Gleam /></Middle>
       </>
     ),
   },

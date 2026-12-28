@@ -61,6 +61,7 @@ Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha 
 - Dente com coroa branca, raiz em `ice` e sombra em `sky`. Gengiva em `gum`, sem buraco azul depois que cicatriza.
 - Cores chapadas, sem contorno preto, sem sangue e sem instrumento: quem vê pode estar com medo.
 - O parafuso usa só os tons de `silver`.
+- Reflexo sobre a coroa é em `sky`, porque branco não aparece em cima de branco.
 
 ## Letra
 
@@ -70,7 +71,7 @@ Archivo em tudo. Títulos em 700 com largura de 115% (`font-stretch`), botão e 
 
 - Botões, blocos e fotos têm canto de 4px.
 - Blocos do mesmo grupo ficam separados por `grout` (8px), como a junta da parede.
-- Sem sombra, degradê ou borda decorativa. O brilho do parafuso é a única exceção, e é feito com formas chapadas.
+- Sem sombra, degradê ou borda decorativa. O brilho do implante é a única exceção, e é feito com formas chapadas.
 
 ## Fotos
 
@@ -93,7 +94,7 @@ As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espa�
 ## Movimento
 
 - O dente da abertura se monta ao abrir a página, e de novo a cada clique.
-- A animação do implante se repete a cada 8 segundos e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, e a coroa encaixa.
+- A animação do implante se repete a cada 8 segundos e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
 - O resto só responde a clique ou ao mouse. Nada de animação ao rolar.
 - Com `prefers-reduced-motion`, tudo fica parado na cena final.
 
