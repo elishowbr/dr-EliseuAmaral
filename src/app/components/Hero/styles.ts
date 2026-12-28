@@ -15,7 +15,7 @@ export const Hero = styled(Section)`
   /* No celular, arrastar de lado acende a parede. Rolar e ampliar continuam funcionando */
   touch-action: pan-y pinch-zoom;
   gap: 3rem;
-  padding-block: ${space.lg} clamp(3rem, 6.4vw, 5rem);
+  padding-block: calc(${space.header} + ${space.lg}) clamp(3rem, 6.4vw, 5rem);
 
   .heroText {
     position: relative;
