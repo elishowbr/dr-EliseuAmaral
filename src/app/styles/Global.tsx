@@ -1,7 +1,7 @@
 import { createGlobalStyle } from "styled-components";
 import { defaultTheme } from "./theme/default";
 
-const { color, font } = defaultTheme;
+const { color, font, space } = defaultTheme;
 
 export const GlobalStyle = createGlobalStyle`
   * {
@@ -14,7 +14,7 @@ export const GlobalStyle = createGlobalStyle`
   html {
     scroll-behavior: smooth;
     /* Altura do cabeçalho fixo, para ele não cobrir os títulos */
-    scroll-padding-top: 4.75rem;
+    scroll-padding-top: ${space.header};
   }
 
   body {

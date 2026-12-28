@@ -11,10 +11,31 @@ export const Head = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.75rem;
+  height: ${space.header};
+  /* A abertura começa no alto da página, por trás do cabeçalho */
+  margin-bottom: calc(-1 * ${space.header});
   padding: 0.75rem ${space.gutter};
   background-color: ${color.cobalt};
   color: ${color.white};
+
+  /* No alto da página a parede aparece por trás, e o mouse passa para ela entre um link e outro */
+  &.atTop {
+    background-color: transparent;
+    pointer-events: none;
+
+    a, button, nav.open {
+      pointer-events: auto;
+    }
+  }
+
+  /* Aparece devagar, mas fica liso logo, antes de o título chegar perto */
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s;
+
+    &.atTop {
+      transition-duration: 0.35s;
+    }
+  }
 
   :focus-visible {
     outline-color: ${color.white};

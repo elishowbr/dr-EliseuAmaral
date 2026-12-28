@@ -54,7 +54,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 
 Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha. Fica vazio o que não tem cor. Para mudar o desenho, mude as letras. O dente de pastilhas é sempre branco e fica sobre `cobalt` ou `ink`.
 
-A parede da abertura usa a mesma grade do dente, então tudo encaixa em qualquer tela. Atrás do texto só entram os tons de `wallCalm`, para manter o contraste de 4,5:1. Fora da abertura, a parede não vira fundo.
+A parede da abertura usa a mesma grade do dente, então tudo encaixa em qualquer tela. Atrás do texto só entram os tons de `wallCalm`, para manter o contraste de 4,5:1. Ela começa no alto da página, por trás do cabeçalho, que volta a ser azul liso quando a pessoa rola. Fora da abertura, a parede não vira fundo.
 
 ## Desenhos de dente (ícones e implante)
 

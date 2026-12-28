@@ -48,6 +48,8 @@ export const defaultTheme = {
     xl: "4rem",
     /** Respiro vertical das seções */
     section: "clamp(3.5rem, 7.4vw, 6rem)",
+    /** Altura do cabeçalho, que fica por cima da abertura */
+    header: "4.875rem",
     /** Margem lateral, com conteúdo de até 1040px */
     gutter: "max(clamp(20px, 5vw, 60px), calc((100vw - 1040px) / 2))",
   },

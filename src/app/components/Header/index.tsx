@@ -14,6 +14,16 @@ const links = [
 
 export function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  // Sem JavaScript o cabeçalho fica sempre liso, e o menu continua fácil de ler em cima do conteúdo
+  const [isAtTop, setAtTop] = useState(false);
+
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 12);
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -27,7 +37,7 @@ export function Header() {
   }, [isMenuOpen]);
 
   return (
-    <Head>
+    <Head className={isAtTop ? "atTop" : ""}>
       <a className="brand" href="#inicio" aria-label="Dr. Eliseu Amaral, início">
         <Logo size={46} />
       </a>
