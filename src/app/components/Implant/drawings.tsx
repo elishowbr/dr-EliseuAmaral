@@ -1,6 +1,8 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 
-const { color, silver } = defaultTheme;
+const { color, silver, tooth } = defaultTheme;
+
+type Tone = keyof typeof tooth;
 
 // Cada cena tem 220 x 160. Os dentes são desenhados com o centro em x = 0 e a linha da gengiva em y = 66.
 export const SCENE = "0 0 220 160";
@@ -17,24 +19,28 @@ const TOOTH =
   "M-23 69C-29 58-34 42-33 28C-32 14-24 7-15 9C-9 10.5-5 14 0 14C5 14 9 10.5 15 9C24 7 32 14 33 28C34 42 29 58 23 69C25 92 22 118 17 135C15 142 8 141 8 133C8 115 6 101 0 96C-6 101-8 115-8 133C-8 141-15 142-17 135C-22 118-25 92-23 69Z";
 
 /** "crease" é a curva da mordida. Ela sai quando o dente fica de cabeça para baixo, porque vira uma boca triste. */
-export function Crown({ crease = true }: { crease?: boolean }) {
+export function Crown({ crease = true, tone = "onDark" }: { crease?: boolean; tone?: Tone }) {
+  const fill = tooth[tone];
+
   return (
     <g>
-      <path d={CROWN} fill={color.white} />
-      <path d={CROWN_SHADE} fill={color.sky} />
+      <path d={CROWN} fill={fill.crown} />
+      <path d={CROWN_SHADE} fill={fill.shade} />
       {crease && (
-        <path d="M-11 21C-6 25-3 25.5 0 25.5C3 25.5 6 25 11 21" fill="none" stroke={color.sky} strokeWidth={2.4} strokeLinecap="round" />
+        <path d="M-11 21C-6 25-3 25.5 0 25.5C3 25.5 6 25 11 21" fill="none" stroke={fill.crease} strokeWidth={2.4} strokeLinecap="round" />
       )}
     </g>
   );
 }
 
-export function Tooth() {
+export function Tooth({ tone = "onDark" }: { tone?: Tone }) {
+  const fill = tooth[tone];
+
   return (
     <g>
-      <path d={ROOTS} fill={color.ice} />
-      <path d="M13 72C15 94 14 116 11.5 138C14 139.5 16 138.5 17 135C23 116 26 88 24 64Z" fill={color.sky} />
-      <Crown />
+      <path d={ROOTS} fill={fill.root} />
+      <path d="M13 72C15 94 14 116 11.5 138C14 139.5 16 138.5 17 135C23 116 26 88 24 64Z" fill={fill.shade} />
+      <Crown tone={tone} />
     </g>
   );
 }

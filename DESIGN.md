@@ -35,7 +35,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 
 | Nome | Valor | Uso |
 |---|---|---|
-| `cobalt` (Pastilha) | `#1746c7` | Cor principal: abertura, botões, fundo dos ícones |
+| `cobalt` (Pastilha) | `#1746c7` | Cor principal: abertura e botões |
 | `ink` (Noite) | `#0b1e57` | Títulos, rodapé e a seção do implante |
 | `text` | `#33416e` | Texto corrido sobre fundo claro |
 | `ice` (Gelo) | `#eaf1ff` | Blocos e fundos claros |
@@ -52,12 +52,13 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 
 ## Desenhos de pastilha
 
-Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha e `.` é vazio. Para mudar o desenho, mude as letras. O dente é sempre branco e fica sobre `cobalt` ou `ink`.
+Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha e `.` é vazio. Para mudar o desenho, mude as letras. O dente de pastilhas é sempre branco e fica sobre `cobalt` ou `ink`.
 
 ## Desenhos de dente (ícones e implante)
 
-- Os ícones ficam em um quadrado `cobalt` de 110px. Use as mesmas peças de `Implant/drawings.tsx` (`Tooth`, `Crown`, `Screw`).
-- Dente com coroa branca, raiz em `ice` e sombra em `sky`. Gengiva em `gum`, sem buraco azul depois que cicatriza.
+- Os ícones têm 110px e ficam soltos no fundo branco, sem quadrado atrás. Use as mesmas peças de `Implant/drawings.tsx` (`Tooth`, `Crown`, `Screw`).
+- O dente tem dois tons, em `tooth` no tema. Sobre fundo escuro é branco (`onDark`). Sobre fundo claro é azul claro (`onLight`), porque branco some no branco.
+- Gengiva em `gum`, sem buraco azul depois que cicatriza.
 - Cores chapadas, sem contorno preto, sem instrumento e sem cena de sangue: quem vê pode estar com medo. A única gota é a do ícone de gengiva, em `gum`.
 - O parafuso usa só os tons de `silver`.
 - O rosa também marca o ponto do tratamento, como o nervo do dente e os sinais de dor em volta dele.
@@ -98,7 +99,7 @@ As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espa�
 O movimento vem da parede de pastilhas: peças que encaixam, se soltam ou acendem. Cada efeito está ligado ao que a seção conta.
 
 - Abertura: o título sobe em duas linhas e o dente se monta, de novo a cada clique. Quando a pastilha rosa encaixa, uma luz corre a parede. A parede também acende perto do mouse ou do dedo.
-- Tratamentos: os cartões entram um depois do outro e as pastilhas soltam o ícone. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
+- Tratamentos: os cartões entram um depois do outro e cada ícone se monta pastilha por pastilha. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
 - Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
 - Dr. Eliseu: a primeira foto surge da parede de pastilhas, e a linha do tempo se desenha ano a ano, com a rosa em "Hoje".
 - Primeira consulta: os números encaixam como pastilhas.
