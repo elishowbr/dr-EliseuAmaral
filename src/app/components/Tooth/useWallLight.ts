@@ -6,6 +6,9 @@ import { isBehindText } from "./Wall";
 
 const { color, wallGlow } = defaultTheme;
 
+/** Quanto a luz leva para chegar a uma pastilha, em milissegundos. Sai devagar e vai ganhando velocidade. */
+export const travelTime = (columns: number, rows: number) => Math.round(130 * Math.hypot(columns, rows) ** 0.85);
+
 /** Acende pastilhas da parede. Cada luz é uma pastilha a mais, que some quando apaga. */
 export function useWallLight() {
   const lights = useRef<SVGGElement>(null);
@@ -59,19 +62,13 @@ export function useWallLight() {
     const area = lights.current?.closest("section")?.getBoundingClientRect();
     if (!grid || !area) return;
 
-    const timing = (c: number, r: number) => ({ delay: wait + Math.hypot(c - column, r - row) * 65, duration: 560 });
-
     for (let c = Math.floor((area.left - grid.left) / grid.size); c * grid.size + grid.left < area.right; c++) {
       for (let r = Math.floor((area.top - grid.top) / grid.size); r * grid.size + grid.top < area.bottom; r++) {
         const fill = isBehindText(c, r) ? wallGlow[0].calm : color.outline;
-        light(c, r, fill, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], timing(c, r));
+        const delay = wait + travelTime(c - column, r - row);
+        light(c, r, fill, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { delay, duration: 560 });
       }
     }
-
-    lights.current?.ownerSVGElement?.querySelectorAll<SVGRectElement>(".tooth").forEach((tile) => {
-      const [c, r] = [tile.x, tile.y].map(({ baseVal }) => Math.floor(baseVal.value / TILE));
-      tile.animate([{ fill: color.white }, { fill: color.sky, offset: 0.25 }, { fill: color.white }], { easing: "ease-out", ...timing(c, r) });
-    });
   };
 
   return { lights, follow, ripple };

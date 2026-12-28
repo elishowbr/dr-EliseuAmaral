@@ -8,7 +8,7 @@ const drop = keyframes`
   0% { transform: translateY(-44px) rotate(-18deg); opacity: 0; }
   18% { opacity: 1; }
   62% { transform: none; }
-  78% { transform: translateY(-3px); }
+  74% { transform: scale(0.84); }
 `;
 
 export const ToothButton = styled.button`
@@ -36,7 +36,7 @@ export const ToothButton = styled.button`
     }
   }
 
-  .tooth, .missing {
+  .tooth, .pink {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -46,8 +46,8 @@ export const ToothButton = styled.button`
       animation: ${grow} 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
     }
 
-    .missing {
-      animation: ${drop} 0.85s cubic-bezier(0.4, 0, 0.6, 1) 1.35s backwards;
+    .pink {
+      animation: ${drop} 0.85s cubic-bezier(0.4, 0, 0.6, 1) backwards;
     }
   }
 `;

@@ -37,13 +37,11 @@ export const isBehindText = (column: number, row: number) =>
 
 /** Área de sobra para qualquer tela. A faixa da abertura corta o excesso. */
 const FAR = 1000;
-const TOOTH_HOLE = "M0 0V90H100V0Z";
-const ALL = `M${-FAR} ${-FAR}H${FAR}V${FAR}H${-FAR}Z${TOOTH_HOLE}`;
+const ALL = `M${-FAR} ${-FAR}H${FAR}V${FAR}H${-FAR}Z`;
 const top = (TEXT.lastRow + 1) * TILE;
 const AROUND_TEXT = [
   `M${-FAR} ${top}H${TEXT.firstColumn * TILE}V${FAR}H${-FAR}Z`,
   `M${(TEXT.lastColumn + 1) * TILE} ${top}H${FAR}V${FAR}H${(TEXT.lastColumn + 1) * TILE}Z`,
-  TOOTH_HOLE,
 ].join("");
 
 const PATTERNS = [
@@ -51,14 +49,21 @@ const PATTERNS = [
   { id: "wall-strong", rows: STRONG, colors: wall, area: AROUND_TEXT },
 ];
 
-/** Parede que continua em volta do dente e cobre a abertura inteira. */
-export function Wall() {
+type WallProps = {
+  /** Casa que fica vazia, à espera da pastilha rosa. */
+  gap: { column: number; row: number };
+};
+
+/** Parede que passa por trás do dente e cobre a abertura inteira. */
+export function Wall({ gap }: WallProps) {
+  const hole = `M${gap.column * TILE} ${gap.row * TILE}v${TILE}h${TILE}v${-TILE}Z`;
+
   return PATTERNS.map(({ id, rows, colors, area }) => (
     <g key={id} className="around">
       <pattern id={id} patternUnits="userSpaceOnUse" width={rows[0].length * TILE} height={rows.length * TILE}>
         <Tiles rows={rows} colors={colors} />
       </pattern>
-      <path d={area} fill={`url(#${id})`} fillRule="evenodd" />
+      <path d={area + hole} fill={`url(#${id})`} fillRule="evenodd" />
     </g>
   ));
 }

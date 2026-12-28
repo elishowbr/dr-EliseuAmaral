@@ -1,16 +1,17 @@
-import { type AnimationEvent, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { defaultTheme } from "@/app/styles/theme/default";
 import { Tiles, eachTile, tileBox } from "../Tiles";
 import { ToothButton } from "./styles";
-import { type WallLight } from "./useWallLight";
+import { type WallLight, travelTime } from "./useWallLight";
 import { Wall } from "./Wall";
 
 const { color, wall } = defaultTheme;
 
-/** Quanto tempo depois de começar a cair a pastilha rosa encosta no lugar, em milissegundos. */
-const FIT_TIME = 520;
+/** A pastilha rosa espera um pouco e cai. "FIT" é quando ela encosta no lugar. Em milissegundos, desde o começo. */
+const FALL = 350;
+const FIT = FALL + 520;
 
-// Números são os azuis de theme.wall, "#" é o dente e "o" é a pastilha que falta.
+// Números são os azuis de theme.wall, "#" é o dente e "o" é a pastilha rosa.
 const DRAWING = [
   "0123450012",
   "4###10###4",
@@ -24,33 +25,30 @@ const DRAWING = [
 ];
 
 const TOOTH = eachTile(DRAWING).filter(({ key }) => key === "#");
-const [MISSING] = eachTile(DRAWING).filter(({ key }) => key === "o");
-
-/** As pastilhas do dente sobem de baixo para cima, com um atraso pequeno e irregular entre elas. */
-function buildDelay(column: number, row: number) {
-  const fromBottom = DRAWING.length - 1 - row;
-  return fromBottom * 85 + column * 30 + ((column + fromBottom) % 4) * 35;
-}
+const [PINK] = eachTile(DRAWING).filter(({ key }) => key === "o");
 
 type ToothProps = Pick<WallLight, "lights" | "ripple">;
 
-/** Dente da abertura, encaixado na parede. Clicar monta de novo e, quando a pastilha rosa encaixa, uma luz corre a parede. */
+/** Dente da abertura. A pastilha rosa cai na parede, e a luz que sai dela forma o dente por onde passa. Clicar repete. */
 export function Tooth({ lights, ripple }: ToothProps) {
   const [round, setRound] = useState(0);
 
-  const handleAnimationStart = ({ target }: AnimationEvent<HTMLElement>) => {
-    if ((target as Element).matches(".missing")) ripple(MISSING.column, MISSING.row, FIT_TIME);
-  };
+  const pink = useRef<SVGRectElement>(null);
+
+  // A queda é em CSS e pode começar antes do JavaScript. A luz desconta o tempo que já passou.
+  useEffect(() => {
+    const [fall] = pink.current?.getAnimations() ?? [];
+    if (fall) ripple(PINK.column, PINK.row, FIT - Number(fall.currentTime));
+  }, [round, ripple]);
 
   return (
     <ToothButton
       type="button"
       aria-label="Dente feito de pastilhas, com uma pastilha rosa. Montar de novo"
       onClick={() => setRound(round + 1)}
-      onAnimationStart={handleAnimationStart}
     >
       <svg viewBox="0 0 100 90" aria-hidden="true">
-        <Wall />
+        <Wall gap={PINK} />
         <Tiles rows={DRAWING} colors={wall} />
         <g ref={lights} className="lights" />
 
@@ -61,10 +59,16 @@ export function Tooth({ lights, ripple }: ToothProps) {
               {...tileBox(column, row, 0.9)}
               className="tooth"
               fill={color.white}
-              style={{ animationDelay: `${buildDelay(column, row)}ms` }}
+              style={{ animationDelay: `${FIT + travelTime(column - PINK.column, row - PINK.row)}ms` }}
             />
           ))}
-          <rect {...tileBox(MISSING.column, MISSING.row, 0.9)} className="missing" fill={color.gum} />
+          <rect
+            ref={pink}
+            {...tileBox(PINK.column, PINK.row, 0.9)}
+            className="pink"
+            fill={color.gum}
+            style={{ animationDelay: `${FALL}ms` }}
+          />
         </g>
       </svg>
     </ToothButton>
