@@ -39,7 +39,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 | `ink` (Noite) | `#0b1e57` | Títulos, rodapé e a seção do implante |
 | `text` | `#33416e` | Texto corrido sobre fundo claro |
 | `ice` (Gelo) | `#eaf1ff` | Blocos e fundos claros |
-| `frost` | `#d8e4ff` | Cartão tocado e pastilha clara do canto |
+| `frost` | `#d8e4ff` | Pastilha clara do canto dos tratamentos |
 | `sky` | `#c3d6ff` | Linhas finas e marcas apagadas |
 | `onDark` | `#d5e0ff` | Texto secundário sobre `cobalt` ou `ink` |
 | `outline` | `#7fa0f0` | Tracejado do dente que falta |
@@ -71,6 +71,7 @@ Archivo em tudo. Títulos em 700 com largura de 115% (`font-stretch`), botão e 
 ## Forma
 
 - Botões, blocos e fotos têm canto de 4px.
+- Os tratamentos ficam soltos no fundo branco, sem bloco atrás, alinhados com o título da seção.
 - Blocos do mesmo grupo ficam separados por `grout` (8px), como a junta da parede.
 - Sem sombra, degradê ou borda decorativa. O brilho do implante é a única exceção, e é feito com formas chapadas.
 

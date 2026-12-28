@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { keyframes, styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, ease, grout, radius, space } = defaultTheme;
+const { color, ease, radius, space } = defaultTheme;
 
 const hop = keyframes`
   40% { transform: translateY(-4px); }
@@ -19,8 +19,8 @@ export const SymptomsSection = styled(Section)`
 
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: ${grout};
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 3.5rem 3rem;
     margin-top: 2.25rem;
   }
 
@@ -30,20 +30,12 @@ export const SymptomsSection = styled(Section)`
     flex-direction: column;
     gap: 0.75rem;
     height: 100%;
-    padding: 1.625rem;
-    border-radius: ${radius};
-    background-color: ${color.ice};
-    transition: background-color 0.25s;
-
-    &:active {
-      background-color: ${color.frost};
-    }
   }
 
   .corner {
     position: absolute;
-    top: ${space.xs};
-    right: ${space.xs};
+    top: 0;
+    right: 0;
     width: 88px;
     height: 88px;
     pointer-events: none;
@@ -99,6 +91,14 @@ export const SymptomsSection = styled(Section)`
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .icon {
+      transition: transform 0.15s;
+    }
+
+    a:active .icon {
+      transform: scale(0.96);
+    }
+
     a:hover .drawing, a:focus-visible .drawing {
       animation: ${hop} 0.45s ease-out;
     }
