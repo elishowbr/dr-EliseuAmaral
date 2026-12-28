@@ -35,16 +35,16 @@ export const SymptomsSection = styled(Section)`
   }
 
   .icon {
-    display: grid;
-    place-items: center;
+    overflow: hidden;
     width: 110px;
     height: 110px;
     border-radius: ${radius};
     background-color: ${color.cobalt};
 
     svg {
-      width: 74px;
-      height: 74px;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
   }
 
