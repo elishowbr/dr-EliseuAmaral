@@ -39,7 +39,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 | `ink` (Noite) | `#0b1e57` | Títulos, rodapé e a seção do implante |
 | `text` | `#33416e` | Texto corrido sobre fundo claro |
 | `ice` (Gelo) | `#eaf1ff` | Blocos e fundos claros |
-| `frost` | `#d8e4ff` | Pastilha clara do canto dos tratamentos |
+| `frost` | `#d8e4ff` | Cartão tocado e pastilha clara do canto |
 | `sky` | `#c3d6ff` | Linhas finas e marcas apagadas |
 | `onDark` | `#d5e0ff` | Texto secundário sobre `cobalt` ou `ink` |
 | `outline` | `#7fa0f0` | Tracejado do dente que falta |
@@ -56,8 +56,8 @@ Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha 
 
 ## Desenhos de dente (ícones e implante)
 
-- Os ícones têm 110px e ficam soltos no fundo branco, sem quadrado atrás. Use as mesmas peças de `Implant/drawings.tsx` (`Tooth`, `Crown`, `Screw`).
-- O dente tem dois tons, em `tooth` no tema. Sobre fundo escuro é branco (`onDark`). Sobre fundo claro é azul claro (`onLight`), porque branco some no branco.
+- Os ícones têm 110px e ficam soltos no cartão `ice`, sem quadrado atrás. Use as mesmas peças de `Implant/drawings.tsx` (`Tooth`, `Crown`, `Screw`).
+- O dente tem dois tons, em `tooth` no tema. Sobre fundo escuro é branco (`onDark`). Sobre fundo claro é azul claro (`onLight`), porque branco quase some ali.
 - Gengiva em `gum`, sem buraco azul depois que cicatriza.
 - Cores chapadas, sem contorno preto, sem instrumento e sem cena de sangue: quem vê pode estar com medo. A única gota é a do ícone de gengiva, em `gum`.
 - O parafuso usa só os tons de `silver`.
@@ -72,7 +72,6 @@ Archivo em tudo. Títulos em 700 com largura de 115% (`font-stretch`), botão e 
 ## Forma
 
 - Botões, blocos e fotos têm canto de 4px.
-- Os tratamentos ficam soltos no fundo branco, sem bloco atrás, alinhados com o título da seção.
 - Blocos do mesmo grupo ficam separados por `grout` (8px), como a junta da parede.
 - Sem sombra, degradê ou borda decorativa. O brilho do implante é a única exceção, e é feito com formas chapadas.
 

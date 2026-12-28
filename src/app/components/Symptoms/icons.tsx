@@ -3,7 +3,7 @@ import { Crown, Screw, Tooth } from "../Implant/drawings";
 
 const { color, tooth } = defaultTheme;
 
-// Os ícones ficam soltos no fundo branco. O recorte começa em 4, para o desenho alinhar com o texto de baixo.
+// Os ícones ficam soltos no fundo claro do cartão. O recorte começa em 4, para o desenho alinhar com o texto de baixo.
 export const ICON = "4 0 110 110";
 
 /** Dente inteiro sobre o parafuso, dentro da gengiva. */
