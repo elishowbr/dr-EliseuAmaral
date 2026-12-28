@@ -106,7 +106,7 @@ export function Symptoms() {
                 <svg className="drawing" viewBox={ICON} aria-hidden="true">
                   <item.Icon />
                 </svg>
-                <Veil columns={5} rows={5} colors={[color.white]} grout={color.white} />
+                <Veil columns={5} rows={5} colors={[color.ice]} grout={color.ice} />
               </span>
               <h3>{item.title}</h3>
               <p>
