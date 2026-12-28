@@ -25,6 +25,8 @@ O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para 
 | Ícones dos tratamentos | `src/app/components/Symptoms/icons.tsx` |
 | Animação do implante | `src/app/components/Implant/` (os desenhos ficam em `drawings.tsx`) |
 | Fotos | `src/app/components/Gallery/` |
+| Pastilhas que cobrem um desenho ou foto e se soltam | `src/app/components/Veil/` |
+| Animação ao rolar | `src/app/lib/motion.ts` |
 | WhatsApp e horário | `src/app/lib/contact.ts` |
 
 Não escreva cor, espaço de seção ou tamanho de título direto no componente. Se faltar um valor, acrescente no tema.
@@ -37,6 +39,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 | `ink` (Noite) | `#0b1e57` | Títulos, rodapé e a seção do implante |
 | `text` | `#33416e` | Texto corrido sobre fundo claro |
 | `ice` (Gelo) | `#eaf1ff` | Blocos e fundos claros |
+| `frost` | `#d8e4ff` | Cartão tocado e pastilha clara do canto |
 | `sky` | `#c3d6ff` | Linhas finas e marcas apagadas |
 | `onDark` | `#d5e0ff` | Texto secundário sobre `cobalt` ou `ink` |
 | `outline` | `#7fa0f0` | Tracejado do dente que falta |
@@ -91,10 +94,23 @@ As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espa�
 
 ## Movimento
 
-- O dente da abertura se monta ao abrir a página, e de novo a cada clique.
-- A animação do implante se repete a cada 8 segundos e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
-- O resto só responde a clique ou ao mouse. Nada de animação ao rolar.
-- Com `prefers-reduced-motion`, tudo fica parado na cena final.
+O movimento vem da parede de pastilhas: peças que encaixam, se soltam ou acendem. Cada efeito está ligado ao que a seção conta.
+
+- Abertura: o título sobe em duas linhas e o dente se monta, de novo a cada clique. Quando a pastilha rosa encaixa, uma luz corre a parede. A parede também acende perto do mouse ou do dedo.
+- Tratamentos: os cartões entram um depois do outro e as pastilhas soltam o ícone. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
+- Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
+- Dr. Eliseu: a primeira foto surge da parede de pastilhas, e a linha do tempo se desenha ano a ano, com a rosa em "Hoje".
+- Primeira consulta: os números encaixam como pastilhas.
+- Frase: se preenche de cor conforme a pessoa rola.
+- Botão branco: um reflexo atravessa ao passar o mouse.
+- "Tem medo de dentista?" não tem animação de propósito. Quem lê essa parte precisa de calma.
+
+Regras:
+
+- Título de seção e parágrafo comum não se mexem. Nada pisca, nada gira sem parar, nada segue o cursor pela página.
+- A entrada acontece uma vez só, em até 0,65s por peça. A foto inteira leva perto de um segundo.
+- Só espera a rolagem quem está abaixo da tela. O HTML chega completo: sem JavaScript, na impressão ou com `prefers-reduced-motion`, nada fica escondido.
+- Use `useReveal` e as curvas de `ease` do tema. Não acrescente biblioteca de animação.
 
 ## Texto
 

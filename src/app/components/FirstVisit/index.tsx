@@ -1,4 +1,8 @@
+import { columnOf, move, useReveal } from "@/app/lib/motion";
+import { defaultTheme } from "@/app/styles/theme/default";
 import { FirstVisitSection } from "./styles";
+
+const { ease } = defaultTheme;
 
 const steps = [
   {
@@ -15,11 +19,28 @@ const steps = [
   },
 ];
 
+/** O passo sobe e o número encaixa como uma pastilha. */
+function revealStep(step: HTMLElement) {
+  const delay = columnOf(step) * 90;
+
+  return [
+    move(step, [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay }),
+    move(step, [{ transform: "scale(0) rotate(-18deg)" }, { transform: "none" }], {
+      pseudoElement: "::before",
+      duration: 520,
+      delay: delay + 180,
+      easing: ease.spring,
+    }),
+  ];
+}
+
 export function FirstVisit() {
+  const list = useReveal<HTMLOListElement>("li", revealStep);
+
   return (
     <FirstVisitSection id="primeira-consulta" $tone="ice">
       <h2>Como vai ser a sua primeira consulta</h2>
-      <ol>
+      <ol ref={list}>
         {steps.map((step) => (
           <li key={step.title}>
             <h3>{step.title}</h3>

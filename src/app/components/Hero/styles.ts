@@ -1,8 +1,12 @@
 import { defaultTheme } from "@/app/styles/theme/default";
-import { styled } from "styled-components";
-import { Section } from "../ui";
+import { keyframes, styled } from "styled-components";
+import { Section, enter } from "../ui";
 
-const { color, font, media, space } = defaultTheme;
+const { color, ease, font, media, space } = defaultTheme;
+
+const climb = keyframes`
+  from { transform: translateY(112%); }
+`;
 
 export const Hero = styled(Section)`
   display: grid;
@@ -20,6 +24,18 @@ export const Hero = styled(Section)`
     font-size: ${font.display};
     letter-spacing: -0.035em;
     line-height: 1;
+  }
+
+  /* Cada linha do título sobe de dentro da própria faixa. A folga embaixo é para o "g" não ser cortado. */
+  .line {
+    display: block;
+    overflow: hidden;
+    margin-bottom: -0.14em;
+    padding-bottom: 0.14em;
+
+    > span {
+      display: block;
+    }
   }
 
   p {
@@ -40,6 +56,24 @@ export const Hero = styled(Section)`
     min-height: 3rem;
     font-size: 1.1875rem;
     font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span {
+      animation: ${climb} 0.85s ${ease.soft} backwards;
+    }
+
+    .line + .line > span {
+      animation-delay: 0.09s;
+    }
+
+    p, .heroActions {
+      animation: ${enter} 0.7s ${ease.soft} 0.28s backwards;
+    }
+
+    .heroActions {
+      animation-delay: 0.38s;
+    }
   }
 
   ${media.tablet} {

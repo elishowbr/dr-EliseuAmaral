@@ -1,7 +1,8 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
+import { enter } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, ease, media, space } = defaultTheme;
 
 export const Head = styled.header`
   position: sticky;
@@ -48,6 +49,17 @@ export const Head = styled.header`
         text-underline-offset: 6px;
       }
     }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    nav.open a {
+      animation: ${enter} 0.35s ${ease.soft} backwards;
+    }
+
+    nav.open a:nth-child(2) { animation-delay: 0.04s; }
+    nav.open a:nth-child(3) { animation-delay: 0.08s; }
+    nav.open a:nth-child(4) { animation-delay: 0.12s; }
+    nav.open a:nth-child(5) { animation-delay: 0.16s; }
   }
 
   .menuButton {

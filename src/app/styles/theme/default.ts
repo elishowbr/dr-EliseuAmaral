@@ -10,6 +10,8 @@ export const defaultTheme = {
     cobalt: "#1746c7",
     /** "Gelo": blocos claros */
     ice: "#eaf1ff",
+    /** Entre ice e sky: cartão tocado e pastilha clara do canto */
+    frost: "#d8e4ff",
     /** Linhas finas e marcas apagadas */
     sky: "#c3d6ff",
     /** Texto secundário sobre cobalt ou ink */
@@ -23,6 +25,12 @@ export const defaultTheme = {
   },
   /** Azuis da parede de pastilhas da abertura */
   wall: ["#1746c7", "#2558e0", "#1f52da", "#123cb0", "#0f359f", "#1b4dd3"],
+  /** Luz da parede em volta do mouse. "reach" é a distância em pastilhas */
+  wallGlow: [
+    { reach: 0.8, color: "#8db4ff" },
+    { reach: 1.6, color: "#5c88f0" },
+    { reach: 2.3, color: "#3565e4" },
+  ],
   /** Parafuso do implante. O brilho é exclusivo dele */
   silver: { base: "#b9c3cf", light: "#f6f9fc", shade: "#76839a" },
   space: {
@@ -47,6 +55,11 @@ export const defaultTheme = {
   radius: "4px",
   /** Junta entre blocos */
   grout: "8px",
+  /** Curvas do movimento: "soft" chega devagar, "spring" passa um pouco do ponto e volta */
+  ease: {
+    soft: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    spring: "cubic-bezier(0.2, 0.9, 0.3, 1.3)",
+  },
   media: {
     tablet: "@media (min-width: 768px)",
     desktop: "@media (min-width: 1024px)",

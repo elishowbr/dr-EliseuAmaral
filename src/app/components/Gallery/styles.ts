@@ -31,6 +31,7 @@ export const GalleryFrame = styled.div`
   }
 
   .photos {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: ${grout};

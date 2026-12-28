@@ -1,6 +1,10 @@
+import { columnOf, move, useReveal } from "@/app/lib/motion";
+import { defaultTheme } from "@/app/styles/theme/default";
 import { AboutMe } from "./styles";
 import { Gallery } from "../Gallery";
 import { Lead } from "../ui";
+
+const { ease } = defaultTheme;
 
 const milestones = [
   {
@@ -17,7 +21,19 @@ const milestones = [
   },
 ];
 
+/** A pastilha encaixa e a linha corre a partir dela até o próximo ano. */
+function revealMilestone(item: HTMLElement) {
+  const delay = columnOf(item) * 420;
+
+  return [
+    move(item, [{ transform: "scale(0)" }, { transform: "none" }], { pseudoElement: "::after", duration: 420, delay, easing: ease.spring }),
+    move(item, [{ transform: "scaleX(0)" }, { transform: "none" }], { pseudoElement: "::before", duration: 560, delay: delay + 120 }),
+  ];
+}
+
 export function About() {
+  const timeline = useReveal<HTMLUListElement>("li", revealMilestone);
+
   return (
     <AboutMe id="sobre">
       <Gallery />
@@ -55,7 +71,7 @@ export function About() {
         </details>
       </div>
 
-      <ul className="milestones">
+      <ul ref={timeline} className="milestones">
         {milestones.map((item) => (
           <li key={item.year}>
             <h3>{item.year}</h3>

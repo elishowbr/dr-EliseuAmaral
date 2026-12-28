@@ -1,8 +1,8 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
-import { Section } from "../ui";
+import { Section, enter } from "../ui";
 
-const { color, media, space } = defaultTheme;
+const { color, ease, media, space } = defaultTheme;
 
 export const AboutMe = styled(Section)`
   display: grid;
@@ -53,14 +53,47 @@ export const AboutMe = styled(Section)`
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] > :not(summary) {
+      animation: ${enter} 0.4s ${ease.soft};
+    }
+  }
+
   .milestones {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
     gap: ${space.xs} ${space.lg};
 
     li {
-      padding-block: 1.25rem;
-      border-top: 2px solid ${color.sky};
+      position: relative;
+      padding-block: 2.125rem 1.25rem;
+
+      /* Linha e pastilha de cada ano */
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      &::before {
+        top: 7px;
+        right: 0;
+        height: 2px;
+        background-color: ${color.sky};
+        transform-origin: left;
+      }
+
+      &::after {
+        top: 0;
+        width: 16px;
+        height: 16px;
+        border-radius: 2px;
+        background-color: ${color.cobalt};
+      }
+
+      &:last-child::after {
+        background-color: ${color.gum};
+      }
     }
 
     h3 {

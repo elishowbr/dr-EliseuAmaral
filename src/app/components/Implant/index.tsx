@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRestartWhenSeen } from "@/app/lib/motion";
 import { Crown, Gleam, Jaw, Middle, Outline, SCENE, Screw, Tooth } from "./drawings";
 import { ImplantSection } from "./styles";
 
@@ -44,9 +45,10 @@ const steps = [
 
 export function Implant() {
   const [isPaused, setPaused] = useState(false);
+  const section = useRestartWhenSeen<HTMLElement>();
 
   return (
-    <ImplantSection id="implante" $tone="ink" $paused={isPaused}>
+    <ImplantSection ref={section} id="implante" $tone="ink" $paused={isPaused}>
       <h2>Como um implante devolve o dente</h2>
       <ol>
         {steps.map((step, index) => (

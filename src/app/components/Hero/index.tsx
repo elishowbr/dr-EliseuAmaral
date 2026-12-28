@@ -7,7 +7,10 @@ export function HeroSection() {
   return (
     <Hero id="inicio" $tone="cobalt">
       <div className="heroText">
-        <h1>Cada dente no seu lugar.</h1>
+        <h1>
+          <span className="line"><span>Cada dente</span></span>{" "}
+          <span className="line"><span>no seu lugar.</span></span>
+        </h1>
         <Lead>
           Perdeu um dente, ou mais de um? Sou o Dr. Eliseu Amaral, especialista em Implantodontia, e atendo no Álvaro Weyne, em Fortaleza.
         </Lead>

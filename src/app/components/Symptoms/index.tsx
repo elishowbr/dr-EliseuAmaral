@@ -1,7 +1,19 @@
 import { whatsappUrl } from "@/app/lib/contact";
+import { columnOf, move, useReveal } from "@/app/lib/motion";
+import { defaultTheme } from "@/app/styles/theme/default";
+import { TILE, eachTile, tileBox } from "../Tiles";
 import { Lead } from "../ui";
+import { Veil, lift } from "../Veil";
 import { CanalIcon, GumIcon, ICON, ImplantIcon, ProsthesisIcon, RehabilitationIcon, SurgeryIcon } from "./icons";
 import { SymptomsSection } from "./styles";
+
+const { color, wall } = defaultTheme;
+
+const VEIL_COLORS = [wall[0], wall[2], wall[0], wall[5]];
+
+// Canto que aparece ao passar o mouse no cartão, a partir do alto à direita. A rosa entra por último.
+const CORNER = ["ssfs", ".sgs", "..fs", "...s"];
+const CORNER_COLORS: Record<string, string> = { s: color.sky, f: color.frost, g: color.gum };
 
 const symptoms = [
   {
@@ -48,20 +60,55 @@ const symptoms = [
   },
 ];
 
+function Corner() {
+  return (
+    <svg className="corner" viewBox={`0 0 ${CORNER.length * TILE} ${CORNER.length * TILE}`} aria-hidden="true">
+      {eachTile(CORNER).map(({ key, column, row }) => {
+        const fromCorner = CORNER.length - 1 - column + row;
+        const delay = fromCorner * 45 + (key === "g" ? 220 : 0);
+
+        return (
+          <rect
+            key={`${column}-${row}`}
+            {...tileBox(column, row, 1.4)}
+            fill={CORNER_COLORS[key]}
+            style={{ transitionDelay: `${delay}ms` }}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+/** O cartão sobe e, em seguida, as pastilhas soltam o ícone. */
+function revealCard(card: HTMLElement) {
+  const delay = columnOf(card) * 90;
+  const veil = card.querySelector<SVGSVGElement>(".veil");
+
+  return [
+    move(card, [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay }),
+    ...(veil ? lift(veil, { delay: delay + 260, step: 55, duration: 260 }) : []),
+  ];
+}
+
 export function Symptoms() {
+  const list = useReveal<HTMLUListElement>("li", revealCard);
+
   return (
     <SymptomsSection id="especialidades">
       <h2>O que você está sentindo?</h2>
       <Lead>Escolha a frase mais parecida com o seu caso.</Lead>
 
-      <ul>
+      <ul ref={list}>
         {symptoms.map((item) => (
           <li key={item.title}>
             <a href={whatsappUrl(item.message)} target="_blank" rel="noopener">
+              <Corner />
               <span className="icon">
-                <svg viewBox={ICON} aria-hidden="true">
+                <svg className="drawing" viewBox={ICON} aria-hidden="true">
                   <item.Icon />
                 </svg>
+                <Veil columns={5} rows={5} colors={VEIL_COLORS} />
               </span>
               <h3>{item.title}</h3>
               <p>

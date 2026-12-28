@@ -1,8 +1,8 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
-import { Split } from "../ui";
+import { Split, enter } from "../ui";
 
-const { color, grout, radius, space } = defaultTheme;
+const { color, ease, grout, radius, space } = defaultTheme;
 
 export const FaqSection = styled(Split)`
   .faqIntro h2 {
@@ -62,5 +62,11 @@ export const FaqSection = styled(Split)`
 
   details[open] summary::after {
     transform: translateY(25%) rotate(-135deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] > p {
+      animation: ${enter} 0.4s ${ease.soft};
+    }
   }
 `;

@@ -1,7 +1,12 @@
 import { defaultTheme } from "@/app/styles/theme/default";
-import { css, styled } from "styled-components";
+import { css, keyframes, styled } from "styled-components";
 
-const { color, font, media, radius, space } = defaultTheme;
+const { color, ease, font, media, radius, space } = defaultTheme;
+
+/** Entrada curta, para o que aparece ao abrir a página, o menu ou uma resposta. */
+export const enter = keyframes`
+  from { opacity: 0; transform: translateY(18px); }
+`;
 
 const onDarkFocus = css`
   :focus-visible {
@@ -31,7 +36,7 @@ export const Split = styled(Section)`
   }
 `;
 
-/** Botão de ação. "light" é a versão para fundo cobalt. */
+/** Botão de ação. "light" é a versão para fundo cobalt, com um reflexo que atravessa ao passar o mouse. */
 export const ButtonLink = styled.a<{ $variant?: "primary" | "light" }>`
   display: inline-flex;
   align-items: center;
@@ -45,18 +50,48 @@ export const ButtonLink = styled.a<{ $variant?: "primary" | "light" }>`
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s;
 
   &:hover {
     background-color: ${color.ink};
   }
 
+  &:active {
+    transform: scale(0.98);
+  }
+
   ${({ $variant }) => $variant === "light" && css`
     background-color: ${color.white};
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: ${color.ink};
 
     &:hover {
+      background-color: ${color.white};
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: -1;
+      width: 34%;
       background-color: ${color.sky};
+      transform: translateX(-130%) skewX(-18deg);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover::after, &:focus-visible::after {
+        transform: translateX(330%) skewX(-18deg);
+        transition: transform 0.7s ${ease.soft};
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:hover {
+        background-color: ${color.sky};
+      }
     }
   `}
 `;

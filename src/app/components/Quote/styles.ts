@@ -27,6 +27,21 @@ export const QuoteSection = styled(Section)`
     text-wrap: balance;
   }
 
+  /* O fundo de cor sólida, recortado pelas letras, é o que avança com a rolagem */
+  blockquote span {
+    background: linear-gradient(${color.ink}, ${color.ink}) 0 0 / 100% 100% no-repeat ${color.outline};
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    blockquote span {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+
   figcaption {
     max-width: 52ch;
     margin-top: 1.125rem;

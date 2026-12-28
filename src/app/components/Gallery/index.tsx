@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { type UIEvent, useRef, useState } from "react";
+import { useReveal } from "@/app/lib/motion";
 import { defaultTheme } from "@/app/styles/theme/default";
 import { Tiles } from "../Tiles";
+import { Veil, lift } from "../Veil";
 import { GalleryFrame } from "./styles";
 
-const { color } = defaultTheme;
+const { color, wall } = defaultTheme;
 
 const SIZES = "(min-width: 768px) 480px, 100vw";
 
@@ -36,7 +38,14 @@ function Arrow({ rows }: { rows: readonly string[] }) {
   );
 }
 
+/** A primeira foto surge da parede de pastilhas. */
+function revealPhoto(photos: HTMLElement) {
+  const veil = photos.querySelector<SVGSVGElement>(".veil");
+  return veil ? lift(veil, { delay: 60 }) : [];
+}
+
 export function Gallery() {
+  const frame = useReveal<HTMLDivElement>("figure:first-child .photos", revealPhoto);
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
 
@@ -56,7 +65,7 @@ export function Gallery() {
   };
 
   return (
-    <GalleryFrame>
+    <GalleryFrame ref={frame}>
       <div
         ref={track}
         className="track"
@@ -65,12 +74,13 @@ export function Gallery() {
         tabIndex={0}
         onScroll={handleScroll}
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => (
           <figure key={slide.caption}>
             <div className="photos">
               {slide.photos.map((photo) => (
                 <Image key={photo.src} {...photo} alt={photo.alt} sizes={SIZES} />
               ))}
+              {index === 0 && <Veil columns={8} rows={10} colors={wall} />}
             </div>
             <figcaption>{slide.caption}</figcaption>
           </figure>

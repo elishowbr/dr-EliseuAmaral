@@ -1,7 +1,4 @@
-import { defaultTheme } from "@/app/styles/theme/default";
 import { keyframes, styled } from "styled-components";
-
-const { color } = defaultTheme;
 
 const grow = keyframes`
   from { transform: scale(0); }
@@ -20,6 +17,8 @@ export const ToothButton = styled.button`
   border: 0;
   background: none;
   cursor: pointer;
+  /* No celular, arrastar de lado acende a parede e arrastar para cima rola a página */
+  touch-action: pan-y;
 
   svg {
     width: 100%;
@@ -39,15 +38,6 @@ export const ToothButton = styled.button`
 
     .missing {
       animation: ${drop} 0.85s cubic-bezier(0.4, 0, 0.6, 1) 1.35s backwards;
-    }
-
-    .wall {
-      transition: fill 1.4s;
-
-      &:hover {
-        fill: ${color.outline};
-        transition: fill 0s;
-      }
     }
   }
 `;
