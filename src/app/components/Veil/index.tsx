@@ -1,4 +1,5 @@
 import { move } from "@/app/lib/motion";
+import { defaultTheme } from "@/app/styles/theme/default";
 import { TILE } from "../Tiles";
 import { VeilSvg } from "./styles";
 
@@ -6,15 +7,17 @@ type VeilProps = {
   columns: number;
   rows: number;
   colors: readonly string[];
+  /** Cor da junta. Para montar um desenho solto, use a cor do fundo nas pastilhas e na junta. */
+  grout?: string;
 };
 
 /**
  * Parede de pastilhas por cima de um desenho ou de uma foto. O pai precisa de "position: relative".
  * Fica invisível até "lift" soltar as pastilhas.
  */
-export function Veil({ columns, rows, colors }: VeilProps) {
+export function Veil({ columns, rows, colors, grout = defaultTheme.color.cobalt }: VeilProps) {
   return (
-    <VeilSvg className="veil" viewBox={`0 0 ${columns * TILE} ${rows * TILE}`} preserveAspectRatio="none" aria-hidden="true">
+    <VeilSvg className="veil" viewBox={`0 0 ${columns * TILE} ${rows * TILE}`} preserveAspectRatio="none" stroke={grout} aria-hidden="true">
       {Array.from({ length: columns * rows }, (_, index) => {
         const column = index % columns;
         const row = Math.floor(index / columns);

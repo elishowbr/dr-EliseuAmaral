@@ -31,6 +31,11 @@ export const defaultTheme = {
     { reach: 1.6, color: "#5c88f0" },
     { reach: 2.3, color: "#3565e4" },
   ],
+  /** Dente desenhado. "onDark" é branco. "onLight" é azul claro, porque branco some no fundo branco */
+  tooth: {
+    onDark: { crown: "#ffffff", root: "#eaf1ff", shade: "#c3d6ff", crease: "#c3d6ff" },
+    onLight: { crown: "#c3d6ff", root: "#a5c0fb", shade: "#7fa0f0", crease: "#ffffff" },
+  },
   /** Parafuso do implante. O brilho é exclusivo dele */
   silver: { base: "#b9c3cf", light: "#f6f9fc", shade: "#76839a" },
   space: {

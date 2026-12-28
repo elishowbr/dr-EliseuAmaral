@@ -7,9 +7,7 @@ import { Veil, lift } from "../Veil";
 import { CanalIcon, GumIcon, ICON, ImplantIcon, ProsthesisIcon, RehabilitationIcon, SurgeryIcon } from "./icons";
 import { SymptomsSection } from "./styles";
 
-const { color, wall } = defaultTheme;
-
-const VEIL_COLORS = [wall[0], wall[2], wall[0], wall[5]];
+const { color } = defaultTheme;
 
 // Canto que aparece ao passar o mouse no cartão, a partir do alto à direita. A rosa entra por último.
 const CORNER = ["ssfs", ".sgs", "..fs", "...s"];
@@ -80,14 +78,14 @@ function Corner() {
   );
 }
 
-/** O cartão sobe e, em seguida, as pastilhas soltam o ícone. */
+/** O cartão sobe enquanto o ícone se monta, pastilha por pastilha. */
 function revealCard(card: HTMLElement) {
   const delay = columnOf(card) * 90;
   const veil = card.querySelector<SVGSVGElement>(".veil");
 
   return [
     move(card, [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay }),
-    ...(veil ? lift(veil, { delay: delay + 260, step: 55, duration: 260 }) : []),
+    ...(veil ? lift(veil, { delay: delay + 100, step: 45, duration: 260 }) : []),
   ];
 }
 
@@ -108,7 +106,7 @@ export function Symptoms() {
                 <svg className="drawing" viewBox={ICON} aria-hidden="true">
                   <item.Icon />
                 </svg>
-                <Veil columns={5} rows={5} colors={VEIL_COLORS} />
+                <Veil columns={5} rows={5} colors={[color.white]} grout={color.white} />
               </span>
               <h3>{item.title}</h3>
               <p>

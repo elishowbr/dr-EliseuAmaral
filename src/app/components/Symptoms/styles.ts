@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { keyframes, styled } from "styled-components";
 import { Section } from "../ui";
 
-const { color, ease, radius, space } = defaultTheme;
+const { color, ease, space } = defaultTheme;
 
 const hop = keyframes`
   40% { transform: translateY(-4px); }
@@ -49,11 +49,8 @@ export const SymptomsSection = styled(Section)`
 
   .icon {
     position: relative;
-    overflow: hidden;
     width: 110px;
     height: 110px;
-    border-radius: ${radius};
-    background-color: ${color.cobalt};
 
     .drawing {
       width: 100%;
