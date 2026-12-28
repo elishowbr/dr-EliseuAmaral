@@ -4,7 +4,7 @@ import { Section } from "../ui";
 
 const { color, font, media, space } = defaultTheme;
 
-// As animações dividem o mesmo ciclo de 8s: o dente some, o parafuso desce e brilha,
+// As animações dividem o mesmo ciclo de 8s: o dente some, o parafuso desce,
 // a coroa encaixa e, no fim, um reflexo passa pelo dente inteiro.
 const fade = keyframes`
   0%, 6% { opacity: 1; }
@@ -16,12 +16,6 @@ const lower = keyframes`
   0%, 36% { transform: translateY(-145px); opacity: 1; }
   52%, 94% { transform: none; opacity: 1; }
   100% { transform: none; opacity: 0; }
-`;
-
-const shine = keyframes`
-  0%, 53% { transform: translateX(-22px); opacity: 0.9; }
-  63% { transform: translateX(42px); opacity: 0.9; }
-  64%, 100% { transform: translateX(42px); opacity: 0; }
 `;
 
 const fit = keyframes`
@@ -64,7 +58,7 @@ export const ImplantSection = styled(Section)<{ $paused: boolean }>`
   }
 
   /* Sem animação, fica a cena final: espaço vazio, implante e coroa no lugar */
-  .lost, .shine, .gleam {
+  .lost, .gleam {
     opacity: 0;
   }
 
@@ -82,18 +76,13 @@ export const ImplantSection = styled(Section)<{ $paused: boolean }>`
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .lost, .screw, .shine, .crown, .gleam {
+    .lost, .screw, .crown, .gleam {
       animation: ${fade} 8s ease-in-out infinite;
       animation-play-state: ${({ $paused }) => ($paused ? "paused" : "running")};
     }
 
     .screw {
       animation-name: ${lower};
-    }
-
-    .shine {
-      animation-name: ${shine};
-      animation-timing-function: ease-out;
     }
 
     .gleam {

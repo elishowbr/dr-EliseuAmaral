@@ -75,7 +75,7 @@ Archivo em tudo. Títulos em 700 com largura de 115% (`font-stretch`), botão e 
 
 - Botões, blocos e fotos têm canto de 4px.
 - Blocos do mesmo grupo ficam separados por `grout` (8px), como a junta da parede.
-- Sem sombra, degradê ou borda decorativa. O brilho do implante é a única exceção, e é feito com formas chapadas.
+- Sem sombra, degradê ou borda decorativa. O reflexo no fim da animação do implante é a única exceção, e é feito com formas chapadas.
 
 ## Fotos
 
@@ -101,7 +101,7 @@ O movimento vem da parede de pastilhas: peças que encaixam, se soltam ou acende
 
 - Abertura: o título sobe em duas linhas. A pastilha rosa cai na parede e afunda de leve ao encaixar. A luz sai dela, forma o dente por onde passa e segue até as bordas, num movimento só. Clicar no dente repete. A parede também acende perto do mouse ou do dedo, com luz mais fraca atrás do texto.
 - Tratamentos: os cartões entram um depois do outro e cada ícone se monta pastilha por pastilha. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
-- Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce e brilha, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
+- Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
 - Dr. Eliseu: a primeira foto surge da parede de pastilhas, e a linha do tempo se desenha ano a ano, com a rosa em "Hoje".
 - Primeira consulta: os números encaixam como pastilhas.
 - Frase: se preenche de cor conforme a pessoa rola.

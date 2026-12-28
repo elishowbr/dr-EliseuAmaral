@@ -23,7 +23,7 @@ const steps = [
     scene: (
       <>
         <Jaw />
-        <Middle className="screw"><Screw id="implante" shines /></Middle>
+        <Middle className="screw"><Screw id="implante" /></Middle>
       </>
     ),
   },
