@@ -17,13 +17,23 @@ export const ToothButton = styled.button`
   border: 0;
   background: none;
   cursor: pointer;
-  /* No celular, arrastar de lado acende a parede e arrastar para cima rola a página */
-  touch-action: pan-y;
 
   svg {
     width: 100%;
     height: auto;
     overflow: visible;
+  }
+
+  /* A parede passa do botão, mas só o dente recebe o clique */
+  .around, .lights {
+    pointer-events: none;
+  }
+
+  /* A impressão e o alto contraste ficam só com o dente */
+  @media print, (forced-colors: active) {
+    .around {
+      display: none;
+    }
   }
 
   .tooth, .missing {

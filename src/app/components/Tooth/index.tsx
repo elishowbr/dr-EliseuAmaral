@@ -1,10 +1,11 @@
-import { type AnimationEvent, type PointerEvent, useRef, useState } from "react";
-import { isCalm } from "@/app/lib/motion";
+import { type AnimationEvent, useState } from "react";
 import { defaultTheme } from "@/app/styles/theme/default";
-import { TILE, eachTile, tileBox } from "../Tiles";
+import { Tiles, eachTile, tileBox } from "../Tiles";
 import { ToothButton } from "./styles";
+import { type WallLight } from "./useWallLight";
+import { Wall } from "./Wall";
 
-const { color, wall, wallGlow } = defaultTheme;
+const { color, wall } = defaultTheme;
 
 /** Quanto tempo depois de começar a cair a pastilha rosa encosta no lugar, em milissegundos. */
 const FIT_TIME = 520;
@@ -22,56 +23,23 @@ const DRAWING = [
   "4500123450",
 ];
 
+const TOOTH = eachTile(DRAWING).filter(({ key }) => key === "#");
+const [MISSING] = eachTile(DRAWING).filter(({ key }) => key === "o");
+
 /** As pastilhas do dente sobem de baixo para cima, com um atraso pequeno e irregular entre elas. */
 function buildDelay(column: number, row: number) {
   const fromBottom = DRAWING.length - 1 - row;
   return fromBottom * 85 + column * 30 + ((column + fromBottom) % 4) * 35;
 }
 
-/** Distância entre o centro de uma pastilha e um ponto do desenho, contada em pastilhas. */
-function distance(tile: SVGRectElement, x: number, y: number) {
-  const { x: left, y: top, width, height } = tile.getBBox();
-  return Math.hypot(left + width / 2 - x, top + height / 2 - y) / TILE;
-}
+type ToothProps = Pick<WallLight, "lights" | "ripple">;
 
-/** Quando a pastilha rosa encaixa, uma luz corre a parede inteira a partir dela. */
-function ripple({ target }: AnimationEvent<HTMLElement>) {
-  const missing = target as SVGRectElement;
-  if (!missing.matches(".missing")) return;
-
-  const { x, y, width, height } = missing.getBBox();
-  missing.ownerSVGElement?.querySelectorAll<SVGRectElement>(".wall, .tooth").forEach((tile) => {
-    const fill = tile.getAttribute("fill");
-    const light = tile.matches(".wall") ? color.outline : color.sky;
-    tile.animate([{ fill }, { fill: light, offset: 0.25 }, { fill }] as Keyframe[], {
-      delay: FIT_TIME + distance(tile, x + width / 2, y + height / 2) * 85,
-      duration: 560,
-      easing: "ease-out",
-    });
-  });
-}
-
-/** Dente da abertura. Clicar monta de novo, e a parede acende perto do mouse ou do dedo. */
-export function Tooth() {
+/** Dente da abertura, encaixado na parede. Clicar monta de novo e, quando a pastilha rosa encaixa, uma luz corre a parede. */
+export function Tooth({ lights, ripple }: ToothProps) {
   const [round, setRound] = useState(0);
-  const lastTile = useRef("");
 
-  const handlePointerMove = ({ clientX, clientY, currentTarget }: PointerEvent<HTMLElement>) => {
-    const svg = currentTarget.querySelector("svg");
-    if (!svg || isCalm()) return;
-
-    const box = svg.getBoundingClientRect();
-    const x = ((clientX - box.left) / box.width) * svg.viewBox.baseVal.width;
-    const y = ((clientY - box.top) / box.height) * svg.viewBox.baseVal.height;
-    const tileUnder = `${Math.floor(x / TILE)}-${Math.floor(y / TILE)}`;
-    if (tileUnder === lastTile.current) return;
-    lastTile.current = tileUnder;
-
-    svg.querySelectorAll<SVGRectElement>(".wall").forEach((tile) => {
-      const glow = wallGlow.find(({ reach }) => distance(tile, x, y) < reach);
-      if (!glow) return;
-      tile.animate([{ fill: glow.color }, { fill: tile.getAttribute("fill") }] as Keyframe[], { duration: 1100, easing: "ease-out" });
-    });
+  const handleAnimationStart = ({ target }: AnimationEvent<HTMLElement>) => {
+    if ((target as Element).matches(".missing")) ripple(MISSING.column, MISSING.row, FIT_TIME);
   };
 
   return (
@@ -79,28 +47,25 @@ export function Tooth() {
       type="button"
       aria-label="Dente feito de pastilhas, com uma pastilha rosa. Montar de novo"
       onClick={() => setRound(round + 1)}
-      onAnimationStart={ripple}
-      onPointerMove={handlePointerMove}
+      onAnimationStart={handleAnimationStart}
     >
-      <svg key={round} viewBox="0 0 100 90" aria-hidden="true">
-        {eachTile(DRAWING).map(({ key, column, row }) => {
-          const box = tileBox(column, row, 0.9);
-          const id = `${column}-${row}`;
+      <svg viewBox="0 0 100 90" aria-hidden="true">
+        <Wall />
+        <Tiles rows={DRAWING} colors={wall} />
+        <g ref={lights} className="lights" />
 
-          if (key === "o") return <rect key={id} {...box} className="missing" fill={color.gum} />;
-          if (key === "#") {
-            return (
-              <rect
-                key={id}
-                {...box}
-                className="tooth"
-                fill={color.white}
-                style={{ animationDelay: `${buildDelay(column, row)}ms` }}
-              />
-            );
-          }
-          return <rect key={id} {...box} className="wall" fill={wall[Number(key)]} />;
-        })}
+        <g key={round}>
+          {TOOTH.map(({ column, row }) => (
+            <rect
+              key={`${column}-${row}`}
+              {...tileBox(column, row, 0.9)}
+              className="tooth"
+              fill={color.white}
+              style={{ animationDelay: `${buildDelay(column, row)}ms` }}
+            />
+          ))}
+          <rect {...tileBox(MISSING.column, MISSING.row, 0.9)} className="missing" fill={color.gum} />
+        </g>
       </svg>
     </ToothButton>
   );

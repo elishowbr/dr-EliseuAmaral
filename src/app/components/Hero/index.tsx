@@ -1,11 +1,14 @@
 import { Hero } from "./styles";
 import { Tooth } from "../Tooth";
+import { useWallLight } from "../Tooth/useWallLight";
 import { ButtonLink, Lead } from "../ui";
 import { WHATSAPP_URL } from "@/app/lib/contact";
 
 export function HeroSection() {
+  const { lights, follow, ripple } = useWallLight();
+
   return (
-    <Hero id="inicio" $tone="cobalt">
+    <Hero id="inicio" $tone="cobalt" onPointerMove={follow}>
       <div className="heroText">
         <h1>
           <span className="line"><span>Cada dente</span></span>{" "}
@@ -22,7 +25,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <Tooth />
+      <Tooth lights={lights} ripple={ripple} />
     </Hero>
   );
 }
