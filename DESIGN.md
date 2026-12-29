@@ -4,9 +4,9 @@ Leia antes de mudar qualquer coisa visual no site.
 
 ## A ideia
 
-Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e quem o auxilia em tudo. Quem chega precisa sentir que vai ser recebido por eles, pelo nome, e não por uma empresa. Se uma parte do site serviria para uma rede de clínicas, ela está errada.
+Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e a Jade, que o auxilia em tudo. Quem chega precisa sentir que vai ser recebido por eles, pelo nome, e não por uma empresa. Se uma parte do site serviria para uma rede de clínicas, ela está errada.
 
-O visual vem da parede de pastilhas azuis do consultório. O dente da abertura e as setas das fotos são feitos de pastilhas quadradas. O logo é um dente de pontos menores, sem rosa: branco no fundo escuro, azul no claro. Use em tamanhos múltiplos de 16 px, para os pontos ficarem nítidos. O que explica um tratamento, como os ícones dos cartões e a animação do implante, mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
+O visual vem da parede de pastilhas azuis do consultório. O dente da abertura e as setas das fotos são feitos de pastilhas quadradas. O logo é um dente de pontos menores, com olhinhos contentes e sem boca: branco no fundo escuro, azul no claro. Ele representa o Dr. Eliseu. O mesmo dente com bochechas rosa é a Jade, e os dois juntos (`Couple`) aparecem só onde o texto fala deles. Use em tamanhos múltiplos de 16 px, para os pontos ficarem nítidos. O que explica um tratamento, como os ícones dos cartões e a animação do implante, mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
 
 A abertura é uma parede de pastilhas inteira, e o dente que se forma nela, em volta de uma pastilha rosa, é o elemento marcante. O resto fica quieto.
 
