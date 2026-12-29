@@ -2,7 +2,7 @@ import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
 import { Section, enter } from "../ui";
 
-const { color, ease, media, space } = defaultTheme;
+const { color, ease, font, media, space } = defaultTheme;
 
 export const AboutMe = styled(Section)`
   display: grid;
@@ -20,13 +20,34 @@ export const AboutMe = styled(Section)`
     margin-bottom: 1.375rem;
   }
 
-  .aboutText .signature {
-    color: ${color.cobalt};
-    font-size: 1.375rem;
-    font-stretch: 115%;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+  .signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: ${space.sm};
+    margin-block: 1.75rem ${space.sm};
+
+    svg {
+      width: auto;
+      height: 48px;
+    }
+
+    /* Se não couber ao lado do casal, o texto desce inteiro */
+    p {
+      flex: 1 1 12.5rem;
+      font-size: ${font.small};
+      line-height: 1.4;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.125rem;
+      color: ${color.cobalt};
+      font-size: 1.375rem;
+      font-stretch: 115%;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
   }
 
   details {
@@ -108,6 +129,12 @@ export const AboutMe = styled(Section)`
 
     .milestones {
       grid-column: 1 / -1;
+    }
+  }
+
+  ${media.desktop} {
+    .signature svg {
+      height: 64px;
     }
   }
 `;

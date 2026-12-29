@@ -2,6 +2,7 @@ import { columnOf, move, useReveal } from "@/app/lib/motion";
 import { defaultTheme } from "@/app/styles/theme/default";
 import { AboutMe } from "./styles";
 import { Gallery } from "../Gallery";
+import { Couple } from "../Logo";
 import { Lead } from "../ui";
 
 const { ease } = defaultTheme;
@@ -41,12 +42,18 @@ export function About() {
       <div className="aboutText">
         <h2>Mais de 35 anos cuidando de gente no Ceará</h2>
         <Lead>
-          Aqui somos só dois: eu, que faço o seu tratamento, e quem me auxilia em cada atendimento. Somos família, e é assim que a gente gosta de receber você.
+          Aqui somos só dois: eu, que faço o seu tratamento, e a Jade, que me auxilia em cada atendimento. Somos família, e é assim que a gente gosta de receber você.
         </Lead>
         <Lead>
           Antes de olhar a sua boca, quero saber como você está, como é a sua rotina e o que espera do tratamento.
         </Lead>
-        <p className="signature">Dr. Eliseu Amaral</p>
+        <div className="signature">
+          <Couple size={64} />
+          <p>
+            <strong>Jade e Dr. Eliseu</strong>
+            Juntos no consultório desde 1990
+          </p>
+        </div>
 
         <details>
           <summary>Ler a minha trajetória completa</summary>

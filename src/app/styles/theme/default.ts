@@ -35,8 +35,8 @@ export const defaultTheme = {
   ],
   /** Dente do logo: branco no fundo escuro, e azul no claro, porque branco some */
   logo: {
-    onDark: { tooth: "#ffffff", shade: "#c3d6ff" },
-    onLight: { tooth: "#1746c7", shade: "#0f359f" },
+    onDark: { tooth: "#ffffff", shade: "#c3d6ff", eyes: "#0b1e57" },
+    onLight: { tooth: "#1746c7", shade: "#0f359f", eyes: "#ffffff" },
   },
   /** Dente desenhado. "onDark" é branco. "onLight" é azul claro, porque branco some no fundo claro */
   tooth: {
