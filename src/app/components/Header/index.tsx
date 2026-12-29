@@ -39,7 +39,7 @@ export function Header() {
   return (
     <Head className={isAtTop ? "atTop" : ""}>
       <a className="brand" href="#inicio" aria-label="Dr. Eliseu Amaral, início">
-        <Logo size={46} />
+        <Logo size={48} />
       </a>
 
       <nav id="menu" aria-label="Principal" className={isMenuOpen ? "open" : ""}>
