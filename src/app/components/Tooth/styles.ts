@@ -4,11 +4,18 @@ const grow = keyframes`
   from { transform: scale(0); }
 `;
 
-const drop = keyframes`
-  0% { transform: translateY(-44px) rotate(-18deg); opacity: 0; }
-  18% { opacity: 1; }
-  62% { transform: none; }
-  74% { transform: scale(0.84); }
+/* Cai, afunda um pouco, espera o dente se formar em volta e some embaixo dele */
+const visit = keyframes`
+  0% { transform: translateY(-44px) rotate(-18deg); opacity: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  8% { opacity: 1; }
+  26% { transform: none; }
+  31% { transform: scale(0.84); }
+  36%, 88% { transform: none; opacity: 1; }
+  100% { opacity: 0; }
+`;
+
+const open = keyframes`
+  from { transform: scaleY(0); }
 `;
 
 export const ToothButton = styled.button`
@@ -36,9 +43,14 @@ export const ToothButton = styled.button`
     }
   }
 
-  .tooth, .pink {
+  .tooth, .pink, .eyes {
     transform-box: fill-box;
     transform-origin: center;
+  }
+
+  /* Só aparece durante a animação */
+  .pink {
+    opacity: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -47,7 +59,11 @@ export const ToothButton = styled.button`
     }
 
     .pink {
-      animation: ${drop} 0.85s cubic-bezier(0.4, 0, 0.6, 1) backwards;
+      animation: ${visit} 2s linear backwards;
+    }
+
+    .eyes {
+      animation: ${open} 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
     }
   }
 `;

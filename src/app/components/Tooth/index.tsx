@@ -5,31 +5,54 @@ import { ToothButton } from "./styles";
 import { type WallLight, travelTime } from "./useWallLight";
 import { Wall } from "./Wall";
 
-const { color, wall } = defaultTheme;
+const { color, logo } = defaultTheme;
+const { tooth, shade, eyes } = logo.onDark;
 
-/** A pastilha rosa espera um pouco e cai. "FIT" é quando ela encosta no lugar. Em milissegundos, desde o começo. */
+/** Em milissegundos, desde o começo. A pastilha rosa espera um pouco e cai, e "FIT" é quando ela encosta no lugar. */
 const FALL = 350;
 const FIT = FALL + 520;
+/** Com o dente pronto, ele cobre a pastilha rosa e abre os olhos. */
+const COVER = 1900;
+const OPEN = 2150;
 
-// Números são os azuis de theme.wall, "#" é o dente e "o" é a pastilha rosa.
+/** Lugar da pastilha rosa na parede. É onde fica um dos olhos. */
+const PINK = { column: 6, row: 3 };
+
+// O mesmo dente do logo. Cada ponto é meia pastilha: "#" é o dente, "s" é a sombra e "e" são os olhos.
 const DRAWING = [
-  "0123450012",
-  "4###10###4",
-  "1########0",
-  "5#####o##1",
-  "2########4",
-  "00######00",
-  "30##04##41",
-  "02##40##13",
-  "4500123450",
+  "..####....####..",
+  ".#############s.",
+  "##############ss",
+  "##############ss",
+  "###e######e###ss",
+  "##e#e####e#e##ss",
+  "##############ss",
+  "##############ss",
+  ".############ss.",
+  ".############ss.",
+  ".############ss.",
+  "..##########ss..",
+  "..#####..###ss..",
+  "..####....##ss..",
+  "...###....##s...",
+  "...##......#s...",
 ];
 
-const TOOTH = eachTile(DRAWING).filter(({ key }) => key === "#");
-const [PINK] = eachTile(DRAWING).filter(({ key }) => key === "o");
+const POINTS = eachTile(DRAWING).map(({ key, column, row }) => {
+  // Do ponto até a pastilha rosa, em pastilhas. O dente começa uma pastilha para dentro do desenho.
+  const columns = 1 + (column + 0.5) / 2 - (PINK.column + 0.5);
+  const rows = 1 + (row + 0.5) / 2 - (PINK.row + 0.5);
+  const isOverPink = Math.abs(columns) < 0.5 && Math.abs(rows) < 0.5;
+
+  return { key, column, row, delay: isOverPink ? COVER : FIT + travelTime(columns, rows) };
+});
 
 type ToothProps = Pick<WallLight, "lights" | "ripple">;
 
-/** Dente da abertura. A pastilha rosa cai na parede, e a luz que sai dela forma o dente por onde passa. Clicar repete. */
+/**
+ * Dente da abertura. A pastilha rosa cai na parede, e a luz que sai dela forma o dente por onde passa.
+ * No fim, a rosa vira um dos olhos. Clicar repete.
+ */
 export function Tooth({ lights, ripple }: ToothProps) {
   const [round, setRound] = useState(0);
 
@@ -44,24 +67,14 @@ export function Tooth({ lights, ripple }: ToothProps) {
   return (
     <ToothButton
       type="button"
-      aria-label="Dente feito de pastilhas, com uma pastilha rosa. Montar de novo"
+      aria-label="Dente feito de pastilhas, de olhos contentes. Montar de novo"
       onClick={() => setRound(round + 1)}
     >
-      <svg viewBox="0 0 100 90" aria-hidden="true">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
         <Wall gap={PINK} />
-        <Tiles rows={DRAWING} colors={wall} />
         <g ref={lights} className="lights" />
 
         <g key={round}>
-          {TOOTH.map(({ column, row }) => (
-            <rect
-              key={`${column}-${row}`}
-              {...tileBox(column, row, 0.9)}
-              className="tooth"
-              fill={color.white}
-              style={{ animationDelay: `${FIT + travelTime(column - PINK.column, row - PINK.row)}ms` }}
-            />
-          ))}
           <rect
             ref={pink}
             {...tileBox(PINK.column, PINK.row, 0.9)}
@@ -69,6 +82,20 @@ export function Tooth({ lights, ripple }: ToothProps) {
             fill={color.gum}
             style={{ animationDelay: `${FALL}ms` }}
           />
+          <g transform="translate(10 10) scale(0.5)">
+            {POINTS.map(({ key, column, row, delay }) => (
+              <rect
+                key={`${column}-${row}`}
+                {...tileBox(column, row, 1)}
+                className="tooth"
+                fill={key === "s" ? shade : tooth}
+                style={{ animationDelay: `${delay}ms` }}
+              />
+            ))}
+            <g className="eyes" style={{ animationDelay: `${OPEN}ms` }}>
+              <Tiles rows={DRAWING} colors={{ e: eyes }} gap={1} />
+            </g>
+          </g>
         </g>
       </svg>
     </ToothButton>
