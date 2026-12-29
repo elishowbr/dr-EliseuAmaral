@@ -27,7 +27,7 @@ const CALM = [
 ];
 
 /*
- * As medidas são em pastilhas, a partir do canto do dente, que ocupa 10 x 9.
+ * As medidas são em pastilhas, a partir do canto do dente, que ocupa 10 x 10.
  * O texto fica nas colunas à esquerda no computador e nas linhas de cima no celular.
  */
 const TEXT = { firstColumn: -12, lastColumn: -2, lastRow: -2 };

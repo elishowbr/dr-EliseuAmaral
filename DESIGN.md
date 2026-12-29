@@ -6,9 +6,9 @@ Leia antes de mudar qualquer coisa visual no site.
 
 Um consultório de família, com duas pessoas: o Dr. Eliseu, único dentista, e a Jade, que o auxilia em tudo. Quem chega precisa sentir que vai ser recebido por eles, pelo nome, e não por uma empresa. Se uma parte do site serviria para uma rede de clínicas, ela está errada.
 
-O visual vem da parede de pastilhas azuis do consultório. O dente da abertura e as setas das fotos são feitos de pastilhas quadradas. O logo é um dente de pontos menores, com olhinhos contentes e sem boca: branco no fundo escuro, azul no claro. Ele representa o Dr. Eliseu. O mesmo dente com bochechas rosa é a Jade, e os dois juntos (`Couple`) aparecem só onde o texto fala deles. Use em tamanhos múltiplos de 16 px, para os pontos ficarem nítidos. O que explica um tratamento, como os ícones dos cartões e a animação do implante, mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
+O visual vem da parede de pastilhas azuis do consultório. O dente da abertura e as setas das fotos são feitos de pastilhas quadradas. O logo é o mesmo dente da abertura, com olhinhos contentes e sem boca: branco no fundo escuro, azul no claro. Ele representa o Dr. Eliseu. O mesmo dente com bochechas rosa é a Jade, e os dois juntos (`Couple`) aparecem só onde o texto fala deles. Use em tamanhos múltiplos de 16 px, para os pontos ficarem nítidos. O que explica um tratamento, como os ícones dos cartões e a animação do implante, mostra dentes de verdade, em desenho 2D simples. O fundo é azul ou branco, e o rosa gengiva aparece pouco, para marcar o ponto que importa. Laranja, bege e amarelo foram testados e recusados.
 
-A abertura é uma parede de pastilhas inteira, e o dente que se forma nela, em volta de uma pastilha rosa, é o elemento marcante. O resto fica quieto.
+A abertura é uma parede de pastilhas inteira, e o dente que se forma nela, em volta de uma pastilha rosa que vira um dos olhos, é o elemento marcante. O resto fica quieto.
 
 O paciente típico está no celular, talvez com dor ou com medo. Tudo leva para uma ação: chamar no WhatsApp.
 
@@ -54,7 +54,7 @@ Não escreva cor, espaço de seção ou tamanho de título direto no componente.
 
 Cada desenho é uma lista de linhas de texto, em que cada letra é uma pastilha. Fica vazio o que não tem cor. Para mudar o desenho, mude as letras. O dente de pastilhas é sempre branco e fica sobre `cobalt` ou `ink`.
 
-A parede da abertura usa a mesma grade do dente, então tudo encaixa em qualquer tela. Atrás do texto só entram os tons de `wallCalm`, para manter o contraste de 4,5:1. Ela começa no alto da página, por trás do cabeçalho, que volta a ser azul liso quando a pessoa rola. Fora da abertura, a parede não vira fundo.
+A parede da abertura usa a mesma grade do dente, em que cada ponto é meia pastilha, então tudo encaixa em qualquer tela. Se mudar o desenho do dente, mude também o do logo. Atrás do texto só entram os tons de `wallCalm`, para manter o contraste de 4,5:1. Ela começa no alto da página, por trás do cabeçalho, que volta a ser azul liso quando a pessoa rola. Fora da abertura, a parede não vira fundo.
 
 ## Desenhos de dente (ícones e implante)
 
@@ -99,7 +99,7 @@ As fotos novas entram na lista de `Gallery`. Não use banco de imagens nem espa�
 
 O movimento vem da parede de pastilhas: peças que encaixam, se soltam ou acendem. Cada efeito está ligado ao que a seção conta.
 
-- Abertura: o título sobe em duas linhas. A pastilha rosa cai na parede e afunda de leve ao encaixar. A luz sai dela, forma o dente por onde passa e segue até as bordas, num movimento só. Clicar no dente repete. A parede também acende perto do mouse ou do dedo, com luz mais fraca atrás do texto.
+- Abertura: o título sobe em duas linhas. A pastilha rosa cai na parede e afunda de leve ao encaixar. A luz sai dela, forma o dente por onde passa e segue até as bordas, num movimento só. No fim, o dente cobre a pastilha rosa e abre os olhos. Clicar no dente repete. A parede também acende perto do mouse ou do dedo, com luz mais fraca atrás do texto.
 - Tratamentos: os cartões entram um depois do outro e cada ícone se monta pastilha por pastilha. Com o mouse, aparece um canto de pastilhas, e a rosa entra por último.
 - Implante: o ciclo de 8 segundos começa do início quando a seção aparece e tem botão de pausar. O dente some aos poucos, o parafuso desce, a coroa encaixa e, no fim, um reflexo atravessa o dente e o parafuso juntos.
 - Dr. Eliseu: a primeira foto surge da parede de pastilhas, e a linha do tempo se desenha ano a ano, com a rosa em "Hoje".
