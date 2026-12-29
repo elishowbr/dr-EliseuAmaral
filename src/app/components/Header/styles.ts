@@ -1,259 +1,145 @@
 import { defaultTheme } from "@/app/styles/theme/default";
 import { styled } from "styled-components";
+import { enter } from "../ui";
+
+const { color, ease, media, space } = defaultTheme;
 
 export const Head = styled.header`
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  user-select: none;
-  position: sticky;
-  top: 0;
-  background-color: ${defaultTheme.white_200};
-  box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.3);
-  z-index: 1;
+  height: ${space.header};
+  /* A abertura começa no alto da página, por trás do cabeçalho */
+  margin-bottom: calc(-1 * ${space.header});
+  padding: 0.75rem ${space.gutter};
+  background-color: ${color.cobalt};
+  color: ${color.white};
 
-  & .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    cursor: pointer;
+  /* No alto da página a parede aparece por trás, e o mouse passa para ela entre um link e outro */
+  &.atTop {
+    background-color: transparent;
+    pointer-events: none;
 
-    & a:first-of-type {
-      box-shadow: none;
-    }
-    &:focus{
-    box-shadow: none;
-  }
-
-    #logoIcon {
-      width: 75px;
-      height: 75px;
-      transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
-    }
-
-    & .logoInfo {
-
-    & h1 {
-      font-size: 2.5rem;
-      transition: color 0.3s ease-in-out;
-      color: ${defaultTheme.blue_600};
-
-      &:hover {
-        color: ${defaultTheme.lightblue};
-      }
-    }
-    
-    & p:first-of-type {
-      line-height: 0;
-      transition: color 0.3s ease-in-out;
-    }
-
-      & p:last-of-type {
-        line-height: 0;
-        transition: color 0.3s ease-in-out;
-
-      &:hover {
-        color: ${defaultTheme.lightblue};
-      }
-    }
-  }
-}
-
-  & .headerInfo {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-
-    & nav {
-      display: flex;
-      gap: 1rem;
-
-      &:focus {
-        border-radius: 2px;
-      }
-
-      & a {
-        font-size: 1.25rem;
-        transition: color 0.3s ease-in-out, border 0.3s ease-in-out;
-        padding: 0.3rem 0.5rem;
-        border-radius: 8px;
-        border: 1px solid ${defaultTheme.white_200};
-
-        &:hover {
-          color: ${defaultTheme.blue_600};
-          border: 1px solid ${defaultTheme.blue_600};
-        }
-      }
+    a, button, nav.open {
+      pointer-events: auto;
     }
   }
 
+  /* Aparece devagar, mas fica liso logo, antes de o título chegar perto */
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s;
 
-/* Smartphones médios e grandes */
-@media (min-width: 375px)  or (max-width: 375px) {
-
-  & {
-    padding-block: 0.5rem 1rem;
-    padding-inline: 1rem;
-
-    & img {
-      display: none;
+    &.atTop {
+      transition-duration: 0.35s;
     }
   }
 
-  & .logoInfo {
-
-    h1 {
-      line-height: 1.4;
-    }
-
-    & p:first-of-type {
-      display: none;
-    }
-
-    & p:last-of-type {
-      text-align: start;
-    }
+  :focus-visible {
+    outline-color: ${color.white};
   }
 
-  .headerInfo {
-    & .menuButton {
+  .cta {
+    display: none;
+  }
+
+  nav {
+    display: none;
+    font-weight: 500;
+
+    &.open {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 44px;
-      height: 44px;
-      border: none;
-      background: none;
-      cursor: pointer;
-
-      & span {
-        width: 26px;
-        height: 3px;
-        border-radius: 2px;
-        background-color: ${defaultTheme.blue_600};
-        transition: transform 0.2s, opacity 0.2s;
-      }
-
-      &.open span:nth-child(1) {
-        transform: translateY(9px) rotate(45deg);
-      }
-
-      &.open span:nth-child(2) {
-        opacity: 0;
-      }
-
-      &.open span:nth-child(3) {
-        transform: translateY(-9px) rotate(-45deg);
-      }
-    }
-
-    & nav {
-      display: none;
-    }
-
-    & nav.open {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
       position: absolute;
       top: 100%;
       left: 0;
       right: 0;
-      padding: 0.5rem 1rem 1rem;
-      background-color: ${defaultTheme.white_200};
-      box-shadow: 0px 6px 6px 0px rgba(0, 0, 0, 0.2);
+      padding: ${space.xs} ${space.gutter} ${space.sm};
+      background-color: ${color.ink};
+    }
 
-      & a {
-        padding: 0.75rem 0.5rem;
+    a {
+      padding-block: 0.8rem;
+      font-size: 1.15rem;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
       }
     }
   }
-}
 
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-  padding-block: 1rem;
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    nav.open a {
+      animation: ${enter} 0.35s ${ease.soft} backwards;
+    }
 
-  & .logoInfo {
-    & p:first-of-type {
-      display: block;
+    nav.open a:nth-child(2) { animation-delay: 0.04s; }
+    nav.open a:nth-child(3) { animation-delay: 0.08s; }
+    nav.open a:nth-child(4) { animation-delay: 0.12s; }
+    nav.open a:nth-child(5) { animation-delay: 0.16s; }
+  }
+
+  .menuButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -9px;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    span {
+      width: 26px;
+      height: 3px;
+      background-color: ${color.white};
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    &.open span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    &.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    &.open span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
     }
   }
 
-}
-
-@media (min-width: 1024px) {
-
-  & {
-    padding: 0.5rem 5vw;
-
-  .logo {
-      margin: 0;
-
-    & img {
-      display: block;
-    }
-
-    & p:first-of-type {
-      line-height: 1.1;
-    }
-  
-    & p:last-of-type {
-      line-height: 1.1;
-      text-align: end;
-    }
-  }
-  // Atualização para encolher o logo ao rolar a página
-  .encolhe {
-    #logoIcon {
-      width: 50px;
-      height: 50px;
-    }
-
-      & .logoInfo {
-        & p:first-of-type {
-          display: none;
-        }
-
-        & p:last-of-type {
-          display: none;
-        }
-    }
-  }
-  }
-
-    .headerInfo {
-      margin: 0;
-
-    & .menuButton {
+  ${media.desktop} {
+    .menuButton {
       display: none;
     }
 
-    & nav, & nav.open {
-      display: flex;
-      flex-direction: row;
-      position: static;
-      padding: 0;
-      box-shadow: none;
-      gap: 1rem;
-
-        a {
-          padding: 0.3rem 0.5rem;
-          font-size: 1rem;
-        }
-      }
-
-      #wppContact {
-        font-size: 1.15rem;
-        padding: 0.5rem 0.75rem;
-      }
+    .cta {
+      display: inline-flex;
+      min-height: 2.75rem;
+      padding-inline: 1.25rem;
+      font-size: 1.0625rem;
     }
 
-  }
+    nav, nav.open {
+      display: flex;
+      flex-direction: row;
+      gap: 1.75rem;
+      white-space: nowrap;
+      position: static;
+      padding: 0;
+      background: none;
 
-@media (min-width: 1440px) {
-    padding-inline: 15vw;
-}
+      a {
+        font-size: 1.0625rem;
+      }
+    }
+  }
 `;

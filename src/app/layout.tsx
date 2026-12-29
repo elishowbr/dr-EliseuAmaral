@@ -1,35 +1,33 @@
 import type { Metadata } from "next";
-import { Poppins, Lora } from "next/font/google";
+import { Archivo } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, structuredData } from "./lib/site";
 
-const poppins = Poppins({
-  variable : "--font-poppins",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  preload: true
+  // Eixo de largura, usado nos títulos (font-stretch: 115%)
+  axes: ["wdth"],
 });
 
-const lora = Lora({
-  variable : "--font-lora",
-  subsets: ["latin"],
-  weight: "400",
-  preload: true
-})
-
 export const metadata: Metadata = {
-  title: "Dr. Eliseu Amaral",
-  description: "Consultório Odontológico",
-  keywords: ["Odontologia", "Dentista", "Cirurgia", "Implantodontia", "Saúde Bucal", "Consultório Odontológico", "Dr. Eliseu Amaral", "Tratamentos Dentários", "Estética Dental", "Clínica Odontológica", "Cuidados com os Dentes", "cirurgião-dentista", "periodontia", "endodontia", "reabilitação oral", "próteses", "cirurgias", "consulta odontológica", "dentista fortaleza"],
-  authors: {name: "Dr. Eliseu Amaral"},
-  robots: "index, follow",
-  icons: {icon: "icon", href: "/favicon.ico"},
-  openGraph : {
-    title: "Dr. Eliseu Amaral - Consultório Odontológico",
-    description: "Especialista em Cirurgia e Implantodontia. Agende sua consulta hoje mesmo!",
-    url: "https://www.eliseuamaraldentista.com.br",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  authors: { name: "Dr. Eliseu Amaral" },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  icons: { icon: "/favicon.ico" },
+  verification: { google: "-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
     siteName: "Dr. Eliseu Amaral",
-    images: []
-  }
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -39,15 +37,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <head>
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
-        <meta name="google-site-verification" content="-HSSY-tLtxuvdOWRxu8PC5rPWxtKdaXpjQ9OWRFVeaM" />
-      </head>
-
-      <body className={`${poppins.variable} ${lora.variable}`}>
+      <body className={archivo.variable}>
         <StyledComponentsRegistry>
           {children}
-          </StyledComponentsRegistry>
+        </StyledComponentsRegistry>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

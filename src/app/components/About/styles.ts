@@ -1,102 +1,140 @@
-import { defaultTheme } from '@/app/styles/theme/default';
-import styled from 'styled-components'
+import { defaultTheme } from "@/app/styles/theme/default";
+import { styled } from "styled-components";
+import { Section, enter } from "../ui";
 
-export const AboutMe = styled.section`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+const { color, ease, font, media, space } = defaultTheme;
 
-  & #imgProfile {
-    border-radius: 8px;
-    object-fit: cover;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+export const AboutMe = styled(Section)`
+  display: grid;
+  gap: 3rem ${space.xl};
+
+  h2 {
+    margin-bottom: 1.75rem;
   }
 
-  & #containerAbout {
+  p {
+    color: ${color.text};
+  }
 
-    h2 {
-    color: ${defaultTheme.blue_600};
-    letter-spacing: 1px;
+  .aboutText > p {
+    margin-bottom: 1.375rem;
+  }
 
-    &:focus {
-      box-shadow: none;
+  .signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: ${space.sm};
+    margin-block: 1.75rem ${space.sm};
+
+    svg {
+      width: auto;
+      height: 48px;
+    }
+
+    /* Se não couber ao lado do casal, o texto desce inteiro */
+    p {
+      flex: 1 1 12.5rem;
+      font-size: ${font.small};
+      line-height: 1.4;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.125rem;
+      color: ${color.cobalt};
+      font-size: 1.375rem;
+      font-stretch: 115%;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
     }
   }
 
-  & h3 {
-      color: ${defaultTheme.blue_600};
-      margin-top: 8px;
-      font-size: 1.2rem;
-      
-      &:focus {
-      box-shadow: none;
+  details {
+    h3 {
+      margin-block: ${space.md} ${space.xs};
     }
 
-      &:first-of-type {
-        margin-top: 0;
+    p {
+      max-width: 65ch;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: ${space.xs};
+    color: ${color.cobalt};
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] > :not(summary) {
+      animation: ${enter} 0.4s ${ease.soft};
+    }
+  }
+
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: ${space.xs} ${space.lg};
+
+    li {
+      position: relative;
+      padding-block: 2.125rem 1.25rem;
+
+      /* Linha e pastilha de cada ano */
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      &::before {
+        top: 7px;
+        right: 0;
+        height: 2px;
+        background-color: ${color.sky};
+        transform-origin: left;
+      }
+
+      &::after {
+        top: 0;
+        width: 16px;
+        height: 16px;
+        border-radius: 2px;
+        background-color: ${color.cobalt};
+      }
+
+      &:last-child::after {
+        background-color: ${color.gum};
       }
     }
 
-    & p {
-      line-height: 1.6;
-      margin-bottom: 2px;
-      font-size: 0.85rem;
-      text-align: justify;
-
-      &:focus {
-      box-shadow: none;
-    }
+    h3 {
+      margin-bottom: 0.625rem;
+      color: ${color.cobalt};
     }
   }
 
-  /* Smartphones médios e grandes */
-  @media (min-width: 375px) or (max-width: 375px) {
-    padding-block: 3rem;
-    padding-inline: 2rem;
-    flex-direction: column;
-    gap: 2rem;
+  ${media.tablet} {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
 
-    & #containerAbout {
-      text-align: center;
-      width: 90vw;
-    }
-
-    & #imgProfile {
-      width: 90vw;
+    .milestones {
+      grid-column: 1 / -1;
     }
   }
 
-  /* Tablets e smartphones no modo paisagem */
-  @media (min-width: 768px) {
-
-    & #imgProfile {
-      width: 32rem;
-      height: 100%;
+  ${media.desktop} {
+    .signature svg {
+      height: 64px;
     }
   }
-
-  @media (min-width: 1024px) {
-    flex-direction: row;
-    padding-inline: 5vw;
-    padding-bottom: 3rem;
-    gap: 2rem;
-
-    h2 {
-      padding-top: 3rem;
-    }
-
-    #containerAbout {
-      text-align: start;
-    }
-
-    #imgProfile {
-      margin-bottom: 0;
-      width: 24rem;
-    }
-  }
-
-  @media (min-width: 1440px) {
-    padding: 8rem 15vw;
-  }
-
 `;

@@ -1,108 +1,91 @@
-import { defaultTheme } from '@/app/styles/theme/default';
-import { styled } from 'styled-components'
+import { defaultTheme } from "@/app/styles/theme/default";
+import { styled } from "styled-components";
+import { Section } from "../ui";
 
-export const ContactSection = styled.section` 
+const { color, grout, media, radius, space } = defaultTheme;
 
-  & h2 {
-    color: ${defaultTheme.blue_600};
-  }
+export const ContactSection = styled(Section)`
+  display: grid;
+  gap: ${grout};
 
-  & #contact-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 0;
-    background-color: ${defaultTheme.blue_400};
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-
-    & ul {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-
-      & li {
-        display: flex;
-        gap: 0.75rem;
-
-        & a {
-          color: white;
-
-          &:hover {
-            text-decoration: underline;
-            color: white;
-          }
-        }
-      }
-    }
-
-    & .contact-map {
-      border-radius: 8px;
-      height: 25rem;
-    }
-  }
-
-/* Smartphones médios e grandes */
-@media (min-width: 375px) or (max-width: 375px) {
-  padding-block: 4rem;
-
-  #contact-container{
+  .talk {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    border-radius: 0;
+    align-items: flex-start;
+    gap: ${space.md};
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: ${radius};
+    background-color: ${color.cobalt};
+    color: ${color.white};
+
+    p {
+      max-width: 40ch;
+      color: ${color.onDark};
+    }
+
+    a:last-child {
+      margin-top: auto;
+    }
+
+    :focus-visible {
+      outline-color: ${color.white};
+    }
   }
 
-  ul {
-      width: 90vw;
-  }
+  address {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 500;
 
-  .contact-map{
-      width: 90vw;
-  }
-}
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
 
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-  padding-inline: 5vw;
-  padding-bottom: 6rem;
-
-  #contact-container { 
-    border-radius: 8px;
-  }
-
-  ul {
-    width: 40%;
-  }
-
-  .contact-map{
-      width: 50%;
-  }
-}
-
-@media (min-width: 1024px) {
-
-  h2 {
-  text-align: start;
-  padding-top: 3rem;
-  margin-bottom: 0;
-  padding-bottom: 0;
-  }
-
-  #contact-container {
-    flex-direction: row;
-    border-radius: 8px;
-    padding-inline: 1rem;
-  }
-
-}
-
-  @media (min-width: 1440px) {
-      padding-inline: 15vw;
-      padding-bottom: 6rem;
-      
-      & h2 {
-          padding-top: 2rem;
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
+    }
   }
-`;  
+
+  .place {
+    display: flex;
+    flex-direction: column;
+    padding: ${grout};
+    border-radius: ${radius};
+    background-color: ${color.ice};
+  }
+
+  iframe {
+    flex: 1 0 auto;
+    width: 100%;
+    height: 18rem;
+    border: 0;
+    border-radius: 3px;
+    background-color: ${color.sky};
+  }
+
+  .placeText {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${space.xs} 2rem;
+    padding: ${space.md} 1.25rem ${space.sm};
+    font-size: 1.1875rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: ${color.cobalt};
+    }
+  }
+
+  ${media.tablet} {
+    grid-template-columns: 1fr 1fr;
+  }
+`;

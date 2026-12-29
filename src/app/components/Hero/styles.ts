@@ -1,156 +1,90 @@
 import { defaultTheme } from "@/app/styles/theme/default";
-import { styled } from "styled-components";
+import { keyframes, styled } from "styled-components";
+import { Section, enter } from "../ui";
 
-export const Hero = styled.section`
-  display: flex;
-  flex-flow: column;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  background-position: center;
-  background-size: cover;
-  background-image: url("images/foto.jpg");
-  background-color: rgba(0, 0, 0, 0.3);
-  background-blend-mode: multiply;
-  text-align: center;
+const { color, ease, font, media, space } = defaultTheme;
 
-  & h1 {
-    color: ${defaultTheme.white};
-    font-family: var(--font-lora);
-    font-weight: 400;
+const climb = keyframes`
+  from { transform: translateY(112%); }
+`;
 
-    &:focus {
-      box-shadow: none;
-    }
-  }
+export const Hero = styled(Section)`
+  display: grid;
+  /* A parede do dente cobre a faixa inteira e é cortada aqui */
+  overflow: hidden;
+  /* No celular, arrastar de lado acende a parede. Rolar e ampliar continuam funcionando */
+  touch-action: pan-y pinch-zoom;
+  gap: 3rem;
+  padding-block: calc(${space.header} + ${space.lg}) clamp(3rem, 6.4vw, 5rem);
 
-  & h3 {
-    color: ${defaultTheme.white_200};
-    font-weight: 400;
-    line-height: 1.5;
-    background: linear-gradient(0deg,${defaultTheme.drkblue} 0%, ${defaultTheme.blue}  100%);
-    border-radius: 6px;
-    padding: 0.5rem 1rem;
-  }
-
-  & .hero-buttons {
+  .heroText {
+    position: relative;
+    z-index: 1;
     display: flex;
-    justify-content: space-around;
-
-    & .hero-button {
-    color: ${defaultTheme.white};
-    font-weight: 400;
-    font-size: 1.15rem;
-    border-radius: 6px;
-    transition: background-color 0.3s, border 0.3s, color 0.3s;
-    line-height: 1.20;
-
-    &:focus {
-      box-shadow: none;
-    }
-
-    &:first-of-type {
-      border: 2px solid ${defaultTheme.white_200};
-      &:hover {
-        border: 2px solid ${defaultTheme.softblue};
-        color: ${defaultTheme.lightblue};
-        background-color: ${defaultTheme.fundo};
-      }
-    }
-
-    &:last-of-type {
-      background-color: ${defaultTheme.blue_400};
-      
-      &:hover {
-        background-color: ${defaultTheme.lightblue};
-      }
-    }
-}
-}
-
-/* Smartphones médios e grandes */
-@media (min-width: 375px) or (max-width: 375px) {
-    gap: 1rem;
-
-    & h1 {
-      width: 90vw;
-      padding-top: 2rem;
-      font-size: 2rem;
-    }
-
-    & h3 {
-      width: 90vw;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    & .hero-buttons{
-      flex-direction: column;
-      gap: 1rem;
-      width: 90vw;
-      padding-bottom: 2rem;
-
-      .hero-button{
-        padding: 0.75rem 1rem;
-      }
-    }
-}
-
-/* Tablets e smartphones no modo paisagem */
-@media (min-width: 768px) {
-
-  height: 60vh;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.875rem;
+  }
 
   h1 {
-    padding-top: 0;
-    font-size: 3rem;
-    width: 80vw;
+    font-size: ${font.display};
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
 
-  h3 {
-    font-size: 1.10rem;
-    width: 70vw;
-  }
+  /* Cada linha do título sobe de dentro da própria faixa. A folga embaixo é para o "g" não ser cortado. */
+  .line {
+    display: block;
+    overflow: hidden;
+    margin-bottom: -0.14em;
+    padding-bottom: 0.14em;
 
-    & .hero-buttons{
-      flex-direction: row;
-      width: 70vw;
-      
-      .hero-button{
-        padding: 0.75rem 2rem;
-        font-size: 1.1rem;
-      }
-    }
-}
-
-@media (min-width: 1024px) {
-  height: 80vh;
-
-  .hero-buttons {
-    width: 40vw;
-  }
-}
-
-@media (min-width: 1440px) {
-
-  h1 {
-    font-size: 4rem;
-    width: 55vw;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    width: 40vw;
-    margin-bottom: 2rem;
-  }
-
-  .hero-buttons{
-    gap: 2rem;
-
-    .hero-button{
-      padding: 0.75rem 2.5rem;
-      font-size: 1.15rem;
+    > span {
+      display: block;
     }
   }
-}
+
+  p {
+    max-width: 36ch;
+    color: ${color.onDark};
+  }
+
+  .heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem ${space.md};
+  }
+
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span {
+      animation: ${climb} 0.85s ${ease.soft} backwards;
+    }
+
+    .line + .line > span {
+      animation-delay: 0.09s;
+    }
+
+    p, .heroActions {
+      animation: ${enter} 0.7s ${ease.soft} 0.28s backwards;
+    }
+
+    .heroActions {
+      animation-delay: 0.38s;
+    }
+  }
+
+  ${media.tablet} {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: ${space.xl};
+  }
 `;
