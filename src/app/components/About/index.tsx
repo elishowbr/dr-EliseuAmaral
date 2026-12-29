@@ -42,7 +42,7 @@ export function About() {
       <div className="aboutText">
         <h2>Mais de 35 anos cuidando de gente no Ceará</h2>
         <Lead>
-          Aqui somos só dois: eu, que faço o seu tratamento, e a Jade, que me auxilia em cada atendimento. Somos família, e é assim que a gente gosta de receber você.
+          Aqui somos só dois: eu, que sou o dentista, e a Jade, que me ajuda em tudo o que eu preciso. Somos família, e é assim que a gente gosta de receber você.
         </Lead>
         <Lead>
           Antes de olhar a sua boca, quero saber como você está, como é a sua rotina e o que espera do tratamento.
@@ -51,7 +51,7 @@ export function About() {
           <Couple size={64} />
           <p>
             <strong>Jade e Dr. Eliseu</strong>
-            Juntos no consultório desde 1990
+            Juntos no consultório e&nbsp;em&nbsp;casa
           </p>
         </div>
 
